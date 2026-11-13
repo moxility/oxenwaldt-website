@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import FormattedDate from './FormattedDate.astro';
-import { isEssay } from '../data/posts.mjs';
+import { byNewest, isEssay } from '../data/posts.mjs';
 
 interface Props {
 	currentSlug: string;
@@ -49,7 +49,11 @@ const scored = all
 		return { post: p, score: overlap };
 	})
 	.filter(s => s.score > 0)
-	.sort((a, b) => b.score - a.score)
+	// Score ties are the normal case, not the exception: most candidates overlap on
+	// one or two tokens. Without the id tie-break the winner is whichever post the
+	// collection happened to yield first, so the same page shipped a different
+	// "Continue reading" list from one machine to the next.
+	.sort((a, b) => b.score - a.score || (a.post.id < b.post.id ? -1 : a.post.id > b.post.id ? 1 : 0))
 	.slice(0, limit)
 	.map(s => s.post);
 
@@ -60,7 +64,7 @@ const related = scored.length >= limit
 		...scored,
 		...all
 			.filter(p => p.id !== currentSlug && !scored.find(s => s.id === p.id))
-			.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+			.sort(byNewest)
 			.slice(0, limit - scored.length),
 	];
 ---

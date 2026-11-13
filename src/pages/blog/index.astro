@@ -7,11 +7,9 @@ import Footer from '../../components/Footer.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
 import Header from '../../components/Header.astro';
 import { SITE_DESCRIPTION, SITE_TITLE, BLOG_META_DESCRIPTION } from '../../consts';
-import { isEssay, isListed } from '../../data/posts.mjs';
+import { byNewest, isEssay, isListed } from '../../data/posts.mjs';
 
-const posts = (await getCollection('blog')).filter(isListed).sort(
-	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-);
+const posts = (await getCollection('blog')).filter(isListed).sort(byNewest);
 
 const years = [...new Set(posts.map(post => post.data.pubDate.getFullYear()))].sort((a, b) => b - a);
 

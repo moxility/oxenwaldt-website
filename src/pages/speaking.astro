@@ -6,10 +6,9 @@ import Header from '../components/Header.astro';
 import { SITE_TITLE } from '../consts';
 import { BOOKS } from '../data/books.mjs';
 import { thumb } from '../data/images.mjs';
+import { byNewestEvent } from '../data/posts.mjs';
 
-const speakingEvents = (await getCollection('speaking')).sort(
-	(a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
-);
+const speakingEvents = (await getCollection('speaking')).sort(byNewestEvent);
 ---
 
 <!doctype html>

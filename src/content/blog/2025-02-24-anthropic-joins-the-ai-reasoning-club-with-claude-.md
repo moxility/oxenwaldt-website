@@ -1,7 +1,7 @@
 ---
 title: 'Anthropic Joins the AI Reasoning Club with Claude 37 Sonnet'
 description: '🧠 Anthropic Joins the AI Reasoning Club with Claude 3.7 Sonnet! 💭 Finally! Anthropic has entered the chat with its own "thinking" AI model, which aligns…'
-pubDate: 'Feb 24 2025'
+pubDate: 2025-02-24
 ---
 
 🧠 Anthropic Joins the AI Reasoning Club with Claude 3.7 Sonnet! 💭

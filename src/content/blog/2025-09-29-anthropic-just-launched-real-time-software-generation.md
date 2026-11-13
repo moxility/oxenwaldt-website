@@ -1,7 +1,7 @@
 ---
 title: 'Anthropic Just Launched Real-Time Software Generation'
 description: 'Here''s what actually happened today with Claude Sonnet 4.5 and "Imagine with Claude": Claude can now generate fully functional applications in real-time…'
-pubDate: 'Sep 29 2025'
+pubDate: 2025-09-29
 ---
 
 💻 ᴀɴᴛʜʀᴏᴘɪᴄ ᴊᴜsᴛ ʟᴀᴜɴᴄʜᴇᴅ ʀᴇᴀʟ-ᴛɪᴍᴇ sᴏғᴛᴡᴀʀᴇ ɢᴇɴᴇʀᴀᴛɪᴏɴ

@@ -1,7 +1,7 @@
 ---
 title: 'Future Bytes Building REAL AI Value with Anders Leander'
 description: 'This podcast episode features AI expert Anders Leander sharing his experience implementing a transformative generative AI solution for Mad Engine - a major…'
-pubDate: 'Feb 21 2025'
+pubDate: 2025-02-21
 ---
 
 🎙️ 𝐅𝐮𝐭𝐮𝐫𝐞 𝐁𝐲𝐭𝐞𝐬: 𝐁𝐮𝐢𝐥𝐝𝐢𝐧𝐠 𝐑𝐄𝐀𝐋 𝐀𝐈 𝐕𝐚𝐥𝐮𝐞 𝐰𝐢𝐭𝐡 𝐀𝐧𝐝𝐞𝐫𝐬 𝐋𝐞𝐚𝐧𝐝𝐞𝐫 

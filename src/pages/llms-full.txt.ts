@@ -1,14 +1,13 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { SITE_URL, PERSON, PODCAST } from '../consts';
+import { byNewest } from '../data/posts.mjs';
 
 // Full-text dump of every essay on the site, intended for LLM crawlers
 // that want to ingest the canonical content without rendering HTML.
 
 export const GET: APIRoute = async () => {
-	const posts = (await getCollection('blog')).filter((p) => !p.data.hidden).sort(
-		(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-	);
+	const posts = (await getCollection('blog')).filter((p) => !p.data.hidden).sort(byNewest);
 
 	const out: string[] = [];
 	out.push(`# ${PERSON.name} — Complete Essays`);

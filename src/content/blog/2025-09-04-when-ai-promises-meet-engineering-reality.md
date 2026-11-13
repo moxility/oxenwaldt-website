@@ -1,7 +1,7 @@
 ---
 title: 'When AI Promises Meet Engineering Reality'
 description: '⚔️ When AI Promises Meet Engineering Reality 🌌 The ultimate showdown between "AI will automate everything!" and "But what about production stability? This…'
-pubDate: 'Sep 04 2025'
+pubDate: 2025-09-04
 ---
 
 ⚔️ When AI Promises Meet Engineering Reality 🌌

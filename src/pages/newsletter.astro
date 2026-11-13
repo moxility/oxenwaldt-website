@@ -6,6 +6,7 @@ import Header from '../components/Header.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import { NEWSLETTER_URL, PODCAST, SITE_TITLE } from '../consts';
 import newsletter from '../data/newsletter-editions.json';
+import { byEpisodeNumber } from '../data/posts.mjs';
 
 // The newsletter and the weekly AI News episode are the same stories. The LinkedIn
 // newsletter "Weekly AI news for business" (published from the Columbus page, and
@@ -14,7 +15,7 @@ import newsletter from '../data/newsletter-editions.json';
 // the Acast sync keeps current, rather than from a hand-kept list of articles.
 const aiNews = (await getCollection('episodes'))
 	.filter((e) => e.data.tags?.includes('AI News'))
-	.sort((a, b) => b.data.episodeNumber - a.data.episodeNumber);
+	.sort(byEpisodeNumber);
 const [latest, ...earlier] = aiNews;
 const recent = earlier.slice(0, 5);
 

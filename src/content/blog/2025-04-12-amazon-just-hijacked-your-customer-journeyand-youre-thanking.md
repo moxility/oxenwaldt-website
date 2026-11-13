@@ -1,7 +1,7 @@
 ---
 title: 'Amazon Just Hijacked Your Customer JourneyAnd Youre Thanking'
 description: 'While you’re celebrating an easier shopping experience, Amazon quietly took control of your customer interactions, checkout processes, and valuable data…'
-pubDate: 'Apr 12 2025'
+pubDate: 2025-04-12
 ---
 
 𝗔𝗺𝗮𝘇𝗼𝗻 𝗝𝘂𝘀𝘁 𝗛𝗶𝗷𝗮𝗰𝗸𝗲𝗱 𝗬𝗼𝘂𝗿 𝗖𝘂𝘀𝘁𝗼𝗺𝗲𝗿 𝗝𝗼𝘂𝗿𝗻𝗲𝘆—𝗔𝗻𝗱 𝗬𝗼𝘂’𝗿𝗲 𝗧𝗵𝗮𝗻𝗸𝗶𝗻𝗴 𝗧𝗵𝗲𝗺

@@ -1,7 +1,7 @@
 ---
 title: 'I am a visionary well at least according to a possibly sycop'
 description: 'I am a visionary... well, at least according to a possibly sycophantic Claude. 😂 Claude just launched memory across previous chats! This has been ChatGPT''s…'
-pubDate: 'Aug 12 2025'
+pubDate: 2025-08-12
 ---
 
 I am a visionary... well, at least according to a possibly sycophantic Claude. 😂

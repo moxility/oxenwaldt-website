@@ -6,10 +6,9 @@ import Header from '../components/Header.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import { SITE_TITLE } from '../consts';
 import { thumb } from '../data/images.mjs';
+import { byEpisodeNumber } from '../data/posts.mjs';
 
-const episodes = (await getCollection('episodes')).sort(
-	(a, b) => b.data.episodeNumber - a.data.episodeNumber,
-);
+const episodes = (await getCollection('episodes')).sort(byEpisodeNumber);
 ---
 
 <!doctype html>
