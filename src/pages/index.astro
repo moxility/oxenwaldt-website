@@ -135,9 +135,9 @@ const appIcon = (app: { accent: string; glyph: string }) =>
 					{posts.map((post) => (
 						<article class="post-row">
 							<a href={`/blog/${post.id}/`} class="post-link">
-								<time class="post-date">
+								<span class="post-date">
 									<FormattedDate date={post.data.pubDate} />
-								</time>
+								</span>
 								<h3 class="post-title">{post.data.title}</h3>
 								<p class="post-desc">{post.data.description}</p>
 							</a>

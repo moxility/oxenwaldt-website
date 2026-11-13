@@ -75,7 +75,7 @@ const related = scored.length >= limit
 		<div class="related-grid">
 			{related.map(p => (
 				<a href={`/blog/${p.id}/`} class="related-card">
-					<time><FormattedDate date={p.data.pubDate} /></time>
+					<FormattedDate date={p.data.pubDate} />
 					<h3>{p.data.title}</h3>
 					<p>{p.data.description}</p>
 				</a>

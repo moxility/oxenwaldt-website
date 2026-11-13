@@ -55,7 +55,7 @@ const episodes = (await getCollection('episodes')).sort(byEpisodeNumber);
 								<div class="episode-num">#{episode.data.episodeNumber}</div>
 								<div class="episode-body">
 									<div class="episode-meta">
-										<time><FormattedDate date={episode.data.pubDate} /></time>
+										<FormattedDate date={episode.data.pubDate} />
 										<span class="dot">·</span>
 										<span>{episode.data.duration}</span>
 										{episode.data.guest && (<><span class="dot">·</span><span class="guest">Guest: {episode.data.guest}</span></>)}

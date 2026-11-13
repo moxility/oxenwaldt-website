@@ -141,7 +141,7 @@ const categories = [...new Set(postsWithCategories.map(p => p.category))];
 								<div class="post-meta">
 									<span class="cat">{post.category}</span>
 									<span class="dot">·</span>
-									<time><FormattedDate date={post.data.pubDate} /></time>
+									<FormattedDate date={post.data.pubDate} />
 								</div>
 								<h3>{post.data.title}</h3>
 								<p>{post.data.description}</p>

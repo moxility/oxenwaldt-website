@@ -61,7 +61,7 @@ const listenUrl = (ep) => edition(ep)?.spotifyEpisodeUrl ?? ep.data.spotifyUrl ?
 					<h2>Latest edition</h2>
 					<article class="week-card">
 						<p class="week-meta">
-							<time><FormattedDate date={latest.data.pubDate} /></time>
+							<FormattedDate date={latest.data.pubDate} />
 							<span>· #{latest.data.episodeNumber} · {latest.data.duration}</span>
 						</p>
 						<h3>{edition(latest)?.headline ?? latest.data.title}</h3>
@@ -106,7 +106,7 @@ const listenUrl = (ep) => edition(ep)?.spotifyEpisodeUrl ?? ep.data.spotifyUrl ?
 					<div class="issues">
 						{recent.map((e) => (
 							<article class="issue">
-								<time><FormattedDate date={e.data.pubDate} /></time>
+								<FormattedDate date={e.data.pubDate} />
 								<h3>
 									<a href={edition(e)?.url ?? listenUrl(e)} target="_blank" rel="noopener noreferrer">
 										{edition(e)?.headline ?? e.data.title}
