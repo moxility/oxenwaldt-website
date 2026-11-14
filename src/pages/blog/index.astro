@@ -101,7 +101,7 @@ const categories = [...new Set(postsWithCategories.map(p => p.category))];
 
 		<main class="blog-main">
 			<div class="filters">
-				<input type="text" id="searchInput" placeholder="Search essays, topics, content…" />
+				<input type="search" id="searchInput" aria-label="Search the blog" placeholder="Search titles, topics and content…" />
 
 				<div class="kind-group" role="group" aria-label="Show">
 					<button class="kind-btn active" data-kind="essay">Essays</button>
@@ -152,7 +152,7 @@ const categories = [...new Set(postsWithCategories.map(p => p.category))];
 			</div>
 
 			<div id="noResults" class="no-results hidden">
-				<p>No essays match those filters. <button id="clearFilters" class="link-btn">Clear filters</button></p>
+				<p><span id="noResultsText">No essays match those filters.</span> <button id="searchEverything" class="link-btn hidden">Search everything</button> <button id="clearFilters" class="link-btn">Clear filters</button></p>
 			</div>
 		</main>
 
@@ -162,6 +162,8 @@ const categories = [...new Set(postsWithCategories.map(p => p.category))];
 			const searchInput = document.getElementById('searchInput') as HTMLInputElement;
 			const postsContainer = document.getElementById('postsContainer');
 			const noResults = document.getElementById('noResults');
+			const noResultsText = document.getElementById('noResultsText');
+			const searchEverythingBtn = document.getElementById('searchEverything');
 			const postCards = document.querySelectorAll('.post-card');
 			const filterBtns = document.querySelectorAll('.filter-btn');
 			const yearBtns = document.querySelectorAll('.year-btn');
@@ -169,8 +171,21 @@ const categories = [...new Set(postsWithCategories.map(p => p.category))];
 			let activeCategory = 'all', activeYear = 'all', searchQuery = '', activeKind = 'essay';
 			const kindBtns = document.querySelectorAll('.kind-btn');
 
+			// The kind group filters BROWSING, and it starts on essays, so 54 of the 89
+			// posts are display:none before anyone touches anything. Searching is not
+			// browsing: it is someone asking whether this site holds a thing. Measured on
+			// the live page, 411 of the 2,089 searchable words - "magnus", "oxenwaldt",
+			// "gemini", "linkedin" among them - sat only in short posts, so the page
+			// answered "no essays match" about content it was serving two clicks away.
+			// So an unprompted search spans everything; a kind the visitor picked for
+			// themselves is never overridden, and the buttons always show what is on screen.
+			let kindChosenByVisitor = false;
+			const effectiveKind = () => (searchQuery !== '' && !kindChosenByVisitor ? 'all' : activeKind);
+			const KIND_LABEL: Record<string, string> = { essay: 'essays', short: 'short posts', all: 'posts' };
+
 			function filterPosts() {
-				let visible = 0;
+				const kind = effectiveKind();
+				let visible = 0, matchedOtherKinds = 0;
 				postCards.forEach((card) => {
 					const c = card.getAttribute('data-category');
 					const y = card.getAttribute('data-year');
@@ -178,17 +193,51 @@ const categories = [...new Set(postsWithCategories.map(p => p.category))];
 					const d = card.getAttribute('data-description') || '';
 					const body = card.getAttribute('data-content') || '';
 					const k = card.getAttribute('data-kind');
-					const okK = activeKind === 'all' || k === activeKind;
+					const okK = kind === 'all' || k === kind;
 					const okC = activeCategory === 'all' || c === activeCategory;
 					const okY = activeYear === 'all' || y === activeYear;
 					const okS = searchQuery === '' || t.includes(searchQuery) || d.includes(searchQuery) || body.includes(searchQuery);
 					if (okK && okC && okY && okS) { (card as HTMLElement).style.display = ''; visible++; }
-					else (card as HTMLElement).style.display = 'none';
+					else {
+						(card as HTMLElement).style.display = 'none';
+						if (!okK && okC && okY && okS) matchedOtherKinds++;
+					}
 				});
-				if (visible === 0) { noResults?.classList.remove('hidden'); postsContainer?.classList.add('hidden'); }
-				else { noResults?.classList.add('hidden'); postsContainer?.classList.remove('hidden'); }
+				kindBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-kind') === kind));
+				if (visible === 0) {
+					noResults?.classList.remove('hidden');
+					postsContainer?.classList.add('hidden');
+					if (noResultsText) {
+						noResultsText.textContent = matchedOtherKinds > 0
+							? `No ${KIND_LABEL[kind]} match. ${matchedOtherKinds} other post${matchedOtherKinds === 1 ? '' : 's'} on this site do.`
+							: `No ${KIND_LABEL[kind]} match those filters.`;
+					}
+					searchEverythingBtn?.classList.toggle('hidden', matchedOtherKinds === 0);
+				}
+				else {
+					noResults?.classList.add('hidden');
+					postsContainer?.classList.remove('hidden');
+					searchEverythingBtn?.classList.add('hidden');
+				}
 			}
-			searchInput?.addEventListener('input', (e) => { searchQuery = (e.target as HTMLInputElement).value.toLowerCase(); filterPosts(); });
+
+			// The site publishes a SearchAction at /blog?q={search_term_string} in its own
+			// WebSite JSON-LD. Until now nothing on the page read that parameter, so the
+			// one URL the site tells machines to use arrived as an unfiltered list. Read it
+			// on load, and write it back as the visitor types, so a search is also a link
+			// he can send to someone.
+			function syncUrl() {
+				const url = new URL(window.location.href);
+				if (searchInput?.value) url.searchParams.set('q', searchInput.value);
+				else url.searchParams.delete('q');
+				history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+			}
+
+			searchInput?.addEventListener('input', (e) => {
+				searchQuery = (e.target as HTMLInputElement).value.trim().toLowerCase();
+				filterPosts();
+				syncUrl();
+			});
 			filterBtns.forEach(btn => btn.addEventListener('click', () => {
 				filterBtns.forEach(b => b.classList.remove('active'));
 				btn.classList.add('active');
@@ -196,8 +245,7 @@ const categories = [...new Set(postsWithCategories.map(p => p.category))];
 				filterPosts();
 			}));
 			kindBtns.forEach(btn => btn.addEventListener('click', () => {
-				kindBtns.forEach(b => b.classList.remove('active'));
-				btn.classList.add('active');
+				kindChosenByVisitor = true;
 				activeKind = btn.getAttribute('data-kind') || 'all';
 				filterPosts();
 			}));
@@ -207,14 +255,28 @@ const categories = [...new Set(postsWithCategories.map(p => p.category))];
 				activeYear = btn.getAttribute('data-year') || 'all';
 				filterPosts();
 			}));
+			searchEverythingBtn?.addEventListener('click', () => {
+				kindChosenByVisitor = true;
+				activeKind = 'all';
+				filterPosts();
+			});
 			clearBtn?.addEventListener('click', () => {
 				if (searchInput) searchInput.value = '';
 				searchQuery = '';
 				activeCategory = 'all'; activeYear = 'all';
+				activeKind = 'essay'; kindChosenByVisitor = false;
 				filterBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-filter') === 'all'));
 				yearBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-year') === 'all'));
 				filterPosts();
+				syncUrl();
 			});
+
+			const initialQuery = new URLSearchParams(window.location.search).get('q');
+			if (initialQuery && searchInput) {
+				searchInput.value = initialQuery;
+				searchQuery = initialQuery.trim().toLowerCase();
+			}
+			filterPosts();
 		</script>
 
 		<style>
@@ -260,6 +322,9 @@ const categories = [...new Set(postsWithCategories.map(p => p.category))];
 				color: var(--ink);
 				transition: border-color 0.2s;
 				font-family: inherit;
+				/* type="search" otherwise picks up the platform pill shape in Safari */
+				-webkit-appearance: none;
+				appearance: none;
 			}
 			#searchInput:focus { outline: none; border-color: var(--accent); }
 			.kind-group { display: inline-flex; border: 1px solid var(--rule); border-radius: 999px; padding: 3px; gap: 2px; }
