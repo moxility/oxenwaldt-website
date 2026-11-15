@@ -645,7 +645,9 @@ export const APPS = [
 		stats: [
 			['MB-800', 'Business Central Functional Consultant'],
 			['16', 'authored lessons, one decision each'],
-			['0', 'tutor questions will leave your device'],
+			// Was "0 tutor questions will leave your device", which implied an AI tutor that sends
+			// questions somewhere. There is no AI tutor in the live path at all.
+			['0', 'accounts, servers and purchases'],
 			['Soon', 'no date committed'],
 		],
 		features: [
@@ -655,10 +657,34 @@ export const APPS = [
 			['An explanation for every option', 'Not only the right answer. Each of the three options carries its own line saying why it is right or wrong, and every lesson links the Microsoft Learn objective it came from.'],
 			['Built to Microsoft’s own weights', 'The four published MB-800 skill domains, at the weights Microsoft gives them: setup 20–25%, financials 30–35%, sales and purchasing 10–15%, operations 30–35%.'],
 			['Written by a practitioner', 'Written from Dynamics delivery experience, not a scrape of an exam dump.'],
-			['On-device AI tutor', 'Ask why an answer is right. Runs on the phone via Apple Intelligence — questions never leave the device.'],
+			// The "On-device AI tutor ... Apple Intelligence" card was removed on the same evening it
+			// survived a first pass of this audit. moxapps then measured the tutor tab as
+			// <BcWorkspace mode="tutor" />, a LOCAL SEARCH over the 16 bundled lessons
+			// (components/bc-workspace.tsx:42-44). The actual AI chain is orphaned:
+			// components/topic-tutor.tsx has no importers, so lib/tutor.ts and lib/advisor are
+			// unreachable. There is no AI tutor in the live path to describe.
+			['Search, not a chatbot', 'The tutor tab searches the lessons on your device. It answers from what is written rather than generating something new, so it cannot invent an answer.'],
 			['Picks up where you left off', 'It opens the next lesson you have not tried, or returns you to one you answered wrong.'],
 		],
-		privacy: 'account-study',
+		// Was 'account-study', which published a policy saying "The App requires an account" and
+		// describing an email address, a hashed password, daily quotas, RevenueCat subscription
+		// state, support tickets and storage in Supabase (Frankfurt) - none of which this app has.
+		// It also told readers to delete their account at Settings > Delete account, a control that
+		// does not exist. Measured by moxapps 15 Nov 2026: lib/auth.tsx, lib/purchases.ts and every
+		// lib/supabase importer have ZERO importers themselves; app/_layout.tsx wraps one provider,
+		// BcProgressProvider, which is AsyncStorage under a single key; both auth screens and
+		// paywall.tsx are two-line Redirects. Bound stated rather than hidden: that is a SOURCE
+		// reading of the launch tree, not a network capture of a running binary.
+		// No Apple Intelligence feature is reachable: components/topic-tutor.tsx has no importers,
+		// so lib/tutor.ts and lib/advisor are unreachable, and the tutor tab is a local search over
+		// the bundled lessons (moxapps, 15 Nov 2026). Without this the generated terms page states
+		// a device requirement for features the app does not have, and support offers a
+		// troubleshooting step for them.
+		onDeviceAI: false,
+		privacy: 'on-device-preview',
+		// "Expected to match the rest of the range" is kept because it reads as a forward statement
+		// and the row above it says the app is not on sale, but note there is no purchase path in
+		// the app at all today: paywall.tsx redirects to settings.
 		pricing: [{ name: 'Not yet on sale', amount: 'In development', per: 'no release date committed', pro: true, points: ['Expected to match the rest of the range: free daily allowance, Pro at $19.99/mo or $99.99/yr'] }],
 		faq: [
 			// "comes first" implied more were coming, which is a plan this app does not have.

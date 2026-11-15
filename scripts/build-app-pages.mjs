@@ -424,6 +424,18 @@ const PRIVACY_HEADLINES = {
 		['On-device AI', "Generation runs on Apple's Foundation Models, on your phone."],
 		['Works offline', 'It does its job in airplane mode.'],
 	],
+	// Like on-device-only, but WITHOUT the on-device-AI claim and without any purchase path.
+	// Added 15 Nov 2026 for dynamics365, which had been carrying 'account-study' - a policy
+	// describing an email address, a hashed password, RevenueCat subscription state and storage in
+	// Supabase in Frankfurt, for an app that has none of them. Reusing 'on-device-only' instead
+	// would have swapped one false claim for another: it asserts that generation runs on Apple's
+	// Foundation Models, and this app's tutor tab is a local search over its bundled lessons.
+	'on-device-preview': [
+		['No account', 'There is nothing to sign up for and no password to lose.'],
+		['No server', 'The app has no backend. Nothing you do in it is sent anywhere.'],
+		['Nothing to buy', 'There is no purchase, subscription or paywall in it.'],
+		['Works offline', 'The lessons are built in. It does its job in airplane mode.'],
+	],
 	'account-study': [
 		['Your account, deletable', 'Settings → Delete account removes everything, immediately and permanently.'],
 		['EU storage', 'Account and practice data live in Frankfurt (eu-central-1).'],
@@ -608,10 +620,10 @@ ${
     <div class="cta">
       <a class="btn btn-primary" href="${app.webApp}">Open ${esc(app.name)} in your browser</a>
     </div>
-    <p class="sub">
+    ${app.onDeviceAI === false ? '' : `<p class="sub">
       The on-device AI tutor is the one thing that stays on the iPhone — it needs Apple
       Intelligence, which a browser cannot provide.
-    </p>
+    </p>`}
   </div>
 </section>
 
@@ -747,6 +759,26 @@ function privacyBody(app) {
   <li><strong>Speech.</strong> Where the App listens, speech is transcribed using Apple&rsquo;s on-device speech recognition. The audio and the transcript stay on your device and are not written to a file or uploaded.</li>
   <li><strong>Storage.</strong> Anything the App keeps is stored locally using the operating system&rsquo;s standard app storage. Deleting the App deletes it permanently. We hold no copy and cannot recover it.</li>
   <li><strong>Offline.</strong> The App works in airplane mode. It needs no network connection to do its job.</li>
+</ul>`);
+	}
+
+	if (A === 'on-device-preview') {
+		parts.push(`<div class="callout"><p><strong>${esc(app.name)} has no account and no server. What you do in it stays on your device.</strong></p></div>`);
+		parts.push(`<h2>What we collect</h2>
+<p><strong>Nothing.</strong> The App has no account, no sign-in and no backend. We do not collect, transmit, store or have any access to:</p>
+<ul>
+  <li>which lessons you opened or how you answered,</li>
+  <li>anything you type into it,</li>
+  <li>your settings or preferences,</li>
+  <li>analytics, usage statistics, advertising identifiers or crash telemetry.</li>
+</ul>`);
+		parts.push(`<h2>How the App works</h2>
+<ul>
+  <li><strong>The lessons.</strong> They are built into the App. Opening one fetches nothing.</li>
+  <li><strong>Searching them.</strong> The search runs on your device over those same built-in lessons.</li>
+  <li><strong>Your progress.</strong> Which lessons you have tried is kept in the App&rsquo;s own storage on your device. Clearing the App&rsquo;s data or deleting the App removes it, and because we hold no copy it cannot be recovered or restored on another device.</li>
+  <li><strong>Nothing to buy.</strong> There is no purchase, subscription or paywall, so no payment or subscription information exists to collect.</li>
+  <li><strong>Offline.</strong> It needs no network connection to do its job.</li>
 </ul>`);
 	}
 
@@ -984,10 +1016,16 @@ function termsBody(app) {
 <p>${esc(app.name)} is currently offered free of charge. If that ever changes, existing functionality you already have will not be taken away without notice.</p>`);
 	}
 
-	parts.push(`<h2>Device requirements</h2>
+	// onDeviceAI: false means no Apple Intelligence feature is reachable in the app, so this
+	// paragraph would state a requirement for features it does not have. Opt-OUT, so every app
+	// that genuinely has them keeps this text byte-for-byte unchanged.
+	if (app.onDeviceAI !== false) {
+		parts.push(`<h2>Device requirements</h2>
 <p>Some features rely on Apple Intelligence and therefore require iPhone 15 Pro or newer running iOS 26 with Apple Intelligence enabled. On other devices those features report as unavailable rather than degrading to a server. Requirements are set by Apple and may change.</p>
+`);
+	}
 
-<h2>Availability</h2>
+	parts.push(`<h2>Availability</h2>
 <p>The App is provided &ldquo;as is&rdquo;. We do not warrant that it will be uninterrupted or error-free, and we may change, suspend or discontinue features. To the maximum extent permitted by law, our total liability arising from the App is limited to the amount you paid for it in the twelve months before the claim.</p>
 
 <h2>Third-party terms</h2>
@@ -1034,7 +1072,7 @@ function supportBody(app) {
 		}
 	}
 
-	if (app.privacy !== 'internal-sso' && app.privacy !== 'account-leaderboard') {
+	if (app.privacy !== 'internal-sso' && app.privacy !== 'account-leaderboard' && app.onDeviceAI !== false) {
 		parts.push(`<h3>Apple Intelligence says it is unavailable</h3>
 <p>The on-device model requires iPhone 15 Pro or newer running iOS 26, with Apple Intelligence switched on in Settings &rsaquo; Apple Intelligence &amp; Siri, and enough free storage for the model to download. On a simulator it never works — that is expected.</p>`);
 	}

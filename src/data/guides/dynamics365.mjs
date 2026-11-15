@@ -259,6 +259,6 @@ export default {
 	],
 	practice: {
 		heading: 'Practise it, not just read it',
-		body: '<p>Dynamics 365 Cert Prep is in development, with no release date yet. It is built on the same study engine as the TOGAF, ArchiMate and Azure AI apps: explanations on every answer, weakest-topic surfacing, timed mocks and per-topic stars, with an on-device tutor you can ask why an answer is right. The first exam it covers is MB-800, Business Central Functional Consultant, and you can <a href="/dynamics365/app/">practise it in your browser</a> today. Tell me which exam you need next and it moves up the list. It is an independent study aid, not affiliated with or endorsed by Microsoft.</p>',
+		body: '<p>Dynamics 365 Cert Prep is in development, with no release date yet. It holds 16 authored lessons for MB-800, Business Central Functional Consultant, built to Microsoft&rsquo;s own four skill domains at their published weights. Each lesson is one decision with three options, and every option carries its own explanation of why it is right or wrong, with a link to the Microsoft Learn objective it came from. It is a focused starting point rather than complete exam coverage, and you can <a href="/dynamics365/app/">practise it in your browser</a> today. Tell me which exam you need next and it moves up the list. It is an independent study aid, not affiliated with or endorsed by Microsoft.</p>',
 	},
 };
