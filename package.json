@@ -4,7 +4,8 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "node scripts/check-public-clean.mjs && astro build",
+    "site:check-public": "node scripts/check-public-clean.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "apps:build": "node scripts/build-app-pages.mjs",
