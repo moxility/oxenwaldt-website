@@ -14,6 +14,8 @@
     "apps:check-links": "node scripts/check-links.mjs",
     "apps:check-store": "node scripts/check-store-links.mjs",
     "site:images": "node scripts/make-site-images.mjs",
+    "site:share-card": "node scripts/make-main-share-card.mjs",
+    "site:check-share-card": "node scripts/check-share-card.mjs",
     "apps:check-external": "node scripts/check-external-links.mjs",
     "apps:check-reproducible": "node scripts/check-reproducible.mjs",
     "episodes:sync": "python scripts/sync-episodes.py",

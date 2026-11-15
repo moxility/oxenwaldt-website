@@ -53,7 +53,14 @@ const ogImageSrc =
 		? image
 		: image
 			? image.src
-			: '/images/og-image.jpg';
+			// The pages with no image of their own are the ones about HIM - the home page,
+			// /about, /books, /podcast, /speaking - which are exactly what somebody shares
+			// when introducing him. This used to be /images/og-image.jpg, a decorative
+			// contour texture carrying no name, no face and no title, so the most-shared
+			// URLs on a site whose job is promoting him previewed as an anonymous blob.
+			// Magnus picked this card by mail on 15 November 2026 (LA-102).
+			// Regenerate with `npm run site:share-card`.
+			: '/images/og-card-magnus.jpg';
 const ogImageURL = new URL(ogImageSrc, Astro.url);
 
 // Build JSON-LD blocks
