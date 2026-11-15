@@ -1,7 +1,7 @@
 ---
 title: 'Nano Banana just made Photoshop obsolete'
 description: 'Nano Banana just made Photoshop obsolete. Give me hair → Done. 🤯 Threw two AI models into the arena with the world''s simplest request. Nano Banana…'
-pubDate: 'Aug 20 2025'
+pubDate: 2025-08-20
 ---
 
 Nano Banana just made Photoshop obsolete.

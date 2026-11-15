@@ -1,7 +1,7 @@
 ---
 title: 'Why more than 70 of AI Projects Fail Hint Its Not the Tech'
 description: 'Did you know that over 70% of AI projects fail—not due to technology but because of poor data readiness? In this latest episode of Future Bytes, I sit down…'
-pubDate: 'Mar 20 2025'
+pubDate: 2025-03-20
 ---
 
 📌 𝗪𝗵𝘆 𝗺𝗼𝗿𝗲 𝘁𝗵𝗮𝗻 𝟳𝟬% 𝗼𝗳 𝗔𝗜 𝗣𝗿𝗼𝗷𝗲𝗰𝘁𝘀 𝗙𝗮𝗶𝗹 (𝗛𝗶𝗻𝘁: 𝗜𝘁'𝘀 𝗡𝗼𝘁 𝘁𝗵𝗲 𝗧𝗲𝗰𝗵!)

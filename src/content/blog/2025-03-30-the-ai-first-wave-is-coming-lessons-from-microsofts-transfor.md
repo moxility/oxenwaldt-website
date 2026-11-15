@@ -1,7 +1,7 @@
 ---
 title: 'The AI-First Wave is Coming Lessons from Microsofts Transfor'
 description: 'The post and blog by Microsoft Product Manager Jessica Li''s recent update on Dynamics 365 Customer Service is one of many signals. Beyond the rebranding,…'
-pubDate: 'Mar 30 2025'
+pubDate: 2025-03-30
 ---
 
 🌊 𝗧𝗵𝗲 𝗔𝗜-𝗙𝗶𝗿𝘀𝘁 𝗪𝗮𝘃𝗲 𝗶𝘀 𝗖𝗼𝗺𝗶𝗻𝗴: 𝗟𝗲𝘀𝘀𝗼𝗻𝘀 𝗳𝗿𝗼𝗺 𝗠𝗶𝗰𝗿𝗼𝘀𝗼𝗳𝘁'𝘀 𝗧𝗿𝗮𝗻𝘀𝗳𝗼𝗿𝗺𝗮𝘁𝗶𝗼𝗻 ✨

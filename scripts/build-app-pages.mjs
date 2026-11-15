@@ -61,6 +61,31 @@ const appTile = (app) =>
 	`<path fill="none" stroke="${app.accent}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" d="${app.glyph}"/>` +
 	`</svg>`;
 
+/**
+ * Link previews. These pages carried og:title and og:description and no og:image, so
+ * every app link shared in Teams, LinkedIn or Slack rendered as a bare line of text -
+ * the one surface where an app page is doing nothing but promoting him. The card is
+ * built by scripts/make-app-share-images.mjs from the app's own accent and glyph.
+ *
+ * Gated on the file actually being there, the same way the blog post page gates on
+ * its own share image: a card that does not exist would be an og:image pointing at a
+ * 404, which previews worse than no og:image at all.
+ */
+const shareImageTags = (app) => {
+	const rel = `/og/apps/${app.slug}.jpg`;
+	if (!fs.existsSync(path.join(PUBLIC_DIR, 'og', 'apps', `${app.slug}.jpg`))) {
+		return '\n<meta name="twitter:card" content="summary">';
+	}
+	return (
+		`\n<meta property="og:image" content="${OWNER.site}${rel}">` +
+		`\n<meta property="og:image:width" content="1200">` +
+		`\n<meta property="og:image:height" content="630">` +
+		`\n<meta property="og:image:alt" content="${esc(app.name)} - ${esc(app.tagline)}">` +
+		`\n<meta name="twitter:card" content="summary_large_image">` +
+		`\n<meta name="twitter:image" content="${OWNER.site}${rel}">`
+	);
+};
+
 // Search results show about 65 title and 158 description characters, so those two
 // are cut at a word boundary; og:title keeps the full text for link previews.
 // Same rule as src/components/BaseHead.astro.
@@ -87,8 +112,7 @@ function head(app, { title: fullTitle, description: fullDescription, pageUrl, js
 <meta property="og:site_name" content="${esc(app.name)}">
 <meta property="og:url" content="${OWNER.site}${pageUrl}">
 <meta property="og:title" content="${esc(ogTitle ?? fullTitle)}">
-<meta property="og:description" content="${esc(ogDescription ?? description)}">
-<meta name="twitter:card" content="summary">${
+<meta property="og:description" content="${esc(ogDescription ?? description)}">${shareImageTags(app)}${
 		app.unlisted ? '\n<meta name="robots" content="noindex, follow">' : ''
 	}
 <link rel="icon" href="${iconDataUri(app)}">${
@@ -631,7 +655,11 @@ function lastUpdated(app, current, body) {
 function docShell(app, { current, title, heading, body }) {
 	const url = `/${app.slug}/${current}.html`;
 	const updated = lastUpdated(app, current, body);
-	return `${head(app, { title, description: `${title} for ${app.name}.`, pageUrl: url })}
+	// `title` already ends in the app's name, so the old `${title} for ${app.name}.`
+	// put it twice: every legal page read "Privacy Policy - TOGAF 10 Practice for
+	// TOGAF 10 Practice." in search results. Use the bare heading and spend the rest
+	// of the snippet on what the app actually is.
+	return `${head(app, { title, description: `${heading} for ${app.name}. ${app.tagline}`, pageUrl: url })}
 ${siteHeader(app, current)}
 <div class="doc">
   <div class="wrap narrow">

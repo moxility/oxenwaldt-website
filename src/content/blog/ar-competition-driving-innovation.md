@@ -1,7 +1,7 @@
 ---
 title: 'Competition is Paramount: AR Technologies Going Mainstream'
 description: 'The race between Apple, Google, and Microsoft in augmented reality is exactly what the industry needs to drive AR from experimental tech to mainstream product.'
-pubDate: 'May 28 2022'
+pubDate: 2022-05-28
 ---
 
 Competition is paramount to driving AR technologies to become mainstream products. The ongoing race between Apple, Google, and Microsoft in the augmented reality space isn't just interesting—it's essential for the technology's evolution.
