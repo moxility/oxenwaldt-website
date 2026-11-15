@@ -404,13 +404,23 @@ export const BOOKS = [
 				market: 'Sweden',
 				isbn: '9789168594279',
 				verifiedAt: '2026-10-18T22:48:00+00:00',
-			}, {
-				store: 'Adlibris',
-				href: 'https://www.adlibris.com/sv/bok/ai-dont-make-you-smarter-the-partnership-does-9789168594279',
-				market: 'Sweden',
-				isbn: '9789168594279',
-				verifiedAt: '2026-10-18T22:48:00+00:00',
 			}],
+			// Adlibris ebook link HELD from 15 November 2026. It sat here, as the last entry of
+			// this ebook array, directly after Bokus:
+			//   { store: 'Adlibris',
+			//     href: 'https://www.adlibris.com/sv/bok/ai-dont-make-you-smarter-the-partnership-does-9789168594279',
+			//     market: 'Sweden',
+			//     isbn: '9789168594279',
+			//     verifiedAt: '2026-10-18T22:48:00+00:00' }
+			// Why: the target returned "Sidan hittades inte" and Adlibris found ISBN
+			// 9789168594279 zero times in a rendered browser (15 Nov 2026, 16:28-16:34 and
+			// 16:52-16:58 Oslo); the paperback listed on the same reads, so the reader could
+			// return the other answer. An HTTP audit cannot see this: Adlibris answers every
+			// scripted request 429. Cause is with BoD (ticket a4f-10930963).
+			// Removed with Magnus's yes to ask LA-95 (15 Nov 2026 17:16 Oslo), scoped to this
+			// one link and one deploy. RESTORE the entry above verbatim the day the daily BoD
+			// coverage run reports Adlibris listing ebook ISBN 9789168594279 again.
+			// The paperback Adlibris link (ISBN 9789181501575) is unaffected and stays live.
 			audiobook: [{
 				store: 'Spotify',
 				href: 'https://open.spotify.com/show/4ZD3RuwsdIDe7fezfHHtlA',
