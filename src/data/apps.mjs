@@ -598,7 +598,11 @@ export const APPS = [
 		webApp: '/dynamics365/app/',
 		extraLinks: [['Open the web app', '/dynamics365/app/']],
 		name: 'Dynamics 365 Cert Prep',
-		tagline: 'The Dynamics 365 certifications, practised on your phone.',
+		// Was "The Dynamics 365 certifications, practised on your phone." - PLURAL, for an app that
+		// is one exam. Dynamics 365 is a large family (Sales, Customer Service, Field Service,
+		// Finance, Supply Chain, Business Central); this app is MB-800 and one role. Corrected
+		// 15 Nov 2026 on moxapps' measurement of lib/bc-curriculum.ts.
+		tagline: 'MB-800, Business Central, practised on your phone.',
 		category: 'Certification',
 		state: 'building',
 		// No launch plan and no release date (moxapps, 15 Nov 2026, five independent reads each
@@ -616,27 +620,49 @@ export const APPS = [
 		accent: '#2B88D8', // was #0078D4: 4.13:1 on the page background and 4.10:1 under button text; this is 5.01:1 for both (WCAG AA)
 		accent2: '#FFC81E',
 		glyph: 'M30,32 L50,24 L70,32 V68 L50,76 L30,68 Z M50,24 V76 M30,50 H70',
+		// EVERYTHING BELOW WAS CORRECTED 15 Nov 2026 against what the app actually does, measured by
+		// moxapps on the launch tree with a control on each read. The page had claimed four things
+		// that are not true, and the first was the opposite of true:
+		//   - "the same study engine ... already carrying TOGAF 10, ArchiMate 3.2, Azure AI and PMP".
+		//     This is the ONE app in the portfolio that does NOT run that engine. azure-ai102 imports
+		//     lib/questions or lib/topics in seven screens; dynamics365 ships the same two files and
+		//     nothing imports them, every screen being a BcWorkspace re-export or a two-line Redirect.
+		//   - "timed mock exams" / "timed mocks". app/exam.tsx is 117 bytes and redirects to
+		//     /practice. There is no timer in the live path.
+		//   - "practice questions" as something separate from the lessons. The practice IS the 16
+		//     lessons; app/practice.tsx is a 68-byte re-export taking a lesson param.
+		//   - "per-topic stars that survive reinstalling". Wrong twice: there are no per-topic stars
+		//     (the star code is components/game/ and nothing outside it imports it), and progress is
+		//     AsyncStorage under one key, so it dies with app data.
+		// What IS true was kept rather than cut: the per-option explanations are real and better than
+		// the old phrase suggested.
 		lede:
-			'Practice questions, explanations and timed mock exams for Microsoft Dynamics 365 ' +
-			'certification, starting with MB-800, Business Central Functional Consultant. Built on the ' +
-			'same study engine as the TOGAF, ArchiMate and Azure AI apps.',
+			'16 authored lessons for MB-800, Microsoft Dynamics 365 Business Central Functional ' +
+			'Consultant, built to Microsoft’s own four skill domains at their published weights. ' +
+			'Every option carries its own explanation of why it is right or wrong, and every lesson ' +
+			'links the Microsoft Learn objective it came from.',
 		sub: 'In development. No release date yet.',
 		stats: [
-			['MB-800', 'Business Central Functional Consultant, first'],
-			['∞', 'Pro practice and timed mocks, at launch'],
+			['MB-800', 'Business Central Functional Consultant'],
+			['16', 'authored lessons, one decision each'],
 			['0', 'tutor questions will leave your device'],
 			['Soon', 'no date committed'],
 		],
 		features: [
-			['The same study engine', 'The one already carrying TOGAF 10, ArchiMate 3.2, Azure AI and PMP: explanations on every answer, weakest-topic surfacing, timed mocks, and per-topic stars that survive reinstalling.'],
+			// "weakest-topic surfacing" was kept out: moxapps measured it as next-unexplored with a
+			// fallback to a lesson answered wrong (components/bc-workspace.tsx:20), which is not the
+			// same claim. Described as what it does instead.
+			['An explanation for every option', 'Not only the right answer. Each of the three options carries its own line saying why it is right or wrong, and every lesson links the Microsoft Learn objective it came from.'],
+			['Built to Microsoft’s own weights', 'The four published MB-800 skill domains, at the weights Microsoft gives them: setup 20–25%, financials 30–35%, sales and purchasing 10–15%, operations 30–35%.'],
 			['Written by a practitioner', 'Written from Dynamics delivery experience, not a scrape of an exam dump.'],
 			['On-device AI tutor', 'Ask why an answer is right. Runs on the phone via Apple Intelligence — questions never leave the device.'],
-			['Study in the gaps', 'Built for the ten minutes before a meeting, not for a desk.'],
+			['Picks up where you left off', 'It opens the next lesson you have not tried, or returns you to one you answered wrong.'],
 		],
 		privacy: 'account-study',
 		pricing: [{ name: 'Not yet on sale', amount: 'In development', per: 'no release date committed', pro: true, points: ['Expected to match the rest of the range: free daily allowance, Pro at $19.99/mo or $99.99/yr'] }],
 		faq: [
-			['Which exams?', 'MB-800, Microsoft Dynamics 365 Business Central Functional Consultant, comes first, and you can practise it in the browser now. Tell me which exam you need next and it moves up the list.'],
+			// "comes first" implied more were coming, which is a plan this app does not have.
+			['Which exams?', 'One: MB-800, Microsoft Dynamics 365 Business Central Functional Consultant, and you can practise it in the browser now. The 16 lessons are a focused starting point rather than complete exam coverage. Tell me which exam you need next and it moves up the list.'],
 			['Is this a Microsoft product?', 'No. It is an independent study aid, not affiliated with or endorsed by Microsoft.'],
 		],
 		trademark:
