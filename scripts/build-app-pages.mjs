@@ -19,7 +19,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { APPS, GENERATED_APPS, OWNER, STATES, appStoreUrl, bySlug } from '../src/data/apps.mjs';
+import { APPS, GENERATED_APPS, OWNER, PRIVACY_ARCHETYPES, STATES, appStoreUrl, bySlug } from '../src/data/apps.mjs';
 import { GUIDE_FILE, guideHref, guidePage, guideTeaser, guideWords, loadGuides } from './app-guide-page.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -448,6 +448,45 @@ const PRIVACY_HEADLINES = {
 };
 
 /**
+ * A privacy archetype has to exist in three places at once: the documented set
+ * in apps.mjs, the short headlines above, and a body branch in privacyBody().
+ * Miss the third and the policy still builds - it just comes out with no "what
+ * we collect" section and a "we hold no data about you" rights paragraph, which
+ * is a wrong privacy policy published silently. So the three are reconciled
+ * here, before anything is written, and a mismatch stops the build.
+ *
+ * It does NOT check whether the archetype is TRUE of the app. That is a
+ * property of the app's code, not of this repo, and no check here can establish
+ * it - archsim's policy was measured against its source on 15 November 2026 and
+ * four of five assertions held while the fifth (a delete-account control) did
+ * not. Truth needs a dated measurement from the app repo; this only keeps the
+ * three site-side lists from drifting apart.
+ */
+const documented = Object.keys(PRIVACY_ARCHETYPES);
+const headlined = Object.keys(PRIVACY_HEADLINES);
+{
+	const problems = [];
+	for (const key of documented) {
+		if (PRIVACY_ARCHETYPES[key] !== key) problems.push(`PRIVACY_ARCHETYPES["${key}"] is "${PRIVACY_ARCHETYPES[key]}", not its own key`);
+		if (!headlined.includes(key)) problems.push(`"${key}" is documented in apps.mjs but has no PRIVACY_HEADLINES entry`);
+	}
+	for (const key of headlined) {
+		if (!documented.includes(key)) problems.push(`"${key}" has PRIVACY_HEADLINES but is not in PRIVACY_ARCHETYPES in apps.mjs`);
+	}
+	for (const app of GENERATED_APPS) {
+		if (!documented.includes(app.privacy)) problems.push(`${app.slug} declares privacy "${app.privacy}", which is not a documented archetype`);
+	}
+	if (problems.length) {
+		console.error('Privacy archetypes do not reconcile. Nothing was written:');
+		for (const p of problems) console.error(`  - ${p}`);
+		console.error(`
+  documented in apps.mjs: ${documented.join(', ')}`);
+		console.error(`  with headlines here:    ${headlined.join(', ')}`);
+		process.exit(1);
+	}
+}
+
+/**
  * Structured data for a companion landing page: the page itself, its author,
  * the iOS app it promotes (store URL only when appStoreUrl() says it is live),
  * and the FAQ when the app has one. Unlisted apps get none.
@@ -817,6 +856,14 @@ function privacyBody(app) {
   <li><strong>Environment preference</strong> — whether you selected production or staging, stored locally on the device.</li>
   <li><strong>Microphone</strong> — used only while a voice agent session is active, inside the portal. No audio is recorded to a file by the App.</li>
 </ul>`);
+	}
+
+	// Every archetype above pushes at least one block. One that pushes none has
+	// no body branch, and the policy would go out with no "what we collect"
+	// section at all - so refuse rather than publish it.
+	if (parts.length < 2) {
+		console.error(`privacyBody(): archetype "${A}" (${app.slug}) has no body branch in this file. Nothing was written.`);
+		process.exit(1);
 	}
 
 	parts.push(`<h2>What we do not do</h2>

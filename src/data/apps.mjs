@@ -42,6 +42,14 @@ export const STATES = {
  * Privacy archetypes. Each app names one; the generator expands it into the
  * policy body. Keeps thirteen policies factually consistent instead of thirteen
  * separately-drifting documents.
+ *
+ * THIS MAP IS THE DOCUMENTED SET AND build-app-pages.mjs ENFORCES IT. Until
+ * 15 November 2026 nothing imported it, so it had silently drifted: `aidfsgame`
+ * had been running on `account-leaderboard`, which the generator handles and
+ * this map did not list. A documented set that nothing reads documents nothing.
+ * Adding an archetype means adding it here, giving it a PRIVACY_HEADLINES entry
+ * and giving it a body branch in privacyBody(); the generator refuses to build
+ * if any of the three is missing.
  */
 export const PRIVACY_ARCHETYPES = {
 	/** Supabase account + practice history + subscription + on-device tutor. */
@@ -52,6 +60,8 @@ export const PRIVACY_ARCHETYPES = {
 	'anon-progress': 'anon-progress',
 	/** As above, but onboarding optionally asks for email/name/company/role. */
 	'anon-optional-profile': 'anon-optional-profile',
+	/** Play offline with no account; signing in is only for the leaderboard. */
+	'account-leaderboard': 'account-leaderboard',
 	/** Corporate SSO wrapper around an internal web portal. */
 	'internal-sso': 'internal-sso',
 };
