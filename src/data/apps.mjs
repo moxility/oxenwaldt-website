@@ -496,6 +496,9 @@ export const APPS = [
 		category: 'The book',
 		// Stage 0 prototype, not in the launch train (moxapps, 10 Nov 2026): not "preparing for submission".
 		state: 'building',
+		// No launch plan and no release date (moxapps, 10 Nov 2026): Stage 0 prototype; its five-tester Go/No-go gate has never run and ASC 6798724590 holds only an empty 1.0 draft.
+		// Magnus has not ruled on shipping it, so the page must not promise a launch.
+		launchPlan: false, // partnership
 		ascId: '6798724590',
 		bundleId: 'com.moxapps.partnership',
 		version: '1.0',
@@ -538,6 +541,9 @@ export const APPS = [
 		tagline: 'You are the hiring manager. The candidate is an AI with a hidden persona.',
 		category: 'Games',
 		state: 'building',
+		// No launch plan and no release date (moxapps, 10 Nov 2026): pilot concept with no ASC record, never built on EAS.
+		// Magnus has not ruled on shipping it, so the page must not promise a launch.
+		launchPlan: false, // interview
 		ascId: null,
 		bundleId: 'com.moxapps.interview',
 		version: '1.0',
@@ -626,6 +632,9 @@ export const APPS = [
 		tagline: 'Run the architecture. Live with the decisions.',
 		category: 'Games',
 		state: 'building',
+		// No launch plan and no release date (moxapps, 10 Nov 2026): legacy prototype, no ASC record.
+		// Magnus has not ruled on shipping it, so the page must not promise a launch.
+		launchPlan: false, // archsim
 		ascId: null,
 		bundleId: 'com.moxapps.archsim',
 		version: '1.0',

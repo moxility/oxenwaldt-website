@@ -346,12 +346,19 @@ function ctaBlock(app) {
         <span class="cta-note">Distributed internally through TestFlight — not on the App Store</span>
       </div>`;
 	}
-	const subject = encodeURIComponent(`${app.name} — tell me when it launches`);
+	// An app with launchPlan: false is in no launch plan and has no date, so "tell me when it
+	// launches" promises something nobody has decided. Ask to be told IF it ships instead, and
+	// say plainly that there is no date. The interest route stays; only the promise goes.
+	const promised = app.launchPlan !== false;
+	const subject = encodeURIComponent(`${app.name} — tell me ${promised ? 'when it launches' : 'if it ships'}`);
+	const askBody = promised
+		? `Hi Magnus, please let me know when ${app.name} is available.`
+		: `Hi Magnus, please let me know if ${app.name} ever ships.`;
 	return `
       <div class="cta">
-        <a class="btn btn-primary" href="mailto:${OWNER.email}?subject=${subject}&amp;body=${encodeURIComponent(`Hi Magnus, please let me know when ${app.name} is available.`)}">Tell me when it launches</a>
+        <a class="btn btn-primary" href="mailto:${OWNER.email}?subject=${subject}&amp;body=${encodeURIComponent(askBody)}">${promised ? 'Tell me when it launches' : 'Tell me if this ships'}</a>
         ${url ? `<a class="btn btn-ghost" href="${url}">App Store listing</a>` : `<a class="btn btn-ghost" href="/apps/">See the other apps</a>`}
-        <span class="cta-note">${esc(STATES[app.state].label)}</span>
+        <span class="cta-note">${esc(STATES[app.state].label)}${promised ? '' : ' &middot; no release date'}</span>
       </div>`;
 }
 
