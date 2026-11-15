@@ -601,6 +601,14 @@ export const APPS = [
 		tagline: 'The Dynamics 365 certifications, practised on your phone.',
 		category: 'Certification',
 		state: 'building',
+		// No launch plan and no release date (moxapps, 15 Nov 2026, five independent reads each
+		// with a control): absent from tools/play-launch/apps.json, 0 mentions in the 10 Nov
+		// release sequence, no App Store Connect record for com.moxapps.dynamics365 among the 10
+		// on the account, no expo.extra.eas.projectId so no cloud build has ever existed, and no
+		// marketing/play assets. Its own app.json says "full exam coverage and demand validation
+		// are pending". Magnus has not ruled on shipping it, so the page must not promise one.
+		// NOT abandoned: a real app with real content. This is about the promise, not the app.
+		launchPlan: false, // dynamics365
 		ascId: null,
 		bundleId: 'com.moxapps.dynamics365',
 		version: '1.0',

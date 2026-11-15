@@ -343,15 +343,24 @@ function ctaBlock(app) {
 	// A playable web build beats every other call to action, including a live store
 	// listing — it is the only one that costs the visitor nothing to try.
 	if (app.webApp) {
+		// launchPlan: false is honoured HERE as well as in the fallback below, and that is the
+		// whole point of this block. This branch returns before the fallback is ever reached, so
+		// until 15 Nov 2026 the flag did nothing at all on an app that has a webApp - silently,
+		// with no error and no diff. dynamics365 went on offering "tell me when the iPhone app
+		// lands" for an app with no launch plan purely because it also has a browser build.
+		const promised = app.launchPlan !== false;
+		const ask = promised
+			? { subject: `${app.name} — tell me when it launches`, label: 'Tell me when the iPhone app lands' }
+			: { subject: `${app.name} — tell me if the iPhone app ships`, label: 'Tell me if the iPhone app ships' };
 		const secondary =
 			state.cta === 'download' && url
 				? `<a class="btn btn-ghost" href="${url}">Download on the App Store</a>`
-				: `<a class="btn btn-ghost" href="mailto:${OWNER.email}?subject=${encodeURIComponent(`${app.name} — tell me when it launches`)}">Tell me when the iPhone app lands</a>`;
+				: `<a class="btn btn-ghost" href="mailto:${OWNER.email}?subject=${encodeURIComponent(ask.subject)}">${ask.label}</a>`;
 		return `
       <div class="cta">
         <a class="btn btn-primary" href="${app.webApp}">${app.webTool ? esc(app.webTool.cta) : 'Use it in your browser'}</a>
         ${secondary}
-        <span class="cta-note">${app.webTool ? 'Free &middot; runs in your browser' : app.webAppAccount ? 'No install &middot; free account' : 'No install, no account to start'} &middot; ${esc(state.label)} on iPhone</span>
+        <span class="cta-note">${app.webTool ? 'Free &middot; runs in your browser' : app.webAppAccount ? 'No install &middot; free account' : 'No install, no account to start'} &middot; ${esc(state.label)} on iPhone${promised ? '' : ' &middot; no release date'}</span>
       </div>`;
 	}
 
