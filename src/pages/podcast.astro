@@ -6,10 +6,9 @@ import Header from '../components/Header.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import { SITE_TITLE } from '../consts';
 import { thumb } from '../data/images.mjs';
+import { byEpisodeNumber } from '../data/posts.mjs';
 
-const episodes = (await getCollection('episodes')).sort(
-	(a, b) => b.data.episodeNumber - a.data.episodeNumber,
-);
+const episodes = (await getCollection('episodes')).sort(byEpisodeNumber);
 ---
 
 <!doctype html>
@@ -56,7 +55,7 @@ const episodes = (await getCollection('episodes')).sort(
 								<div class="episode-num">#{episode.data.episodeNumber}</div>
 								<div class="episode-body">
 									<div class="episode-meta">
-										<time><FormattedDate date={episode.data.pubDate} /></time>
+										<FormattedDate date={episode.data.pubDate} />
 										<span class="dot">·</span>
 										<span>{episode.data.duration}</span>
 										{episode.data.guest && (<><span class="dot">·</span><span class="guest">Guest: {episode.data.guest}</span></>)}

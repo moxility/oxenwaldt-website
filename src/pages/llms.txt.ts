@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import { SITE_URL, PERSON, PODCAST } from '../consts';
 import { PUBLIC_APPS, STATES, appStoreUrl } from '../data/apps.mjs';
 import { BOOKS, bookFormats, fullTitle } from '../data/books.mjs';
+import { byEpisodeNumber, byNewest, byNewestEvent } from '../data/posts.mjs';
 
 // The free reference guides (scripts/build-app-pages.mjs writes /<slug>/guide.html from these).
 const GUIDES: Record<string, { title: string }> = Object.fromEntries(
@@ -17,15 +18,9 @@ const GUIDES: Record<string, { title: string }> = Object.fromEntries(
 // to understand a site's purpose and key content. See https://llmstxt.org/
 
 export const GET: APIRoute = async () => {
-	const posts = (await getCollection('blog')).filter((p) => !p.data.hidden).sort(
-		(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-	);
-	const episodes = (await getCollection('episodes')).sort(
-		(a, b) => b.data.episodeNumber - a.data.episodeNumber,
-	);
-	const speaking = (await getCollection('speaking')).sort(
-		(a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
-	);
+	const posts = (await getCollection('blog')).filter((p) => !p.data.hidden).sort(byNewest);
+	const episodes = (await getCollection('episodes')).sort(byEpisodeNumber);
+	const speaking = (await getCollection('speaking')).sort(byNewestEvent);
 
 	const lines: string[] = [];
 	lines.push(`# ${PERSON.name} — ${PERSON.jobTitle} at ${PERSON.worksFor}`);

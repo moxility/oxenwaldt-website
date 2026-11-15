@@ -38,7 +38,19 @@ export const PERSON = {
 		'Enterprise architecture',
 	],
 	alumniOf: 'Columbus Global',
-	nationality: 'NO',
+	/*
+	 * nationality is deliberately not stated. It said 'NO' until 14 November 2026 and
+	 * nothing here could establish that. The only other source is Wikidata Q139624321,
+	 * which the sameAs list above links: a single-revision item created on 3 May 2026 by
+	 * an anonymous temporary account, with country of citizenship set in that one edit
+	 * and never touched since. So the two records corroborate each other only because
+	 * one may have come from the other.
+	 *
+	 * Schema.org requires it for nothing and no rich result uses it, while a wrong
+	 * machine-readable claim about a person's citizenship is ingested by knowledge
+	 * graphs and is hard to retract. An absent claim beats a possibly wrong one.
+	 * If Magnus wants a nationality stated, he says which and it goes back.
+	 */
 };
 
 export const PODCAST = {

@@ -11,6 +11,11 @@
 <meta property="og:url" content="https://www.oxenwaldt.com/aiact/index.html">
 <meta property="og:title" content="EU AI Act Navigator &mdash; Article 50 is already live">
 <meta property="og:description" content="The Digital Omnibus moved the high-risk deadlines. It did not move Article 50. Find your AI, classify it honestly, and export the registry &mdash; entirely on device.">
+<meta property="og:image" content="https://www.oxenwaldt.com/og/apps/aiact.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="EU AI Act Navigator - find your AI, classify it honestly, export the registry.">
+<meta name="twitter:image" content="https://www.oxenwaldt.com/og/apps/aiact.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="EU AI Act Navigator &mdash; Article 50 is already live">
 <meta name="twitter:description" content="The Digital Omnibus moved the high-risk deadlines. It did not move Article 50. Find your AI, classify it honestly, and export the registry &mdash; entirely on device.">
@@ -77,6 +82,11 @@
   .btn-primary { background: var(--gold); color: #16110A; box-shadow: 0 10px 30px rgba(255,200,30,0.16); }
   .btn-primary:hover { background: #FFD44E; }
   .btn-ghost { border: 1px solid var(--line); color: var(--text); }
+  /* Not a button: the App Store listing does not exist yet, so this states status
+     and must not look pressable. It used to be an anchor to a bare fragment styled as
+     the primary call to action - the most prominent control on the page, and clicking
+     it did nothing. apps:check-links cannot catch that: "#" is a valid anchor. */
+  .btn-soon { border: 1px dashed var(--line); color: var(--muted, #9AA7BD); cursor: default; }
   .btn-ghost:hover { border-color: rgba(76,141,255,0.6); color: #fff; }
   .cta-note { font-size: 14px; color: var(--muted); }
 
@@ -195,7 +205,7 @@
           registry as a document. Everything stays on the device.
         </p>
         <div class="cta">
-          <a class="btn btn-primary" href="#">Coming to the App Store</a>
+          <span class="btn btn-soon" aria-disabled="true">Coming to the App Store</span>
           <a class="btn btn-ghost" href="/aiact/act.html">Read the post-Omnibus timeline</a>
           <span class="cta-note">iPhone &middot; iOS 26 &middot; works offline</span>
         </div>

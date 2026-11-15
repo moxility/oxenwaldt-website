@@ -9,12 +9,10 @@ import FormattedDate from '../components/FormattedDate.astro';
 
 import { PUBLIC_APPS } from '../data/apps.mjs';
 import { BOOKS } from '../data/books.mjs';
-import { isEssay } from '../data/posts.mjs';
+import { byNewest, isEssay } from '../data/posts.mjs';
 import { thumb } from '../data/images.mjs';
 
-const posts = (await getCollection('blog')).filter(isEssay).sort(
-	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-).slice(0, 6);
+const posts = (await getCollection('blog')).filter(isEssay).sort(byNewest).slice(0, 6);
 
 // Front-page strip: the shipped ones first, so the row leads with what you can
 // actually download rather than with what is still in review.
@@ -137,9 +135,9 @@ const appIcon = (app: { accent: string; glyph: string }) =>
 					{posts.map((post) => (
 						<article class="post-row">
 							<a href={`/blog/${post.id}/`} class="post-link">
-								<time class="post-date">
+								<span class="post-date">
 									<FormattedDate date={post.data.pubDate} />
-								</time>
+								</span>
 								<h3 class="post-title">{post.data.title}</h3>
 								<p class="post-desc">{post.data.description}</p>
 							</a>

@@ -1,7 +1,7 @@
 ---
 title: 'The AI Express A Leadership Journey Into the Unknown'
 description: 'Imagine stepping onto a high-speed train toward the horizon. No map. There is no clear destination. Just the certainty that it''s racing toward the…'
-pubDate: 'Mar 06 2025'
+pubDate: 2025-03-06
 ---
 
 🚆 𝗧𝗵𝗲 𝗔𝗜 𝗘𝘅𝗽𝗿𝗲𝘀𝘀: 𝗔 𝗟𝗲𝗮𝗱𝗲𝗿𝘀𝗵𝗶𝗽 𝗝𝗼𝘂𝗿𝗻𝗲𝘆 𝗜𝗻𝘁𝗼 𝘁𝗵𝗲 𝗨𝗻𝗸𝗻𝗼𝘄𝗻 🌟

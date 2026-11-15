@@ -1,7 +1,7 @@
 ---
 title: 'What if LLM providers credited us for every buggy line of co'
 description: 'What if LLM providers credited us for every buggy line of code their AI generates? Right now, we pay equally for tokens that produce functional solutions…'
-pubDate: 'Jun 12 2025'
+pubDate: 2025-06-12
 ---
 
 What if LLM providers credited us for every buggy line of code their AI generates?

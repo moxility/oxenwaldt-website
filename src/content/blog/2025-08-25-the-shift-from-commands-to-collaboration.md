@@ -1,7 +1,7 @@
 ---
 title: 'The Shift From Commands to Collaboration'
 description: '🚀 The Shift: From Commands to Collaboration Stop telling software what to do, start discussing what we should do together. The Transformation: • Instruction…'
-pubDate: 'Aug 25 2025'
+pubDate: 2025-08-25
 ---
 
 🚀 The Shift: From Commands to Collaboration

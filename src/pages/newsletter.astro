@@ -6,6 +6,7 @@ import Header from '../components/Header.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import { NEWSLETTER_URL, PODCAST, SITE_TITLE } from '../consts';
 import newsletter from '../data/newsletter-editions.json';
+import { byEpisodeNumber } from '../data/posts.mjs';
 
 // The newsletter and the weekly AI News episode are the same stories. The LinkedIn
 // newsletter "Weekly AI news for business" (published from the Columbus page, and
@@ -14,7 +15,7 @@ import newsletter from '../data/newsletter-editions.json';
 // the Acast sync keeps current, rather than from a hand-kept list of articles.
 const aiNews = (await getCollection('episodes'))
 	.filter((e) => e.data.tags?.includes('AI News'))
-	.sort((a, b) => b.data.episodeNumber - a.data.episodeNumber);
+	.sort(byEpisodeNumber);
 const [latest, ...earlier] = aiNews;
 const recent = earlier.slice(0, 5);
 
@@ -60,7 +61,7 @@ const listenUrl = (ep) => edition(ep)?.spotifyEpisodeUrl ?? ep.data.spotifyUrl ?
 					<h2>Latest edition</h2>
 					<article class="week-card">
 						<p class="week-meta">
-							<time><FormattedDate date={latest.data.pubDate} /></time>
+							<FormattedDate date={latest.data.pubDate} />
 							<span>· #{latest.data.episodeNumber} · {latest.data.duration}</span>
 						</p>
 						<h3>{edition(latest)?.headline ?? latest.data.title}</h3>
@@ -105,7 +106,7 @@ const listenUrl = (ep) => edition(ep)?.spotifyEpisodeUrl ?? ep.data.spotifyUrl ?
 					<div class="issues">
 						{recent.map((e) => (
 							<article class="issue">
-								<time><FormattedDate date={e.data.pubDate} /></time>
+								<FormattedDate date={e.data.pubDate} />
 								<h3>
 									<a href={edition(e)?.url ?? listenUrl(e)} target="_blank" rel="noopener noreferrer">
 										{edition(e)?.headline ?? e.data.title}
