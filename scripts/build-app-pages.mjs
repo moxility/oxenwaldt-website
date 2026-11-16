@@ -829,7 +829,7 @@ function privacyBody(app) {
 <p>On first launch the App signs you in <strong>anonymously</strong> via Supabase. No email, no password and no personal details are required to use it.</p>
 <p>During onboarding the App optionally asks for:</p>
 <ul>
-  <li><strong>Email address</strong> — if you provide it, we use it to identify your account across devices and to contact you about the App.</li>
+  <li><strong>Email address</strong> — ${app.privacyOverrides?.optionalProfile?.email ?? 'if you provide it, we use it to identify your account across devices and to contact you about the App.'}</li>
   <li><strong>Name, company, role, country</strong> — if you provide these, they help us understand who the App is reaching.</li>
 </ul>
 <p><strong>Every one of those fields is skippable</strong>, and the App works fully without them.</p>
@@ -839,15 +839,15 @@ function privacyBody(app) {
   <li><strong>Plan checkmarks</strong> — which items you have marked complete on the ninety-day plan.</li>
   <li><strong>Runtime preferences</strong> — which Advisor tier you have chosen.</li>
 </ul>
-<p>This lives on your device and syncs to your anonymous account row in Supabase, so your progress survives reinstalls when you have provided an email.</p>
+<p>${app.privacyOverrides?.optionalProfile?.progress ?? 'This lives on your device and syncs to your anonymous account row in Supabase, so your progress survives reinstalls when you have provided an email.'}</p>
 <h3>Diagnostics</h3>
 <p>We use <a href="https://sentry.io">Sentry</a> for crash reporting. A crash report includes the stack trace, device model and OS version. Crash reports do not include your email or profile fields.</p>
 <h3>Product analytics</h3>
-<p>We use <a href="https://posthog.com">PostHog</a> to understand which screens are visited and which features are used, so we can improve the App. PostHog events are linked to a randomly generated app-install identifier, not to your email address. You can opt out by deleting the App.</p>
+<p>${app.privacyOverrides?.analytics ?? 'We use <a href="https://posthog.com">PostHog</a> to understand which screens are visited and which features are used, so we can improve the App. PostHog events are linked to a randomly generated app-install identifier, not to your email address. You can opt out by deleting the App.'}</p>
 <h3>AI Advisor</h3>
 <p>The Advisor runs entirely on your iPhone via Apple Foundation Models, which requires iPhone 15 Pro or newer with Apple Intelligence enabled. <strong>Your Advisor conversations never leave your device.</strong> We do not collect, store or have any access to anything you type into the Advisor.</p>
 <h2>Data storage</h2>
-<p>Account and progress data are stored in Supabase (Postgres) in the EU (Frankfurt region). Crash reports are stored by Sentry. Product analytics are stored by PostHog in its US region.</p>`);
+<p>${app.privacyOverrides?.optionalProfile?.storage ?? 'Account and progress data are stored in Supabase (Postgres) in the EU (Frankfurt region).'} Crash reports are stored by Sentry. Product analytics are stored by PostHog in its US region.</p>`);
 	}
 
 	if (A === 'account-leaderboard') {
@@ -928,7 +928,7 @@ function privacyBody(app) {
 <ul>
   <li><strong>Access</strong> all data we hold about you by emailing <a href="mailto:${OWNER.email}">${OWNER.email}</a>.</li>
   <li><strong>Correct</strong> any profile field by contacting us.</li>
-  <li><strong>Delete</strong> your account and all associated data by emailing us — we will action it within 30 days. Deleting the App also removes everything held on the device.</li>
+  <li><strong>Delete</strong> ${app.privacyOverrides?.deletion ?? 'your account and all associated data by emailing us — we will action it within 30 days. Deleting the App also removes everything held on the device.'}</li>
   <li><strong>Export</strong> your progress${A === 'anon-optional-profile' ? ' and profile' : A === 'account-leaderboard' ? ' and leaderboard entries' : ''} by emailing us; we will provide a JSON export within 30 days.</li>
 </ul>`);
 	} else {

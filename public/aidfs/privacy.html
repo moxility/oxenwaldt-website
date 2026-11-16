@@ -192,14 +192,14 @@
 <div class="doc">
   <div class="wrap narrow">
     <h1>Privacy Policy</h1>
-    <p class="updated">AI Don't Fix Stupidity &middot; Last updated 2026-08-31</p>
+    <p class="updated">AI Don't Fix Stupidity &middot; Last updated 2026-11-16</p>
 <p>This Privacy Policy describes how the iOS app <strong>AI Don't Fix Stupidity</strong> (the &ldquo;App&rdquo;), developed by Magnus Oxenwaldt (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;), collects, uses and shares information.</p>
 <h2>What we collect</h2>
 <h3>Account information (optional)</h3>
 <p>On first launch the App signs you in <strong>anonymously</strong> via Supabase. No email, no password and no personal details are required to use it.</p>
 <p>During onboarding the App optionally asks for:</p>
 <ul>
-  <li><strong>Email address</strong> — if you provide it, we use it to identify your account across devices and to contact you about the App.</li>
+  <li><strong>Email address</strong> — if you provide one during onboarding, we store it with your optional profile and may contact you about the book or the shift, as described in the onboarding consent. Providing a profile email does not create an email-and-password sign-in or enable progress recovery by itself.</li>
   <li><strong>Name, company, role, country</strong> — if you provide these, they help us understand who the App is reaching.</li>
 </ul>
 <p><strong>Every one of those fields is skippable</strong>, and the App works fully without them.</p>
@@ -209,15 +209,15 @@
   <li><strong>Plan checkmarks</strong> — which items you have marked complete on the ninety-day plan.</li>
   <li><strong>Runtime preferences</strong> — which Advisor tier you have chosen.</li>
 </ul>
-<p>This lives on your device and syncs to your anonymous account row in Supabase, so your progress survives reinstalls when you have provided an email.</p>
+<p>Guest progress is stored locally on your device and is not synced to Supabase. Creating an email-and-password account and signing in enables account sync for your assessment, plan, XP and worked tool answers. Complete email confirmation if requested. Only progress that has successfully synced can be recovered by signing into that same account on another device or after reinstalling. Advisor runtime preferences stay on the device.</p>
 <h3>Diagnostics</h3>
 <p>We use <a href="https://sentry.io">Sentry</a> for crash reporting. A crash report includes the stack trace, device model and OS version. Crash reports do not include your email or profile fields.</p>
 <h3>Product analytics</h3>
-<p>We use <a href="https://posthog.com">PostHog</a> to understand which screens are visited and which features are used, so we can improve the App. PostHog events are linked to a randomly generated app-install identifier, not to your email address. You can opt out by deleting the App.</p>
+<p>When <a href="https://posthog.com">PostHog</a> is configured, the App uses it to understand screen visits and feature usage. Events can be linked to your account identifier. On sign-in and when you save your optional profile, the App can also send your email address and supplied profile fields to PostHog. These events are not necessarily anonymous.</p>
 <h3>AI Advisor</h3>
 <p>The Advisor runs entirely on your iPhone via Apple Foundation Models, which requires iPhone 15 Pro or newer with Apple Intelligence enabled. <strong>Your Advisor conversations never leave your device.</strong> We do not collect, store or have any access to anything you type into the Advisor.</p>
 <h2>Data storage</h2>
-<p>Account and progress data are stored in Supabase (Postgres) in the EU (Frankfurt region). Crash reports are stored by Sentry. Product analytics are stored by PostHog in its US region.</p>
+<p>Supabase stores your account identity and any optional profile you provide, including while you use the App as a guest. It also stores successfully synced progress for signed-in, non-anonymous accounts. Guest progress and Advisor runtime preferences remain on the device. Supabase data is stored in the EU (Frankfurt region). Crash reports are stored by Sentry. Product analytics are stored by PostHog in its US region.</p>
 <h2>What we do not do</h2>
 <ul>
   <li>We do not sell your data to third parties.</li>
@@ -229,7 +229,7 @@
 <ul>
   <li><strong>Access</strong> all data we hold about you by emailing <a href="mailto:magnus@oxenwaldt.com">magnus@oxenwaldt.com</a>.</li>
   <li><strong>Correct</strong> any profile field by contacting us.</li>
-  <li><strong>Delete</strong> your account and all associated data by emailing us — we will action it within 30 days. Deleting the App also removes everything held on the device.</li>
+  <li><strong>Delete</strong> your account from Settings &rsaquo; Delete my account, then confirm. This requests deletion of your Supabase account, profile and synced progress. After success, the App clears its locally stored progress and starts a new guest session. If deletion fails, an error is shown. You can also email us for help with deletion; we will action email requests within 30 days. Uninstalling the App does not request deletion of your server account or profile.</li>
   <li><strong>Export</strong> your progress and profile by emailing us; we will provide a JSON export within 30 days.</li>
 </ul>
 <h2>Children</h2>
