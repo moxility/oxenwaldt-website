@@ -841,13 +841,13 @@ function privacyBody(app) {
 </ul>
 <p>${app.privacyOverrides?.optionalProfile?.progress ?? 'This lives on your device and syncs to your anonymous account row in Supabase, so your progress survives reinstalls when you have provided an email.'}</p>
 <h3>Diagnostics</h3>
-<p>We use <a href="https://sentry.io">Sentry</a> for crash reporting. A crash report includes the stack trace, device model and OS version. Crash reports do not include your email or profile fields.</p>
+<p>${app.privacyOverrides?.diagnostics ?? 'We use <a href="https://sentry.io">Sentry</a> for crash reporting. A crash report includes the stack trace, device model and OS version. Crash reports do not include your email or profile fields.'}</p>
 <h3>Product analytics</h3>
 <p>${app.privacyOverrides?.analytics ?? 'We use <a href="https://posthog.com">PostHog</a> to understand which screens are visited and which features are used, so we can improve the App. PostHog events are linked to a randomly generated app-install identifier, not to your email address. You can opt out by deleting the App.'}</p>
 <h3>AI Advisor</h3>
 <p>The Advisor runs entirely on your iPhone via Apple Foundation Models, which requires iPhone 15 Pro or newer with Apple Intelligence enabled. <strong>Your Advisor conversations never leave your device.</strong> We do not collect, store or have any access to anything you type into the Advisor.</p>
 <h2>Data storage</h2>
-<p>${app.privacyOverrides?.optionalProfile?.storage ?? 'Account and progress data are stored in Supabase (Postgres) in the EU (Frankfurt region).'} Crash reports are stored by Sentry. Product analytics are stored by PostHog in its US region.</p>`);
+<p>${app.privacyOverrides?.optionalProfile?.storage ?? 'Account and progress data are stored in Supabase (Postgres) in the EU (Frankfurt region).'} ${app.privacyOverrides?.storageServices ?? 'Crash reports are stored by Sentry. Product analytics are stored by PostHog in its US region.'}</p>`);
 	}
 
 	if (A === 'account-leaderboard') {
