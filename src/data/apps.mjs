@@ -56,6 +56,8 @@ export const PRIVACY_ARCHETYPES = {
 	'account-study': 'account-study',
 	/** No account, no server, nothing leaves the device. */
 	'on-device-only': 'on-device-only',
+	/** No account or server, and no on-device AI claim; lessons are bundled locally. */
+	'on-device-preview': 'on-device-preview',
 	/** Anonymous session minted on launch; progress synced, no email. */
 	'anon-progress': 'anon-progress',
 	/** As above, but onboarding optionally asks for email/name/company/role. */
