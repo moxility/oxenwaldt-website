@@ -10,6 +10,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 import { APPS } from './src/data/apps.mjs';
+import appCanonicals from './scripts/app-canonical-integration.mjs';
 import { guideHref, guideSlugs } from './scripts/app-guide-page.mjs';
 
 const SITE = 'https://www.oxenwaldt.com';
@@ -49,6 +50,7 @@ export default defineConfig({
       customPages: appPages,
       filter: (page) => !hiddenPaths.has(new URL(page).pathname),
     }),
+    appCanonicals(),
   ],
 
   vite: {
