@@ -603,6 +603,8 @@ export const APPS = [
 		// Finance, Supply Chain, Business Central); this app is MB-800 and one role. Corrected
 		// 15 Nov 2026 on moxapps' measurement of lib/bc-curriculum.ts.
 		tagline: 'MB-800, Business Central, practised on your phone.',
+		// Aggregate catalog surfaces retain their existing copy until that separate scope is approved.
+		catalogTagline: 'The Dynamics 365 certifications, practised on your phone.',
 		category: 'Certification',
 		state: 'building',
 		// No launch plan and no release date (moxapps, 15 Nov 2026, five independent reads each

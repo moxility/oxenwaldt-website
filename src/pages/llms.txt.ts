@@ -79,7 +79,7 @@ export const GET: APIRoute = async () => {
 		const store = appStoreUrl(app);
 		const guide = app.generated ? GUIDES[app.slug] : undefined;
 		lines.push(
-			`- [${app.name}](${SITE_URL}/${app.slug}/index.html) — ${app.tagline} Status: ${STATES[app.state].label}.${store ? ` App Store: ${store}` : ''}${app.webApp ? ` Playable in a browser, no install: ${SITE_URL}${app.webApp}` : ''}${guide ? ` Free reference: [${guide.title}](${SITE_URL}/${app.slug}/guide.html)` : ''}`,
+			`- [${app.name}](${SITE_URL}/${app.slug}/index.html) — ${app.catalogTagline ?? app.tagline} Status: ${STATES[app.state].label}.${store ? ` App Store: ${store}` : ''}${app.webApp ? ` Playable in a browser, no install: ${SITE_URL}${app.webApp}` : ''}${guide ? ` Free reference: [${guide.title}](${SITE_URL}/${app.slug}/guide.html)` : ''}`,
 		);
 	}
 	lines.push('');

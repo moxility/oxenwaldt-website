@@ -87,7 +87,7 @@ const jsonLd = {
 										<img class="icon" src={iconFor(app)} alt="" width="52" height="52" loading="lazy" />
 										<div class="body">
 											<h3>{app.name}</h3>
-											<p class="tag">{app.tagline}</p>
+											<p class="tag">{app.catalogTagline ?? app.tagline}</p>
 											<p class={`state ${state.tone}`}>
 												<span class="dot" />
 												{state.label}
