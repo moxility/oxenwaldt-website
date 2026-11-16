@@ -1,0 +1,57 @@
+// Local browser export of the TOGAF 10 or PMP app for oxenwaldt.com/<slug>/app/.
+// No EAS/native build, upload or deployment. Mirrors the 17 Oct 2026 exports (site 4ba3ee6):
+// WEB_BASE_URL subpath, Supabase public URL and anon key only, no PostHog/Sentry/RevenueCat keys.
+// Usage: node build-web.mjs <togaf10|pmp> <outDirName>
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const [slug, outName] = process.argv.slice(2);
+const REF = { togaf10: 'olyphqemfckcdsppzqtz', pmp: 'tggjvlmrdgxglrlpzcou' }[slug];
+if (!REF || !outName) throw new Error('usage: node build-web.mjs <togaf10|pmp> <outDirName>');
+const source = path.join(here, slug, 'app-source');
+
+// The public pair from the app's own eas.json, checked against the backend the live bundle uses.
+const eas = JSON.parse(fs.readFileSync(path.join(source, 'eas.json'), 'utf8'));
+const env = Object.values(eas.build).map((p) => p.env || {}).find((e) => e.EXPO_PUBLIC_SUPABASE_URL && e.EXPO_PUBLIC_SUPABASE_ANON_KEY);
+const config = { EXPO_PUBLIC_SUPABASE_URL: env.EXPO_PUBLIC_SUPABASE_URL, EXPO_PUBLIC_SUPABASE_ANON_KEY: env.EXPO_PUBLIC_SUPABASE_ANON_KEY };
+const claims = JSON.parse(Buffer.from(config.EXPO_PUBLIC_SUPABASE_ANON_KEY.split('.')[1], 'base64url'));
+if (claims.role !== 'anon' || claims.ref !== REF || config.EXPO_PUBLIC_SUPABASE_URL !== `https://${REF}.supabase.co`) throw new Error('Wrong app/backend');
+
+// Browser-only hosting prefix; the committed native app.json stays unchanged (shim is untracked).
+fs.writeFileSync(path.join(source, 'app.config.js'), `// Browser-only hosting prefix; the committed native app config stays unchanged.
+module.exports = ({ config }) => {
+  if (process.env.WEB_BASE_URL) {
+    config.experiments = { ...config.experiments, baseUrl: process.env.WEB_BASE_URL };
+  }
+  return config;
+};
+`);
+
+const childEnv = { ...process.env };
+for (const key of Object.keys(childEnv)) {
+  if (/^(EXPO_PUBLIC_|EXPO_TOKEN$|EAS_|SENTRY_|POSTHOG_|REVENUECAT_)/i.test(key)) delete childEnv[key];
+}
+Object.assign(childEnv, config, {
+  WEB_BASE_URL: `/${slug}/app`,
+  EXPO_NO_DOTENV: '1',
+  EXPO_NO_TELEMETRY: '1',
+  EXPO_OFFLINE: '1',
+  CI: '1',
+  NODE_OPTIONS: '--max-old-space-size=2048',
+});
+const logPath = path.join(here, slug, `${outName}.log`);
+const log = fs.openSync(logPath, 'w');
+try {
+  const result = spawnSync(process.execPath, [
+    path.join(source, 'node_modules', 'expo', 'bin', 'cli'),
+    'export', '--platform', 'web', '--output-dir', path.join(here, slug, outName), '--max-workers', '1', '--clear',
+  ], { cwd: source, env: childEnv, stdio: ['ignore', log, log] });
+  if (result.error) throw result.error;
+  if (result.status !== 0) throw new Error(`Browser export failed (${result.status}); see ${logPath}.`);
+  console.log(`${slug}: local browser export complete in ${outName}; no deployment.`);
+} finally {
+  fs.closeSync(log);
+}

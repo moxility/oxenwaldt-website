@@ -1,0 +1,197 @@
+"""Write browser-only overlays (*.web.tsx) for the live TOGAF 10 and PMP browser apps.
+
+Store-copy audit, 30 Oct 2026. Both live browser builds (oxenwaldt.com/<slug>/app/) were
+exported without RevenueCat, so nothing can be bought, trialled or restored in them, and
+lib/advisor/runtime.ts returns web_unsupported off iOS. Yet onboarding promised a built-in
+tutor and a "7-day free trial", and the signed-in paywall showed a dead Subscribe button
+("Subscriptions are not available right now", or for PMP "Store key missing from this build").
+Same fix as ArchiMate WEB-1/WEB-2: Metro and expo-router pick a .web.tsx file only for the web
+platform, so native sources and the native bundle are untouched. Each overlay is derived from
+the committed native file with exact single-hit replacements, so drift fails loudly.
+
+Usage: python make-overlays.py <togaf10|pmp>
+"""
+from pathlib import Path
+import hashlib
+import json
+import sys
+
+HERE = Path(__file__).resolve().parent
+SLUG = sys.argv[1]
+SRC = HERE / SLUG / 'app-source'
+
+APPS = {
+    'togaf10': {
+        'name': 'TOGAF 10 Practice',
+        'subject': 'TOGAF 10',
+        'store': 'https://apps.apple.com/app/id6767255018',
+        'pitch': 'Pass TOGAF 10 with confidence.',
+        'tutor_body': ('Ask any question about TOGAF 10 and get a 2-4 sentence explanation with chapter citations. '
+                       'Runs on your iPhone — no server, your questions stay on the device.'),
+        'tutor_web': ('Ask any question about TOGAF 10 and get a short explanation with chapter citations. The tutor '
+                      'runs on-device with Apple Intelligence, so it is in the iPhone and iPad app only, not in the browser.'),
+        'pro_body': ('Pro unlocks Practitioner scenarios, mock exams, and unlimited daily questions. '
+                     '7-day free trial — no card needed for the trial period.'),
+        'pro_web': ('Pro unlocks Practitioner scenarios, mock exams, and unlimited daily questions. Pro and its free '
+                    'trial are offered in the iPhone app; they cannot be bought in the browser.'),
+        'note': ('Pro, its free trial and restoring a purchase are offered in the iPhone app only; they cannot be '
+                 'bought or restored in the browser. Pro already linked to your account is recognised here after you sign in.'),
+        'privacy': 'https://www.oxenwaldt.com/togaf10/privacy.html',
+    },
+    'pmp': {
+        'name': 'PMP Exam Practice',
+        'subject': 'project management',
+        'store': None,  # not on the App Store yet (apps.mjs state 'prep'; iTunes lookup 0 results, 30 Oct)
+        'pitch': 'Walk into the PMP exam knowing you have seen the questions before.',
+        'tutor_body': ('Ask anything about project management and get a short, plain explanation. '
+                       'Runs on your iPhone — no server, your questions stay on the device.'),
+        'tutor_web': ('Ask anything about project management and get a short, plain explanation. The tutor runs '
+                      'on-device with Apple Intelligence, so it is for the iPhone and iPad app only, not the browser.'),
+        'pro_body': ('Pro unlocks situational scenarios, both mock exams, and unlimited daily questions. '
+                     '7-day free trial — no card needed for the trial period.'),
+        'pro_web': ('Pro unlocks situational scenarios, both mock exams, and unlimited daily questions. Pro will be '
+                    'offered in the iPhone app, which is not on the App Store yet; it cannot be bought in the browser.'),
+        'note': ('Pro will be offered in the iPhone app, which is not on the App Store yet. It cannot be bought or '
+                 'restored in the browser. Pro already linked to your account is recognised here after you sign in.'),
+        'privacy': 'https://www.oxenwaldt.com/pmp/privacy.html',
+    },
+}
+APP = APPS[SLUG]
+
+
+def derive(rel, replacements):
+    native = SRC / rel
+    text = native.read_text(encoding='utf-8')
+    for before, after in replacements:
+        hits = text.count(before)
+        assert hits == 1, f'{rel}: expected one hit for {before[:60]!r}, found {hits}'
+        text = text.replace(before, after)
+    return native, text
+
+
+def features(rel):
+    """The native paywall's own FEATURES list, so the browser page cannot drift from it."""
+    text = (SRC / rel).read_text(encoding='utf-8')
+    start = text.index('const FEATURES = [')
+    block = text[start:text.index('];', start) + 2]
+    # The tutor is the one feature the browser cannot have; say where it lives.
+    return block.replace("'Unlimited AI tutor with exam-coach answers'",
+                         "'Unlimited AI tutor with exam-coach answers (iPhone and iPad app)'")
+
+
+overlays = {}
+
+overlays['app/onboarding.web.tsx'] = derive('app/onboarding.tsx', [
+    ("    title: 'Built-in AI tutor',\n    body: '" + APP['tutor_body'] + "',",
+     "    title: 'AI tutor in the iPhone app',\n    body: '" + APP['tutor_web'] + "',"),
+    ("    body: '" + APP['pro_body'] + "',",
+     "    body: '" + APP['pro_web'] + "',"),
+])
+
+overlays['app/(tabs)/settings.web.tsx'] = derive('app/(tabs)/settings.tsx', [
+    ("              <Text style={styles.buttonText}>Upgrade to Pro</Text>",
+     "              <Text style={styles.buttonText}>About Pro</Text>"),
+    ("""          <Pressable style={[styles.buttonSecondary, restoring && styles.buttonDisabled]} disabled={restoring} onPress={restore}>
+            <Text style={styles.buttonSecondaryText}>{restoring ? 'Restoring...' : 'Restore purchases'}</Text>
+          </Pressable>""",
+     f"""          <Text testID="web-restore-note" style={{styles.help}}>
+            {APP['note']}
+          </Text>"""),
+])
+
+store_const = f"const APP_STORE_URL = '{APP['store']}';\n" if APP['store'] else ''
+store_link = (f"""            <Pressable testID="web-appstore-link" onPress={{() => Linking.openURL(APP_STORE_URL)}}>
+              <Text style={{styles.storeLink}}>Get {APP['name']} on the App Store</Text>
+            </Pressable>
+""" if APP['store'] else '')
+
+# The paywall has nothing to sell in a browser, so its web twin is written whole:
+# the same feature list, no price, trial, Apple billing, Subscribe or retry message.
+overlays['app/paywall.web.tsx'] = (SRC / 'app/paywall.tsx', f"""import {{ Stack, useRouter }} from 'expo-router';
+import {{ Linking, Pressable, ScrollView, StyleSheet, Text, View }} from 'react-native';
+import {{ SafeAreaView }} from 'react-native-safe-area-context';
+
+import {{ useAuth }} from '@/lib/auth';
+
+// Browser build: RevenueCat is not configured on web, so nothing here can be
+// bought, trialled or restored. Say so plainly instead of rendering a dead offer.
+const EULA_URL = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
+const PRIVACY_URL = '{APP['privacy']}';
+{store_const}
+{features('app/paywall.tsx')}
+
+export default function PaywallWeb() {{
+  const {{ isPro }} = useAuth();
+  const router = useRouter();
+
+  return (
+    <SafeAreaView style={{styles.safe}} edges={{['bottom']}}>
+      <Stack.Screen options={{{{ title: 'Pro' }}}} />
+      <ScrollView contentContainerStyle={{styles.container}}>
+        <Text style={{styles.title}}>{{isPro ? 'You have Pro' : 'Pro'}}</Text>
+        <Text style={{styles.sub}}>{APP['pitch']}</Text>
+        {{FEATURES.map((f) => (
+          <View key={{f}} style={{styles.row}}>
+            <Text style={{styles.check}}>✓</Text>
+            <Text style={{styles.feature}}>{{f}}</Text>
+          </View>
+        ))}}
+        {{!isPro && (
+          <View testID="web-paywall-note" style={{styles.note}}>
+            <Text style={{styles.noteTitle}}>Not available in the browser</Text>
+            <Text style={{styles.noteBody}}>{APP['note']}</Text>
+{store_link}          </View>
+        )}}
+      </ScrollView>
+
+      <View style={{styles.footer}}>
+        <Pressable style={{styles.button}} onPress={{() => router.back()}}>
+          <Text style={{styles.buttonText}}>Back to studying</Text>
+        </Pressable>
+        <View style={{styles.legalLinks}}>
+          <Pressable onPress={{() => Linking.openURL(EULA_URL)}}>
+            <Text style={{styles.legalLink}}>Terms of Use (EULA)</Text>
+          </Pressable>
+          <Text style={{styles.legalDot}}>·</Text>
+          <Pressable onPress={{() => Linking.openURL(PRIVACY_URL)}}>
+            <Text style={{styles.legalLink}}>Privacy Policy</Text>
+          </Pressable>
+        </View>
+      </View>
+    </SafeAreaView>
+  );
+}}
+
+const styles = StyleSheet.create({{
+  safe: {{ flex: 1, backgroundColor: '#fff' }},
+  container: {{ padding: 24, gap: 12 }},
+  title: {{ fontSize: 32, fontWeight: '700' }},
+  sub: {{ fontSize: 16, color: '#475569', marginBottom: 8 }},
+  row: {{ flexDirection: 'row', gap: 10 }},
+  check: {{ fontSize: 16, color: '#16a34a', fontWeight: '700' }},
+  feature: {{ fontSize: 15, color: '#0f172a', flex: 1 }},
+  note: {{ marginTop: 8, padding: 16, borderRadius: 12, backgroundColor: '#f8fafc', borderWidth: 1, borderColor: '#e2e8f0', gap: 8 }},
+  noteTitle: {{ fontSize: 15, fontWeight: '700', color: '#0f172a' }},
+  noteBody: {{ fontSize: 14, color: '#475569', lineHeight: 20 }},
+  storeLink: {{ fontSize: 14, color: '#2563eb', fontWeight: '700' }},
+  footer: {{ padding: 16, paddingTop: 12, borderTopWidth: 1, borderTopColor: '#e2e8f0', backgroundColor: '#fff', gap: 8 }},
+  button: {{ backgroundColor: '#0f172a', padding: 16, borderRadius: 12, alignItems: 'center' }},
+  buttonText: {{ color: '#fff', fontWeight: '700', fontSize: 18 }},
+  legalLinks: {{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 8 }},
+  legalLink: {{ fontSize: 12, color: '#2563eb', fontWeight: '600' }},
+  legalDot: {{ fontSize: 12, color: '#94a3b8' }},
+}});
+""")
+
+receipt = []
+for rel, (native, text) in overlays.items():
+    target = SRC / rel
+    target.write_text(text, encoding='utf-8')
+    receipt.append({
+        'overlay': rel,
+        'derivedFrom': native.relative_to(SRC).as_posix(),
+        'nativeSha256': hashlib.sha256(native.read_bytes()).hexdigest(),
+        'overlaySha256': hashlib.sha256(target.read_bytes()).hexdigest(),
+    })
+(HERE / SLUG / 'web-overlays.json').write_text(json.dumps(receipt, indent=2) + '\n', encoding='utf-8')
+print(f'{SLUG}: wrote {len(receipt)} web-only overlays; native sources unchanged.')

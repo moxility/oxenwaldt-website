@@ -24,17 +24,20 @@ being gone, with no copy anywhere. That is the same failure the estate rules
 record for 13 November, when two handoff files were lost because a removal was
 gated on tracked content.
 
-## This copy is a RECORD, not yet the build input
+## These committed files are the build input
 
-`review/store-copy-audit-20261030/build-web.mjs:14` still reads
-`<slug>/app-source`, so **the build consumes the worktree copy, not this one.**
-Two copies that must be kept in step is exactly the drift this project fixed in
-`PRIVACY_ARCHETYPES` the same evening, so it is a defect, not a design: the
-build must be rewired to copy these files into the worktree before export, so
-there is one source of truth. Tracked as `bk-20261115-f97c6423`.
+Use [`scripts/webapps/build-web.mjs`](../scripts/webapps/build-web.mjs), documented
+in [`scripts/webapps/README.md`](../scripts/webapps/README.md). Edit and commit the
+files here, then run its explicit `--prepare` step against an isolated app worktree.
+It preserves differing target files in a new sibling backup directory before
+copying. The export fills missing files but refuses differing copies. It compares
+every overlay, including the paired dialog helper, before and after export.
+Uncommitted canonical files and unmanaged untracked web overrides are refused.
 
-Until that lands, **edit the `review/…/app-source` copy and refresh this one in
-the same commit**, and treat a difference between them as a bug.
+Do not regenerate overlays with the old `make-overlays.py` or edit two copies by
+hand. Historical tooling is preserved as non-executable text under
+`scripts/webapps/history/`; the old review build entrypoints delegate to the
+tracked runner. No export is part of the ordinary site build.
 
 ## Provenance
 
@@ -66,12 +69,13 @@ diff would be far larger. That is a separate decision, not an oversight.
 
 ## Rebuilding
 
-The recipe is in the project memory (`companion-web-rebuild-recipe`) and the
-tooling in `review/store-copy-audit-20261030/`. Prove a baseline export matches
-the live bundle with `bundle-equiv.mjs` before changing anything, then confirm
-with `module-delta.mjs` that the overlay build adds only the intended screens.
+The current recipe is `scripts/webapps/README.md`. Older project memory and review
+recipes are historical; in particular, do not follow their node_modules-link
+recipe. `bundle-equiv.mjs` and `module-delta.mjs` are preserved diagnostics, not
+proof of semantic equivalence or authorization to publish. Compare the exact
+served baseline and review all changed modules before proposing a release.
 
-**Each `app-source` symlinks `node_modules` straight at the live app checkout**
+**Historical `app-source` trees may symlink `node_modules` at a live app checkout**
 (`/e/Dev/repos/moxapps/app-<slug>/node_modules`). Never run `npm ci`, `npm
 install` or a recursive delete in one of those trees: it deletes **through** the
 link into another project's live checkout. Remove the link first (plain `rm`,

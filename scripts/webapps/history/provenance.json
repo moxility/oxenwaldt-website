@@ -1,0 +1,47 @@
+[
+  {
+    "source": "review/store-copy-audit-20261030/build-web.mjs",
+    "preserved": "history/build-web.mjs.txt",
+    "sha256": "613e49093dd5f1fb643979167978fe8ce3cdd5ff6293577a52dab31576897da3"
+  },
+  {
+    "source": "review/store-copy-audit-20261030/stage.mjs",
+    "preserved": "history/stage.mjs.txt",
+    "sha256": "920547143983e9db4bc4de71147104c14e9d455fe1fcf89891b5d2a483a7258c"
+  },
+  {
+    "source": "review/store-copy-audit-20261030/bundle-equiv.mjs",
+    "preserved": "history/bundle-equiv.mjs.txt",
+    "sha256": "2de400d9f3221eded042fcf4792b5b299ecbad4d63fc599b79d78302534ce4c0"
+  },
+  {
+    "source": "review/store-copy-audit-20261030/module-delta.mjs",
+    "preserved": "history/module-delta.mjs.txt",
+    "sha256": "a2e04741bab1357abedac8a9b82d905212fa988dcdd97612aa6f6768b6be4b0b"
+  },
+  {
+    "source": "review/store-copy-audit-20261030/make-overlays.py",
+    "preserved": "history/make-overlays.py.txt",
+    "sha256": "b3599d59124f4e2af4e53be9952764f23568949d4de50db098b9c8003ae267ad"
+  },
+  {
+    "source": "review/companion-webapps-20261015/archimate-20261024/build-web.mjs",
+    "preserved": "history/archimate-build-web.mjs.txt",
+    "sha256": "f252aa00b307476706ba479cf05e9cdab3eba6fdfe6cf629ca09dd9f25f9800a"
+  },
+  {
+    "source": "review/companion-webapps-20261015/archimate-20261024/stage-web-20261101.py",
+    "preserved": "history/archimate-stage-web.py.txt",
+    "sha256": "bc86c738cb161d79bff00b86f8cfb8e671a86c5adacdeb9b105122922725ccdd"
+  },
+  {
+    "source": "review/companion-webapps-20261015/archimate-20261024/web-overlays.py",
+    "preserved": "history/archimate-web-overlays.py.txt",
+    "sha256": "866ee71f9e47c235275a02a18b841b5f51f9799ba46f45123ecf174ef96f9d8c"
+  },
+  {
+    "source": "review/companion-webapps-20261015/archimate-20261024/web-overlays-20261101.py",
+    "preserved": "history/archimate-web-overlays-20261101.py.txt",
+    "sha256": "866ee71f9e47c235275a02a18b841b5f51f9799ba46f45123ecf174ef96f9d8c"
+  }
+]

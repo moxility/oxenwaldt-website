@@ -1,0 +1,43 @@
+// Local browser export only. No EAS/native build, test suite, upload or deployment.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const source = path.join(here, 'app-source');
+const bytes = fs.readFileSync(path.join(here, '..', 'env-archimate.json'));
+if (createHash('sha256').update(bytes).digest('hex') !== '0c8f4f73b502b1d295e604c941382894b12ebbe3abd117db8b2aed9463c3bd01') {
+  throw new Error('Accepted public config changed; revalidate the handoff first.');
+}
+const config = JSON.parse(bytes);
+const fields = ['EXPO_PUBLIC_SUPABASE_ANON_KEY', 'EXPO_PUBLIC_SUPABASE_URL'];
+if (JSON.stringify(Object.keys(config).sort()) !== JSON.stringify(fields)) throw new Error('Unexpected config fields');
+const claims = JSON.parse(Buffer.from(config.EXPO_PUBLIC_SUPABASE_ANON_KEY.split('.')[1], 'base64url'));
+if (claims.role !== 'anon' || claims.ref !== 'strghptkaphnlryxvdhs' || config.EXPO_PUBLIC_SUPABASE_URL !== 'https://strghptkaphnlryxvdhs.supabase.co') throw new Error('Wrong app/backend');
+
+const childEnv = { ...process.env };
+for (const key of Object.keys(childEnv)) {
+  if (/^(EXPO_PUBLIC_|EXPO_TOKEN$|EAS_|SENTRY_|POSTHOG_|REVENUECAT_)/i.test(key)) delete childEnv[key];
+}
+Object.assign(childEnv, config, {
+  WEB_BASE_URL: '/archimate/app',
+  EXPO_NO_DOTENV: '1',
+  EXPO_NO_TELEMETRY: '1',
+  EXPO_OFFLINE: '1',
+  CI: '1',
+  NODE_OPTIONS: '--max-old-space-size=2048',
+});
+const log = fs.openSync(path.join(here, 'web-export.log'), 'w');
+try {
+  const result = spawnSync(process.execPath, [
+    path.join(source, 'node_modules', 'expo', 'bin', 'cli'),
+    'export', '--platform', 'web', '--output-dir', 'dist-web', '--max-workers', '1',
+  ], { cwd: source, env: childEnv, stdio: ['ignore', log, log] });
+  if (result.error) throw result.error;
+  if (result.status !== 0) throw new Error(`Browser export failed (${result.status}); see web-export.log. Do not retry a host stop.`);
+  console.log('Local ArchiMate browser export complete; no deployment.');
+} finally {
+  fs.closeSync(log);
+}
