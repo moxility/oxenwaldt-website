@@ -143,7 +143,7 @@ const categories = [...new Set(postsWithCategories.map(p => p.category))];
 									<span class="dot">·</span>
 									<FormattedDate date={post.data.pubDate} />
 								</div>
-								<h3>{post.data.title}</h3>
+								<h2>{post.data.title}</h2>
 								<p>{post.data.description}</p>
 							</div>
 						</a>
@@ -391,7 +391,7 @@ const categories = [...new Set(postsWithCategories.map(p => p.category))];
 			}
 			.cat { color: var(--accent); }
 			.dot { color: var(--rule); }
-			.post-card h3 {
+			.post-card h2 {
 				font-size: 1.3rem;
 				margin: 0 0 0.55rem;
 				color: var(--ink);
@@ -402,7 +402,7 @@ const categories = [...new Set(postsWithCategories.map(p => p.category))];
 				-webkit-box-orient: vertical;
 				overflow: hidden;
 			}
-			.post-card a:hover h3 { color: var(--accent); }
+			.post-card a:hover h2 { color: var(--accent); }
 			.post-card p {
 				color: var(--text-muted);
 				margin: 0;
