@@ -126,6 +126,19 @@ export const APPS = [
 			['Dictation on device', "Apple's on-device speech recognition. The audio and the transcript both stay on the phone; nothing is written to a file or uploaded."],
 		],
 		privacy: 'on-device-only',
+		onDevicePrivacy: {
+			speech: 'The audio and the transcript stay on your device and are not uploaded. Audio is never written to a file.',
+			afterStorage: [
+				[
+					'Backup files.',
+					'When you choose Back up all memos, the App builds one file on your iPhone holding your memos, the notes and earlier drafts behind them, your templates and your preferences, and hands it to the share sheet. You choose where it is saved. The file is not encrypted, so keep it somewhere private. We never receive it. Restoring reads a file you pick on your device and adds its memos to the ones already there. Nothing is sent anywhere and nothing is deleted.',
+				],
+				[
+					'Word documents.',
+					'When you export a memo to Word, the App builds the file on your iPhone and hands it to the share sheet or to Mail. Only the memo goes into the file. Your original notes and earlier drafts do not.',
+				],
+			],
+		},
 		pricing: [
 			{ name: 'Free', amount: 'Free', per: 'three memos per calendar month', points: ['Every template and audience', 'Full refinement controls', 'Local library', 'Dictation'] },
 			{ name: 'Pro', amount: '$19.99', per: 'per month, auto-renewing via the App Store', pro: true, points: ['Unlimited memos', 'Everything in Free', 'No ads, ever', 'Cancel any time in iPhone Settings'] },

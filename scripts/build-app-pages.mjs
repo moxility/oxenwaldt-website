@@ -743,6 +743,13 @@ function privacyBody(app) {
 	);
 
 	if (A === 'on-device-only') {
+		const speech =
+			app.onDevicePrivacy?.speech ??
+			'The audio and the transcript stay on your device and are not written to a file or uploaded.';
+		const afterStorage = (app.onDevicePrivacy?.afterStorage ?? [])
+			.map(([label, text]) => `  <li><strong>${esc(label)}</strong> ${esc(text)}</li>`)
+			.join('\n');
+		const afterStorageBlock = afterStorage ? `\n${afterStorage}` : '';
 		parts.push(`<div class="callout"><p><strong>${esc(app.name)} is built on a single principle: your content never leaves your iPhone.</strong></p></div>`);
 		parts.push(`<h2>What we collect</h2>
 <p><strong>Nothing.</strong> The App has no account, no login and no server. We do not collect, transmit, store or have any access to:</p>
@@ -756,8 +763,8 @@ function privacyBody(app) {
 		parts.push(`<h2>How the App works</h2>
 <ul>
   <li><strong>Generation.</strong> Responses are produced by Apple&rsquo;s on-device Foundation Models, which run entirely on your iPhone. Your input is never sent to us or to any third-party AI service.</li>
-  <li><strong>Speech.</strong> Where the App listens, speech is transcribed using Apple&rsquo;s on-device speech recognition. The audio and the transcript stay on your device and are not written to a file or uploaded.</li>
-  <li><strong>Storage.</strong> Anything the App keeps is stored locally using the operating system&rsquo;s standard app storage. Deleting the App deletes it permanently. We hold no copy and cannot recover it.</li>
+  <li><strong>Speech.</strong> Where the App listens, speech is transcribed using Apple&rsquo;s on-device speech recognition. ${esc(speech)}</li>
+  <li><strong>Storage.</strong> Anything the App keeps is stored locally using the operating system&rsquo;s standard app storage. Deleting the App deletes it permanently. We hold no copy and cannot recover it.</li>${afterStorageBlock}
   <li><strong>Offline.</strong> The App works in airplane mode. It needs no network connection to do its job.</li>
 </ul>`);
 	}
