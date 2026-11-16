@@ -669,6 +669,8 @@ export const APPS = [
 			['Plays in short sessions', 'Built for a commute, not an evening.'],
 		],
 		privacy: 'account-study',
+		// Deletion UI/migration prepared in app commit 2c56d18; deployment not verified.
+		deletionRequestOnly: true,
 		pricing: [{ name: 'Not yet on sale', amount: 'In development', per: 'no release date committed', pro: true, points: ['Follow along at oxenwaldt.com or on LinkedIn'] }],
 		faq: [
 			['How is this different from the AI Don\u2019t Fix Stupidity game?', 'That one runs a specific twelve-week campaign from the book. This one is a broader architecture simulation, not tied to Norvik.'],

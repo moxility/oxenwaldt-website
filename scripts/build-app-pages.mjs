@@ -614,7 +614,7 @@ ${
     <h2>Built so there is nothing to leak</h2>
     <p class="section-intro">The full policy is on the <a href="/${app.slug}/privacy.html">privacy page</a>. The short version:</p>
     <div class="privacy-points">
-      ${PRIVACY_HEADLINES[app.privacy].map(([b, s]) => `<div class="pp"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('\n      ')}
+      ${PRIVACY_HEADLINES[app.privacy].map(([b, s], i) => app.deletionRequestOnly && i === 0 ? ['Request account deletion', 'Email us to request deletion of your account and associated data.'] : [b, s]).map(([b, s]) => `<div class="pp"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('\n      ')}
     </div>
   </div>
 </section>
@@ -877,7 +877,7 @@ function privacyBody(app) {
 	if (A === 'account-study') {
 		parts.push(`<h2>Your rights</h2>
 <ul>
-  <li><strong>Delete</strong> your account and everything attached to it from inside the App — Settings &rsaquo; Delete account. This removes your practice history, sessions, progress, support tickets and your login, immediately and permanently.</li>
+  <li>${app.deletionRequestOnly ? `<strong>Request deletion</strong> of your account and associated data by emailing <a href="mailto:${OWNER.email}">${OWNER.email}</a>.` : '<strong>Delete</strong> your account and everything attached to it from inside the App — Settings &rsaquo; Delete account. This removes your practice history, sessions, progress, support tickets and your login, immediately and permanently.'}</li>
   <li><strong>Access</strong> all data we hold about you by emailing <a href="mailto:${OWNER.email}">${OWNER.email}</a>.</li>
   <li><strong>Correct</strong> your account email by contacting support.</li>
   <li><strong>Export</strong> your practice history by emailing support; we will provide a JSON export within 30 days.</li>
@@ -938,7 +938,7 @@ function termsBody(app) {
 
 	if (app.privacy === 'account-study') {
 		parts.push(`<h2>Your account</h2>
-<p>You are responsible for keeping your login credentials secure and for activity under your account. You may delete your account and everything attached to it at any time from Settings &rsaquo; Delete account; that action is immediate and irreversible.</p>
+<p>You are responsible for keeping your login credentials secure and for activity under your account. ${app.deletionRequestOnly ? `To request deletion of your account and associated data, email <a href="mailto:${OWNER.email}">${OWNER.email}</a>.` : 'You may delete your account and everything attached to it at any time from Settings &rsaquo; Delete account; that action is immediate and irreversible.'}</p>
 <h2>Acceptable use</h2>
 <p>Do not attempt to scrape, bulk-export or republish the question bank, and do not use the App to build a competing product. Accounts doing so may be suspended without refund.</p>`);
 	}
@@ -1041,7 +1041,7 @@ function supportBody(app) {
 
 	if (app.privacy === 'account-study') {
 		parts.push(`<h3>How do I delete my account?</h3>
-<p>Settings &rsaquo; Delete account, inside the App. It removes your history, progress and login immediately and permanently. It does not cancel a subscription — only Apple can do that.</p>`);
+<p>${app.deletionRequestOnly ? `Email <a href="mailto:${OWNER.email}">${OWNER.email}</a> to request deletion of your account and associated data. Deleting your account does not cancel a subscription — only Apple can do that.` : 'Settings &rsaquo; Delete account, inside the App. It removes your history, progress and login immediately and permanently. It does not cancel a subscription — only Apple can do that.'}</p>`);
 	}
 
 	parts.push(`<h2>Reporting a bug</h2>
