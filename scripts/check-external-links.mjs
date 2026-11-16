@@ -8,9 +8,29 @@
  *
  * Verdicts: ok | dead (404/410, a LinkedIn embed 404, an archive capture that does not exist)
  *           | suspect (a deep page that now redirects to a shallow listing: a soft 404)
- *           | blocked (bot walls: 401/403/429/999/202/5xx/timeouts) - NOT verified, listed by name.
+ *           | blocked (bot walls: 401/403/429/999/202/5xx) - the far end refused us, NOT verified
+ *           | unreachable (the request never completed: status 0 plus a local error code) - OURS,
+ *             not the far end's, and the two are reported separately on purpose. Calling a fault of
+ *             ours a "bot wall" blames the wrong end and hides the one not-verified class we can fix.
+ *
+ * WHY THAT VERDICT EXISTS, and use THIS checker rather than hand-rolled curl because of it: on
+ * 16 Nov 2026 a session re-proving the six Book 1 Apple links ran `curl -s -o f -w '%{http_code}'`
+ * over them in a loop and got six empty results - no file, no status, no error. It read that as six
+ * dead links, which was the answer it expected. The cause was not the far end and not the network:
+ * THAT CURL SEGFAULTS ON books.apple.com (SIGSEGV, exit 139), and under -s inside a command
+ * substitution a crash is byte-identical to a request that returned nothing. Node's fetch got 404
+ * from the same host in the same session, which is how the real answer was obtained - this script's
+ * own run, pointed at a fixture, is what settled it. Two lessons, both already estate rules arriving
+ * by a new door: a crashed instrument looks exactly like an instrument that found nothing, and the
+ * exit code that would have said so (139) was discarded by the shell idiom that collected the output.
+ * What caught it was the CONTROL crashing too - a known-live URL on the same host came back equally
+ * empty, which is the only reason the six "deaths" were not reported as measured.
  * Before trusting any "dead", three made-up URLs must come back 404; if one does not, the run stops
- * (exit 2) because the instrument has not shown it can see a dead link.
+ * (exit 2) because the instrument has not shown it can see a dead link. Note the residual gap, since
+ * a clean run does not close it: those controls live on linkedin.com, lnkd.in and columbusglobal.com,
+ * so a per-host egress block elsewhere leaves the controls passing while that host's links go quietly
+ * unverified. That is why "unreachable" is printed with its hosts and error codes rather than folded
+ * into a count.
  * Exit 0 = nothing dead or suspect, 1 = at least one, 2 = controls failed.
  */
 import fs from 'node:fs';
@@ -76,6 +96,10 @@ function verdict(status, url, final) {
 	// itself then sits behind a bot wall: the redirect is the evidence (Columbus /en/blog -> /insights/articles).
 	if (final && final !== url && segs(url) >= 3 && segs(final) <= 2 && new URL(final).host === new URL(url).host) return 'suspect';
 	if (status >= 200 && status < 300 && status !== 202) return 'ok';
+	// status 0 means the request never completed at all - DNS, a refused connection, a sandbox egress
+	// rule, a timeout. That is our side of the wire, not a wall the far end put up, so it gets its own
+	// verdict instead of being counted as one.
+	if (status === 0) return 'unreachable';
 	return 'blocked';
 }
 
@@ -116,7 +140,7 @@ async function check(item) {
 	if (/^https?:\/\/lnkd\.in\//.test(url)) {
 		const r = await get(url, 'manual');
 		target = (r.location || (r.html.match(/<a[^>]+data-tracking-control-name="external_url_click"[^>]+href="([^"]+)"/) || [])[1] || '').replace(/&amp;/g, '&');
-		if (!target) return { ...out, status: r.status, verdict: r.status === 404 ? 'dead' : 'blocked', note: 'lnkd.in gave no target' };
+		if (!target) return { ...out, status: r.status, error: r.error, verdict: r.status === 404 ? 'dead' : verdict(r.status, url), note: 'lnkd.in gave no target' };
 		out.target = target;
 		await sleep(800);
 	}
@@ -156,8 +180,21 @@ fs.mkdirSync(OUT_DIR, { recursive: true });
 const file = path.join(OUT_DIR, `${stamp}.json`);
 fs.writeFileSync(file, JSON.stringify({ checkedAt: new Date().toISOString(), total: results.length, controls, results }, null, 1));
 
-console.log(`${results.length} external links: ${by('ok').length} ok, ${by('dead').length} dead, ${by('suspect').length} suspect, ${by('blocked').length} not verified (bot walls).`);
+console.log(`${results.length} external links: ${by('ok').length} ok, ${by('dead').length} dead, ${by('suspect').length} suspect, ${by('blocked').length} refused by the far end, ${by('unreachable').length} never reached (ours).`);
 for (const v of ['dead', 'suspect']) for (const r of by(v)) console.log(`${v.toUpperCase()} ${r.via === 'cdx' ? 'archive index: ' + r.captures + ' captures' : r.status} ${r.target ? r.url + ' -> ' + r.target : r.url}${r.final && r.final !== (r.target || r.url) ? ' => ' + r.final : ''}  on ${r.pages.join(', ')}`);
-console.log(`Not verified: ${[...new Set(by('blocked').map(r => new URL(r.target || r.url).host))].join(', ') || 'none'}`);
+console.log(`Refused by the far end: ${[...new Set(by('blocked').map(r => new URL(r.target || r.url).host))].join(', ') || 'none'}`);
+const unreach = by('unreachable');
+if (unreach.length) {
+	// Printed per host with its error code, because this is the one not-verified class we can fix,
+	// and because the controls above cannot see it: they live on three fixed hosts.
+	const hosts = new Map();
+	for (const r of unreach) {
+		const h = new URL(r.target || r.url).host;
+		if (!hosts.has(h)) hosts.set(h, new Set());
+		hosts.get(h).add(r.error || 'no error reported');
+	}
+	console.log(`NEVER REACHED from this machine - our side of the wire, so these links are unchecked rather than healthy:`);
+	for (const [h, errs] of hosts) console.log(`  ${h}  ${unreach.filter(r => new URL(r.target || r.url).host === h).length} link(s)  ${[...errs].join(', ')}`);
+}
 console.log(`Report: ${file}`);
 process.exit(by('dead').length + by('suspect').length ? 1 : 0);
