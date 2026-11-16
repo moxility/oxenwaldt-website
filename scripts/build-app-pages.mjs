@@ -21,6 +21,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { APPS, GENERATED_APPS, OWNER, PRIVACY_ARCHETYPES, STATES, appStoreUrl, bySlug } from '../src/data/apps.mjs';
 import { GUIDE_FILE, guideHref, guidePage, guideTeaser, guideWords, loadGuides } from './app-guide-page.mjs';
+import { landingDescription, landingJsonLd } from './app-schema.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(HERE, '..', 'public');
@@ -507,45 +508,9 @@ const headlined = Object.keys(PRIVACY_HEADLINES);
 	}
 }
 
-/**
- * Structured data for a companion landing page: the page itself, its author,
- * the iOS app it promotes (store URL only when appStoreUrl() says it is live),
- * and the FAQ when the app has one. Unlisted apps get none.
- */
-function landingJsonLd(app, url, description) {
-	if (app.unlisted) return null;
-	const pageUrl = `${OWNER.site}${url}`;
-	const author = { '@type': 'Person', name: OWNER.name, url: OWNER.site, sameAs: [OWNER.linkedin] };
-	const store = appStoreUrl(app);
-	const graph = [
-		{ '@type': 'WebPage', '@id': `${pageUrl}#page`, url: pageUrl, name: `${app.name} — ${app.tagline}`, description, author },
-		{
-			'@type': 'SoftwareApplication',
-			name: app.name,
-			description,
-			applicationCategory: 'EducationalApplication',
-			operatingSystem: 'iOS',
-			author,
-			url: pageUrl,
-			...(store ? { installUrl: store, sameAs: [store] } : {}),
-		},
-	];
-	if (app.faq?.length) {
-		graph.push({
-			'@type': 'FAQPage',
-			mainEntity: app.faq.map(([q, a]) => ({
-				'@type': 'Question',
-				name: q,
-				acceptedAnswer: { '@type': 'Answer', text: String(a).replace(/<[^>]+>/g, '') },
-			})),
-		});
-	}
-	return { '@context': 'https://schema.org', '@graph': graph };
-}
-
 function landing(app) {
 	const url = `/${app.slug}/index.html`;
-	const description = `${app.tagline} ${String(app.lede).replace(/<[^>]+>/g, '')}`.slice(0, 300);
+	const description = landingDescription(app);
 	const state = STATES[app.state];
 
 	return `${head(app, { title: `${app.name} — ${app.tagline}`, description, pageUrl: url, jsonld: landingJsonLd(app, url, description) })}
