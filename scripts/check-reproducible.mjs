@@ -62,14 +62,20 @@ const SCOPE = 'public';
  *  and the pages, manifests, robots and key files beside them.
  *
  *  WIDENED 17 November 2026, and the narrow version was not merely incomplete: it made
- *  this script's own closing line false. It covered public/<slug>/app/ only, 344 files,
- *  on the reasoning that everything else is "small, hand-authored and visible in review".
- *  Two of those supposedly reviewable pages - public/aidfs/privacy.html and
- *  public/boardmemo/privacy.html - were live with line endings no commit could reproduce,
- *  and review had seen nothing, because a line ending is not what a reviewer reads.
- *  Meanwhile the git leg covered all 434 tracked files, so for 67 of them this script
- *  printed "=> index == live" having never asked the live half of the question. A
- *  conclusion stated past its evidence is worse than a gap: it stops anyone looking.
+ *  this script's own closing line false. It covered public/<slug>/app/ only, 344 of the
+ *  779 files tracked under public/, on the reasoning that everything else is "small,
+ *  hand-authored and visible in review". Two of those supposedly reviewable pages -
+ *  public/aidfs/privacy.html and public/boardmemo/privacy.html - were live with line
+ *  endings no commit could reproduce, and review had seen nothing, because a line ending
+ *  is not what a reviewer reads. Meanwhile the git leg covered all 779, so for the 67
+ *  other served text files this script printed "=> index == live" having never asked the
+ *  live half of the question. A conclusion stated past its evidence is worse than a gap:
+ *  it stops anyone looking.
+ *
+ *  The split, measured rather than carried over: 779 tracked under public/ = 344 app
+ *  bundles + 67 other served text files + 368 binary. The live leg now covers 411 of the
+ *  779. An earlier version of this comment said 434 for the total; that figure was the
+ *  non-app subset (435) misread, and it understated how much the git leg covers.
  *
  *  BINARY ASSETS STAY OUT, deliberately and said out loud rather than silently. public/
  *  ships roughly 211 MiB of PNG masters and other binaries, and fetching them every run
