@@ -19,6 +19,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 import { APPS, GENERATED_APPS, OWNER, PRIVACY_ARCHETYPES, STATES, appStoreUrl, bySlug } from '../src/data/apps.mjs';
 import { GUIDE_FILE, guideHref, guidePage, guideTeaser, guideWords, loadGuides } from './app-guide-page.mjs';
 import { landingDescription, landingJsonLd } from './app-schema.mjs';
@@ -1077,15 +1078,80 @@ function supportBody(app) {
 
 // ────────────────────────────────────────────────────────────────── writing ──
 
+/**
+ * Write the line endings a CHECKOUT of this path would produce, asked of git rather
+ * than assumed.
+ *
+ * WHY, measured 17 November 2026 rather than reasoned. These pages are deployment
+ * artefacts: `vercel --prod` uploads the working tree, so the bytes on disk here are
+ * the bytes served. This generator used to write LF unconditionally while
+ * core.autocrlf=true checks the same paths out with CRLF - so the served bytes
+ * depended on whether the generator had last run in the deploying tree. Live held LF
+ * for public/aidfs/privacy.html and public/boardmemo/privacy.html and CRLF for the
+ * other 64 served pages, and no commit could reproduce those two: `git status` calls
+ * both states clean, because with autocrlf it normalises the working tree back to LF
+ * before comparing. The content was identical in every case; only the line endings
+ * drifted, which is exactly the kind of difference nothing looks at.
+ *
+ * The generator's own line endings are NOT the mechanism, which is worth saying
+ * because it is the obvious suspect: a template literal normalises CRLF in its source
+ * text to LF per the language spec, so this file being CRLF on disk never mattered.
+ * Measured both ways with a two-line control before anything here was changed.
+ *
+ * WHY NOT .gitattributes, which is the other remedy and looks tidier. Marking these
+ * paths -text would store and check out the generator's LF verbatim on every machine,
+ * which is more deterministic in principle. It was rejected on blast radius: the index
+ * holds LF, so every one of the 40+ existing worktrees has CRLF on disk and would
+ * diverge from its own index the moment the attribute landed, and a release from any
+ * of them would then be flagged - 40 trees disturbed to fix two files. This keeps the
+ * repo convention and moves the generator to it instead.
+ */
+const gitSetting = (...args) => {
+	try {
+		return execFileSync('git', args, { cwd: path.join(HERE, '..'), encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+	} catch {
+		return '';
+	}
+};
+
+let eolModeCache = null;
+/** 'crlf' if a checkout in this repo translates, 'lf' otherwise. */
+function checkoutEolMode() {
+	if (eolModeCache) return eolModeCache;
+	const autocrlf = gitSetting('config', '--get', 'core.autocrlf').toLowerCase();
+	const coreEol = gitSetting('config', '--get', 'core.eol').toLowerCase();
+	// autocrlf=input never translates on the way OUT, so it is an LF working tree.
+	const translates = autocrlf === 'true' || (autocrlf !== 'input' && coreEol === 'crlf');
+	eolModeCache = translates ? 'crlf' : 'lf';
+	return eolModeCache;
+}
+
+/** True when .gitattributes marks this path -text, so git stores and restores it verbatim. */
+function pathIsVerbatim(rel) {
+	// `git check-attr text -- <path>` prints "<path>: text: unset" for -text.
+	return /:\s*text:\s*unset\s*$/.test(gitSetting('check-attr', 'text', '--', rel));
+}
+
+/** The exact bytes to write, so generator output equals a fresh checkout of the same path. */
+function toCheckoutEol(rel, text) {
+	const lf = text.replace(/\r\n/g, '\n');
+	if (pathIsVerbatim(rel)) return lf;
+	return checkoutEolMode() === 'crlf' ? lf.replace(/\n/g, '\r\n') : lf;
+}
 let written = 0;
 let unchanged = 0;
 
 function emit(slug, file, contents) {
 	const dir = path.join(PUBLIC_DIR, slug);
 	const target = path.join(dir, file);
-	// core.autocrlf checks these out with CRLF; the generator writes LF. Compare the text, not the line endings.
-	const existing = fs.existsSync(target) ? fs.readFileSync(target, 'utf8').replace(/\r\n/g, '\n') : null;
-	if (existing === contents) {
+	// These bytes are what gets served, so write exactly what a checkout of this path
+	// would hold and compare BYTE for byte. The old comparison normalised line endings
+	// away before comparing, so a page whose endings had drifted read as unchanged and
+	// was never rewritten - which is how two served pages kept endings no commit could
+	// reproduce. See toCheckoutEol above.
+	const bytes = toCheckoutEol(`public/${slug}/${file}`, contents);
+	const existing = fs.existsSync(target) ? fs.readFileSync(target, 'utf8') : null;
+	if (existing === bytes) {
 		unchanged++;
 		return;
 	}
@@ -1095,7 +1161,7 @@ function emit(slug, file, contents) {
 		return;
 	}
 	fs.mkdirSync(dir, { recursive: true });
-	fs.writeFileSync(target, contents, 'utf8');
+	fs.writeFileSync(target, bytes, 'utf8');
 	console.log(`  ${existing ? 'updated' : 'created'} ${slug}/${file}`);
 	written++;
 }
