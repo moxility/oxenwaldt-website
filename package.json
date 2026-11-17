@@ -20,6 +20,8 @@
     "site:check-share-card": "node scripts/check-share-card.mjs",
     "apps:check-external": "node scripts/check-external-links.mjs",
     "apps:check-reproducible": "node scripts/check-reproducible.mjs",
+    "deploy:check": "node scripts/check-deploy-safe.mjs",
+    "deploy:record": "node scripts/check-deploy-safe.mjs --record",
     "episodes:sync": "python scripts/sync-episodes.py",
     "newsletter:sync": "node scripts/sync-newsletter.mjs"
   },

@@ -56,10 +56,27 @@ if ($WhatIf) {
     exit 0
 }
 
+# --- would this deploy undo what is already public? -------------------------
+# `vercel --prod` uploads THIS WORKING TREE, so a release from a worktree that
+# lacks another worktree's shipped commit silently reverts it. That happened on
+# 16 November 2026: the delete-dialog fix went live at 07:15 and the unrelated
+# BoardMemo release overwrote it at 19:49, and nobody noticed for two days.
+# This refuses unless the tree about to be uploaded CONTAINS the commit that is
+# live. -SkipChecks does NOT skip it: a revert is not a lint.
+Write-Host "Checking this deploy would not revert what is live..." -ForegroundColor Cyan
+node scripts/check-deploy-safe.mjs
+if ($LASTEXITCODE -ne 0) { Fail "This deploy would revert live content, or the check could not prove otherwise. Nothing deployed." }
+
 # --- deploy -----------------------------------------------------------------
 Write-Host "Deploying to production..." -ForegroundColor Cyan
 npx vercel@latest --prod --yes
 if ($LASTEXITCODE -ne 0) { Fail "Deployment failed." }
+
+# Record what went live, so the NEXT deploy can refuse to undo it. Outside the
+# repo on purpose: a record kept in the tree would be reverted by the very
+# deploy it exists to catch.
+node scripts/check-deploy-safe.mjs --record
+if ($LASTEXITCODE -ne 0) { Write-Host "WARNING: the deploy succeeded but recording it FAILED, so the next deploy cannot tell whether it would revert this one. Run: node scripts/check-deploy-safe.mjs --record" -ForegroundColor Red }
 
 Write-Host ""
 Write-Host "Live at https://www.oxenwaldt.com" -ForegroundColor Green
