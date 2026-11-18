@@ -10,7 +10,7 @@
     "linkedin": "https://www.linkedin.com/in/magnusoxenwaldt/",
     "website": "https://www.oxenwaldt.com"
   },
-  "profile": "Technology and AI transformation executive with nearly thirty years across consulting, enterprise architecture, commercial leadership and operating roles. As VP Group AI at Columbus Global, I lead group AI strategy, governance, the Group AI Center of Excellence, the AI service portfolio, the Columbus Agentic AI Framework and the enterprise Digital Coworker platform. I advise executive teams on AI strategy, operating models and complex transformation, and I stay close enough to the architecture to move from ambition to systems that run.",
+  "profile": "Technology and AI transformation executive and AI-native frontier advisor with nearly thirty years across consulting, enterprise architecture, commercial leadership and operating roles. As VP Group AI at Columbus Global, I lead group AI strategy, governance, the Group AI Center of Excellence, the AI service portfolio, the Columbus Agentic AI Framework and the enterprise Digital Coworker platform. I combine group-wide leadership with hands-on client delivery at approximately 1.5 times the standard billable target. I built moxGPT, a model-agnostic AI operating system, to run my own work across strategy, advisory, delivery and publishing.",
   "strengths": [
     "C-suite technology and AI advisory",
     "Enterprise AI and agentic systems",
@@ -33,7 +33,8 @@
       "bullets": [
         "Established and lead the Group AI Center of Excellence, setting group AI strategy and governance and shaping the AI service portfolio across a global technology consultancy.",
         "Created the Columbus Agentic AI Framework and lead the enterprise Digital Coworker platform, covering agent orchestration, memory, tool integration and the move from individual copilots to governed multi-agent systems.",
-        "Advise executive teams at Felleskjøpet Agri, BOLIA, Consilium and BAMA on AI strategy, governance, operating models and enterprise adoption.",
+        "Combine group-wide internal leadership with hands-on advisory to executive teams at Felleskjøpet Agri, BOLIA, Consilium and BAMA, sustaining client delivery at approximately 1.5 times the standard billable target.",
+        "Built and use moxGPT, a model-agnostic operating system for orchestrating digital coworkers, context, tools and decisions, making my own leadership, advisory and publishing practice AI-native.",
         "Designed Columbus' first multi-agent customer solution, the Felleskjøpet Agri ASN Digital Coworker on Microsoft Foundry and Agent Framework, which became the template for the Columbus Digital Coworker offering.",
         "Represent Columbus in work with Microsoft, OpenAI and Anthropic and in customer, investor and industry forums."
       ]
@@ -131,7 +132,7 @@
   ],
   "thoughtLeadership": [
     "Author of AI Don't Fix Stupidity and AI Don't Make You Smarter",
-    "Host of Future Bytes, a podcast on AI and the future of work",
+    "Host and producer of Future Bytes, a podcast on AI and the future of work",
     "Keynote speaker for Microsoft Norway, Virke, D&B Carnegie, the Embassy of Finland and Södra"
   ]
 }

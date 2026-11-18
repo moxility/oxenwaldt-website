@@ -1,6 +1,6 @@
 {
   "source": "src/data/resume.json",
-  "sourceSha256": "b46f4b51fe14d50ff61b47be5506ff51353ea8474ab121b87ee0cfabc30a6309",
+  "sourceSha256": "b0d23b13d3b3db649b49627c5cae2bb5a9c7fef056e9123954442620628d07da",
   "generatedFrom": "2026-11-18",
   "outputs": [
     "Magnus-Oxenwaldt-Executive-Resume.docx",
