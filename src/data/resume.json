@@ -89,7 +89,7 @@
   "engagements": [
     {
       "client": "Felleskjøpet Agri",
-      "scale": "Farmer-owned Nordic agricultural group · NOK 22.4bn revenue · 4,435 employees",
+      "scale": "Farmer-owned Nordic agricultural group · approximately €2.1bn revenue · 4,435 employees",
       "role": "AI Advisor and Solution Architect",
       "period": "2023 - Present",
       "description": "Designed the strategy, architecture, governance and Dynamics 365 integration for an ASN Digital Coworker that automates inbound supplier communication and downstream processes."
@@ -103,21 +103,21 @@
     },
     {
       "client": "BOLIA International",
-      "scale": "International Scandinavian design company · DKK 1.7bn revenue · major European markets",
+      "scale": "International Scandinavian design company · approximately €230m revenue · major European markets",
       "role": "AI Transformation Lead and Executive Advisor",
       "period": "2023 - 2026",
       "description": "Authored the AI First strategy and roadmap with the management team, established governance and the operating model, and shaped a Digital Colleague vision for all employees."
     },
     {
       "client": "Bang & Olufsen",
-      "scale": "Global luxury audio company · DKK 2.5bn revenue · 1,180 employees · 70 markets",
+      "scale": "Global luxury audio company · approximately €335m revenue · 1,180 employees · 70 markets",
       "role": "Solution Architect and Transformation Advisor",
       "period": "2024 - 2025",
       "description": "Advised and delivered across customer-experience transformation, solution architecture, governance and the cloud integration decisions connecting business and technology teams."
     },
     {
       "client": "BAMA Gruppen",
-      "scale": "Nordic fruit and vegetable group · NOK 24.2bn revenue · more than 3,000 employees",
+      "scale": "Nordic fruit and vegetable group · approximately €2.3bn revenue · more than 3,000 employees",
       "role": "AI Advisor and PoC Lead",
       "period": "2026",
       "description": "Led executive AI workshops and proof-of-concept work, translated use cases into business value and packaged successful approaches into repeatable offerings."
@@ -131,7 +131,7 @@
     },
     {
       "client": "Schibsted Denmark",
-      "scale": "Leading Nordic media group · NOK 12.5bn revenue · 2,900+ employees",
+      "scale": "Leading Nordic media group · approximately €1.2bn revenue · 2,900+ employees",
       "role": "Lead Solution Architect and Executive Business Consultant",
       "period": "2021 - 2026",
       "description": "Led design and implementation of an omni-channel customer platform integrated with internal applications and external order portals."
