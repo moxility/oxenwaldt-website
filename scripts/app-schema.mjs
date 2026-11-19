@@ -84,7 +84,7 @@ export function landingJsonLd(app, url, description) {
  * page, and this page has no FAQ section — inventing one would be a policy
  * breach, not an optimisation.
  */
-export function longFormJsonLd({ app, url, headline, description, nav, datePublished, dateModified }) {
+export function longFormJsonLd({ app, url, headline, description, nav, datePublished, dateModified, image = null }) {
 	const pageUrl = `${OWNER.site}${url}`;
 	const author = personAuthor();
 	return {
@@ -100,6 +100,7 @@ export function longFormJsonLd({ app, url, headline, description, nav, datePubli
 				datePublished,
 				dateModified,
 				inLanguage: 'en',
+				...(image ? { image: { '@type': 'ImageObject', url: image, width: 1200, height: 630 } } : {}),
 				author,
 				publisher: author,
 				about: { '@type': 'SoftwareApplication', name: app.name, url: `${OWNER.site}/${app.slug}/index.html` },
@@ -154,6 +155,7 @@ export const HAND_AUTHORED = [
 		nav: 'The Act',
 		datePublished: '2026-08-08',
 		dateModified: '2026-11-07',
+		image: `${OWNER.site}/og/apps/aiact.jpg`,
 	},
 ];
 

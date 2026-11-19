@@ -51,6 +51,8 @@ const REQUIRED_TYPES = {
 
 const BLOCK = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g;
 const canonicalOf = (html) => (html.match(/<link rel="canonical" href="([^"]*)"/) || [])[1] ?? null;
+const metaProperty = (html, property) =>
+	(html.match(new RegExp(`<meta\\s+property=["']${property}["']\\s+content=["']([^"']*)["']`, 'i')) || [])[1] ?? null;
 const isNoindex = (html) => /<meta name="robots" content="[^"]*noindex/.test(html);
 const typesIn = (graph) => new Set(graph.flatMap((n) => [].concat(n['@type'] ?? [])));
 
@@ -103,6 +105,21 @@ export function schemaProblems({ file, html, app, handAuthored }) {
 	if (!canonical) problems.push('no rel=canonical to check the graph against');
 	else if (primary && primary.url !== canonical) problems.push(`graph url ${primary.url} does not match canonical ${canonical}`);
 
+	// Article rich-result images and the page's link-preview image are one claim.
+	// If either side exists, both must describe the same 1200x630 local asset.
+	const article = graph.find((n) => [].concat(n['@type'] ?? []).includes('Article'));
+	if (article) {
+		const ogImage = metaProperty(html, 'og:image');
+		const image = article.image;
+		if (ogImage && !image) problems.push('Article has no image although the page carries og:image');
+		if (!ogImage && image) problems.push('Article claims an image although the page carries no og:image');
+		if (ogImage && image) {
+			if (image['@type'] !== 'ImageObject') problems.push(`Article image @type is ${JSON.stringify(image['@type'])}, expected ImageObject`);
+			if (image.url !== ogImage) problems.push(`Article image ${image.url} does not match og:image ${ogImage}`);
+			if (image.width !== 1200 || image.height !== 630) problems.push(`Article image is ${image.width}x${image.height}, expected 1200x630`);
+		}
+	}
+
 	// The app it names must be the app this page is for.
 	for (const node of graph.filter((n) => [].concat(n['@type'] ?? []).includes('SoftwareApplication'))) {
 		if (node.name !== app.name) problems.push(`SoftwareApplication name ${JSON.stringify(node.name)} is not ${JSON.stringify(app.name)}`);
@@ -152,10 +169,12 @@ function discoveryPages() {
  */
 function positiveControl(pages) {
 	const landing = pages.find((p) => p.file === 'togaf10/index.html');
+	const guide = pages.find((p) => p.file === 'togaf10/guide.html');
 	const hand = pages.find((p) => p.handAuthored?.kind === 'long-form');
-	if (!landing || !hand) return ['control pages missing: cannot prove this check works'];
+	if (!landing || !guide || !hand) return ['control pages missing: cannot prove this check works'];
 
 	const landingHtml = fs.readFileSync(landing.abs, 'utf8');
+	const guideHtml = fs.readFileSync(guide.abs, 'utf8');
 	const handHtml = fs.readFileSync(hand.abs, 'utf8');
 	const notLive = APPS.find((a) => !appStoreUrl(a) && !a.unlisted);
 
@@ -177,6 +196,10 @@ function positiveControl(pages) {
 				html: landingHtml
 					.replace(/"name":"TOGAF 10 Practice"/g, `"name":${JSON.stringify(notLive.name)}`),
 			},
+		],
+		[
+			'an Article image with the wrong dimensions',
+			{ ...guide, html: guideHtml.replace('"width":1200,"height":630', '"width":1201,"height":630') },
 		],
 	];
 
