@@ -29,14 +29,20 @@
       "location": "Nordic base with global remit",
       "period": "2021 - Present",
       "roles": [
-        "Vice President Group AI | 2026 - Present",
-        "AI and Digital Transformation Director and Architect | 2021 - 2026"
+        {
+          "title": "Vice President, Group AI",
+          "period": "2026 - Present"
+        },
+        {
+          "title": "AI and Digital Transformation Director and Architect",
+          "period": "2021 - 2026"
+        }
       ],
       "bullets": [
         "Established and lead the Group AI Center of Excellence, setting group AI strategy, governance and the service portfolio across a global technology consultancy, with a clear focus on business value and adoption.",
         "Advise executive teams on AI-first transformation, value pools, operating models and organisational change, connecting commercial ambition to architecture and executable transformation roadmaps.",
         "Originate, shape and lead enterprise transformation work with Felleskjøpet Agri, Stena, BOLIA, BAMA and Bang & Olufsen, while developing repeatable propositions and senior client relationships.",
-        "Built moxGPT and work AI-native across a hybrid organisation of 20-30 human and digital contributors. In the measured Frontier Consultant month, I remained 100% billable while the combined operating model produced output equivalent to about ten roles.",
+        "Built moxGPT and work AI-native through a hybrid organisation of 20-30 human and digital contributors, coordinating client delivery, internal transformation, product development and thought leadership as one integrated value-creation system. The model is designed around outcomes and leverage, not hours.",
         "Created the Columbus Agentic AI Framework and lead the enterprise Digital Coworker platform, moving clients from individual copilots to governed multi-agent operating models.",
         "Designed Columbus' first multi-agent customer solution, the Felleskjøpet Agri ASN Digital Coworker, which became the template for the Columbus Digital Coworker offering.",
         "Represent Columbus with technology partners, publish thought leadership and develop leaders who can combine strategic advisory, commercial judgement and technical delivery."
@@ -83,39 +89,56 @@
   "engagements": [
     {
       "client": "Felleskjøpet Agri",
-      "role": "AI Advisor and Solution Architect | 2026 - Present",
+      "role": "AI Advisor and Solution Architect",
+      "period": "2021 - Present",
       "description": "Designed the strategy, architecture, governance and Dynamics 365 integration for an ASN Digital Coworker that automates inbound supplier communication and downstream processes."
     },
     {
       "client": "Stena",
-      "role": "AI Advisor | 2026 - Present",
+      "role": "AI Advisor",
+      "period": "2026 - Present",
       "description": "Advise leaders on AI-first transformation, the Digital Coworker operating model and the connection between business priorities, data foundations and governed delivery."
     },
     {
       "client": "BOLIA International",
-      "role": "AI Transformation Lead and Executive Advisor | 2025 - Present",
+      "role": "AI Transformation Lead and Executive Advisor",
+      "period": "2023 - 2026",
       "description": "Authored the AI First strategy and roadmap with the management team, established governance and the operating model, and shaped a Digital Colleague vision for all employees."
     },
     {
       "client": "Bang & Olufsen",
-      "role": "Solution Architect and Transformation Advisor | 2024 - 2025",
+      "role": "Solution Architect and Transformation Advisor",
+      "period": "2024 - 2025",
       "description": "Advised and delivered across customer-experience transformation, solution architecture, governance and the cloud integration decisions connecting business and technology teams."
     },
     {
       "client": "BAMA Gruppen",
-      "role": "AI Advisor and PoC Lead | 2024 - 2025",
+      "role": "AI Advisor and PoC Lead",
+      "period": "2026",
       "description": "Led executive AI workshops and proof-of-concept work, translated use cases into business value and packaged successful approaches into repeatable offerings."
     },
     {
       "client": "NHO",
       "role": "Enterprise Architect",
+      "period": "2024",
       "description": "Led enterprise architecture for a digital transformation programme covering NHO's member management services."
     },
     {
       "client": "Schibsted Denmark",
-      "role": "Lead Solution Architect and Executive Business Consultant | 2021 - 2023",
+      "role": "Lead Solution Architect and Executive Business Consultant",
+      "period": "2021 - 2026",
       "description": "Led design and implementation of an omni-channel customer platform integrated with internal applications and external order portals."
+    },
+    {
+      "client": "Securitas",
+      "role": "Solution Architect",
+      "period": "2021 - 2022",
+      "description": "Advised on Dynamics 365, Field Service, Power Platform and ERP integration during a major platform modernisation programme."
     }
+  ],
+  "partnerships": [
+    "Lead strategic partner relationships with Microsoft and Anthropic, translating frontier platform capabilities into Columbus propositions, executive dialogue and practical customer value.",
+    "Build working relationships across the wider AI ecosystem, connecting platform leaders, founders and enterprise specialists to transformation opportunities and delivery."
   ],
   "business": [
     "Corporate, business and AI strategy",
@@ -146,7 +169,24 @@
   ],
   "thoughtLeadership": [
     "Author of AI Don't Fix Stupidity and AI Don't Make You Smarter",
-    "Host and producer of Future Bytes, a podcast on AI and the future of work",
     "Keynotes and executive briefings on AI-first transformation, leadership and the human-AI operating model"
-  ]
+  ],
+  "futureBytes": {
+    "url": "https://www.oxenwaldt.com/podcast/",
+    "description": "Host and producer of Future Bytes, creating executive conversations on practical AI, business transformation and the future of work.",
+    "featuredGuests": [
+      {
+        "name": "Fredrik Sætre",
+        "context": "Microsoft Global Black Belt for Autonomous AI ERP"
+      },
+      {
+        "name": "Paulina Modlitba",
+        "context": "former MIT Media Lab researcher, consultant and author"
+      },
+      {
+        "name": "Kacper Nowicki",
+        "context": "co-founder of Nomagic"
+      }
+    ]
+  }
 }

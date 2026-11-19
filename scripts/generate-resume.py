@@ -63,6 +63,35 @@ def keep_with_next(paragraph) -> None:
     paragraph.paragraph_format.keep_with_next = True
 
 
+def set_paragraph_rule(paragraph, color: str = LIGHT, size: str = "8", space: str = "5") -> None:
+    p_pr = paragraph._p.get_or_add_pPr()
+    borders = p_pr.find(qn("w:pBdr"))
+    if borders is None:
+        borders = OxmlElement("w:pBdr")
+        p_pr.append(borders)
+    bottom = OxmlElement("w:bottom")
+    bottom.set(qn("w:val"), "single")
+    bottom.set(qn("w:sz"), size)
+    bottom.set(qn("w:space"), space)
+    bottom.set(qn("w:color"), color)
+    borders.append(bottom)
+
+
+def add_page_number(paragraph) -> None:
+    paragraph.add_run("  |  ")
+    run = paragraph.add_run()
+    begin = OxmlElement("w:fldChar")
+    begin.set(qn("w:fldCharType"), "begin")
+    instruction = OxmlElement("w:instrText")
+    instruction.set(qn("xml:space"), "preserve")
+    instruction.text = "PAGE"
+    separate = OxmlElement("w:fldChar")
+    separate.set(qn("w:fldCharType"), "separate")
+    end = OxmlElement("w:fldChar")
+    end.set(qn("w:fldCharType"), "end")
+    run._r.extend((begin, instruction, separate, end))
+
+
 def add_link(paragraph, text: str, url: str, color: str = COPPER) -> None:
     part = paragraph.part
     rel_id = part.relate_to(url, "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink", is_external=True)
@@ -89,14 +118,15 @@ def add_bullet(doc: Document, text: str, compact: bool = True):
     p.add_run(text)
     p.paragraph_format.left_indent = Inches(0.18)
     p.paragraph_format.first_line_indent = Inches(-0.14)
-    p.paragraph_format.space_after = Pt(2.5 if compact else 4)
-    p.paragraph_format.line_spacing = 1.02
+    p.paragraph_format.space_after = Pt(2 if compact else 3.5)
+    p.paragraph_format.line_spacing = 1.0
     return p
 
 
 def add_section_heading(doc: Document, text: str):
     p = doc.add_paragraph(style="Heading 1")
     p.add_run(text)
+    set_paragraph_rule(p)
     keep_with_next(p)
     return p
 
@@ -133,7 +163,34 @@ def add_role_heading(doc: Document, left: str, right: str, subtitle: str | None 
     rr = pr.add_run(right)
     rr.bold = True
     rr.font.size = Pt(9)
-    rr.font.color.rgb = RGBColor.from_string(MUTED)
+    rr.font.color.rgb = RGBColor.from_string(COPPER)
+    return table
+
+
+def add_role_history(doc: Document, roles: list[dict[str, str]]):
+    table = doc.add_table(rows=0, cols=2)
+    table.alignment = WD_TABLE_ALIGNMENT.CENTER
+    table.autofit = False
+    table.columns[0].width = Inches(5.35)
+    table.columns[1].width = Inches(1.4)
+    for role in roles:
+        cells = table.add_row().cells
+        cells[0].width = Inches(5.35)
+        cells[1].width = Inches(1.4)
+        for cell in cells:
+            set_cell_margins(cell, top=0, start=0, bottom=0, end=0)
+            cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.TOP
+        title = cells[0].paragraphs[0]
+        title.paragraph_format.space_after = Pt(0)
+        title_run = title.add_run(role["title"])
+        title_run.font.size = Pt(9)
+        title_run.font.color.rgb = RGBColor.from_string(NAVY)
+        period = cells[1].paragraphs[0]
+        period.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+        period.paragraph_format.space_after = Pt(0)
+        period_run = period.add_run(role["period"])
+        period_run.font.size = Pt(8.6)
+        period_run.font.color.rgb = RGBColor.from_string(MUTED)
     return table
 
 
@@ -142,10 +199,10 @@ def configure_styles(doc: Document) -> None:
     normal.font.name = "Arial"
     normal._element.rPr.rFonts.set(qn("w:ascii"), "Arial")
     normal._element.rPr.rFonts.set(qn("w:hAnsi"), "Arial")
-    normal.font.size = Pt(9.35)
+    normal.font.size = Pt(9.2)
     normal.font.color.rgb = RGBColor.from_string(NAVY)
     normal.paragraph_format.space_after = Pt(4)
-    normal.paragraph_format.line_spacing = 1.03
+    normal.paragraph_format.line_spacing = 1.0
 
     title = doc.styles["Title"]
     title.font.name = "Georgia"
@@ -163,8 +220,8 @@ def configure_styles(doc: Document) -> None:
     h1.font.size = Pt(10.5)
     h1.font.bold = True
     h1.font.color.rgb = RGBColor.from_string(COPPER)
-    h1.paragraph_format.space_before = Pt(7)
-    h1.paragraph_format.space_after = Pt(4)
+    h1.paragraph_format.space_before = Pt(6)
+    h1.paragraph_format.space_after = Pt(3)
     h1.paragraph_format.keep_with_next = True
 
     bullet = doc.styles["List Bullet"]
@@ -231,6 +288,18 @@ def build_document(data: dict) -> Document:
     add_link(contact, "LinkedIn", person["linkedin"], NAVY)
     contact.add_run(" | ")
     add_link(contact, "oxenwaldt.com", person["website"], NAVY)
+    contact.add_run(" | ")
+    add_link(
+        contact,
+        "Book a meeting",
+        f'mailto:{person["email"]}?subject=Executive%20conversation%20with%20Magnus%20Oxenwaldt',
+        COPPER,
+    )
+
+    rule = doc.add_paragraph()
+    rule.paragraph_format.space_before = Pt(0)
+    rule.paragraph_format.space_after = Pt(2)
+    set_paragraph_rule(rule, color=COPPER, size="18", space="1")
 
     add_section_heading(doc, "Executive Profile")
     p = doc.add_paragraph(data["profile"])
@@ -253,37 +322,34 @@ def build_document(data: dict) -> Document:
 
     add_section_heading(doc, "Leadership Experience")
     for item in data["experience"]:
-        add_role_heading(doc, item["company"], item["period"], " | ".join(item["roles"]) + f' | {item["location"]}')
+        add_role_heading(doc, item["company"], item["period"], item["location"])
+        add_role_history(doc, item["roles"])
         for bullet_text in item["bullets"]:
             add_bullet(doc, bullet_text)
 
     add_section_heading(doc, "Selected Transformation Engagements")
     for item in data["engagements"][:3]:
+        add_role_heading(doc, item["client"], item["period"], item["role"])
         p = doc.add_paragraph()
         p.paragraph_format.space_after = Pt(3)
         p.paragraph_format.keep_together = True
-        lead = p.add_run(f'{item["client"]} | {item["role"]}')
-        lead.bold = True
-        lead.font.color.rgb = RGBColor.from_string(NAVY)
-        p.add_run(f'\n{item["description"]}')
+        p.add_run(item["description"])
 
     section2 = doc.add_section(WD_SECTION_START.NEW_PAGE)
     section2.page_width = Cm(21)
     section2.page_height = Cm(29.7)
-    section2.top_margin = Cm(1.25)
-    section2.bottom_margin = Cm(1.15)
+    section2.top_margin = Cm(0.8)
+    section2.bottom_margin = Cm(0.75)
     section2.left_margin = Cm(1.45)
     section2.right_margin = Cm(1.45)
 
     add_section_heading(doc, "Selected Transformation Engagements, continued")
     for item in data["engagements"][3:]:
+        add_role_heading(doc, item["client"], item["period"], item["role"])
         p = doc.add_paragraph()
         p.paragraph_format.space_after = Pt(3)
         p.paragraph_format.keep_together = True
-        lead = p.add_run(f'{item["client"]} | {item["role"]}')
-        lead.bold = True
-        lead.font.color.rgb = RGBColor.from_string(NAVY)
-        p.add_run(f'\n{item["description"]}')
+        p.add_run(item["description"])
 
     add_section_heading(doc, "Earlier Executive Leadership")
     roles = doc.add_table(rows=1, cols=3)
@@ -324,6 +390,10 @@ def build_document(data: dict) -> Document:
     for item in data["technology"]:
         add_bullet(doc, item)
 
+    add_section_heading(doc, "Partnerships and Ecosystem Leadership")
+    for item in data["partnerships"]:
+        add_bullet(doc, item)
+
     credentials = doc.add_table(rows=1, cols=2)
     credentials.alignment = WD_TABLE_ALIGNMENT.CENTER
     credentials.autofit = True
@@ -350,9 +420,15 @@ def build_document(data: dict) -> Document:
     add_section_heading(doc, "Thought Leadership")
     for item in data["thoughtLeadership"]:
         add_bullet(doc, item)
-    p = doc.add_paragraph()
-    p.paragraph_format.space_after = Pt(2)
-    add_link(p, "Speaking profile and selected engagements", person["speaking"])
+    p = add_bullet(
+        doc,
+        "Host and producer of Future Bytes, executive conversations on practical AI, transformation and future work. "
+        "Guests include Fredrik Sætre (Microsoft), Paulina Modlitba (MIT Media Lab) and Kacper Nowicki (Nomagic).",
+    )
+    p.add_run(" ")
+    add_link(p, "Future Bytes", data["futureBytes"]["url"])
+    p.add_run(" | ")
+    add_link(p, "Speaking profile", person["speaking"])
 
     for sec in doc.sections:
         sec.footer.is_linked_to_previous = False
@@ -360,6 +436,7 @@ def build_document(data: dict) -> Document:
         fp.alignment = WD_ALIGN_PARAGRAPH.CENTER
         fp.paragraph_format.space_before = Pt(4)
         fp.text = "Magnus Oxenwaldt | Executive Resume"
+        add_page_number(fp)
         run = fp.runs[0]
         run.font.size = Pt(7.5)
         run.font.color.rgb = RGBColor.from_string(MUTED)
