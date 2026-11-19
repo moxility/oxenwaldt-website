@@ -30,7 +30,9 @@ const meetingHref = `mailto:${resume.person.email}?subject=${encodeURIComponent(
 							<a href={resume.person.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
 						</p>
 					</div>
-					<img class="portrait" src={resume.person.portrait} alt="Magnus Oxenwaldt" width="1036" height="1087" />
+					<div class="portrait-frame">
+						<img class="portrait" src={resume.person.portrait} alt="Magnus Oxenwaldt" width="1036" height="1087" />
+					</div>
 				</div>
 				<div class="downloads" aria-label="Resume downloads">
 					<a class="btn btn-primary" href={meetingHref}>Book a meeting</a>
@@ -86,6 +88,7 @@ const meetingHref = `mailto:${resume.person.email}?subject=${encodeURIComponent(
 					{resume.engagements.map((item) => (
 						<article>
 							<div class="engagement-heading"><h3>{item.client}</h3><span>{item.period}</span></div>
+							<p class="engagement-scale">{item.scale}</p>
 							<p class="engagement-role">{item.role}</p>
 							<p>{item.description}</p>
 						</article>
@@ -115,24 +118,30 @@ const meetingHref = `mailto:${resume.person.email}?subject=${encodeURIComponent(
 
 			<section class="contact-concierge" aria-labelledby="contact-heading">
 				<p class="kicker">Start a conversation</p>
-				<h2 id="contact-heading">Contact Magnus through moxGPT</h2>
-				<p>Your message enters the same AI-native operating system described in this résumé, while Magnus remains directly accountable for the relationship and the work.</p>
-				<a class="btn btn-primary" href={meetingHref}>Book a meeting</a>
+				<h2 id="contact-heading">Choose the channel that suits you</h2>
+				<p>Book a conversation, email Magnus directly or connect on LinkedIn.</p>
+				<div class="contact-actions">
+					<a class="btn btn-primary" href={meetingHref}>Book a meeting</a>
+					<a class="btn btn-ghost" href={`mailto:${resume.person.email}`}>Email Magnus</a>
+					<a class="btn btn-ghost" href={resume.person.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+				</div>
 			</section>
 		</main>
 		<Footer />
 
 		<style>
 			.resume-page { max-width: 64rem; padding: 3rem 1.5rem 4rem; overflow-wrap: anywhere; }
-			.resume-hero { display: flex; justify-content: space-between; gap: 2rem; align-items: flex-end; border-bottom: 1px solid var(--rule); padding-bottom: 2.5rem; }
-			.hero-copy { display: grid; grid-template-columns: minmax(0, 1fr) 8.5rem; gap: 1.5rem; align-items: center; flex: 1; min-width: 0; }
+			.resume-hero { border-bottom: 1px solid var(--rule); padding-bottom: 2.5rem; }
+			.hero-copy { display: grid; grid-template-columns: minmax(0, 1fr) 11.5rem; gap: 3rem; align-items: center; min-width: 0; }
 			.hero-copy > div { min-width: 0; }
-			.portrait { width: 8.5rem; aspect-ratio: 1 / 1.05; object-fit: cover; object-position: 50% 30%; border-radius: 10px; border: 1px solid var(--rule); box-shadow: 0 10px 30px rgb(15 31 58 / 12%); }
+			.portrait-frame { position: relative; width: 11.5rem; padding: 0.55rem; border-radius: 8rem 8rem 1rem 1rem; background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 18%, var(--cream)), var(--cream-soft)); }
+			.portrait-frame::after { content: ''; position: absolute; right: -0.55rem; bottom: -0.55rem; width: 4.2rem; height: 4.2rem; border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); border-radius: 0 0 0.8rem 0; }
+			.portrait { display: block; width: 100%; aspect-ratio: 0.86 / 1; object-fit: cover; object-position: 50% 25%; border-radius: 7.5rem 7.5rem 0.7rem 0.7rem; box-shadow: 0 16px 34px rgb(15 31 58 / 18%); filter: contrast(1.03); }
 			.kicker { margin: 0 0 0.7rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.75rem; font-weight: 700; }
-			h1 { margin: 0; font-size: clamp(2.7rem, 6vw, 4.5rem); }
+			h1 { margin: 0; font-size: clamp(3.25rem, 6vw, 4.5rem); line-height: 0.98; letter-spacing: -0.025em; overflow-wrap: normal; word-break: normal; text-wrap: balance; }
 			.headline { margin: 0.35rem 0 0.5rem; color: var(--ink-soft); font-family: 'Newsreader', 'Newsreader Fallback', Georgia, serif; font-size: 1.45rem; }
 			.contact { margin: 0; color: var(--text-muted); font-size: 0.9rem; }
-			.downloads { display: flex; gap: 0.65rem; flex-wrap: wrap; justify-content: flex-end; }
+			.downloads { display: flex; gap: 0.65rem; flex-wrap: wrap; justify-content: flex-start; margin-top: 1.5rem; }
 			.btn { display: inline-flex; text-decoration: none; padding: 0.72rem 1.1rem; border-radius: 6px; font-size: 0.9rem; font-weight: 600; white-space: nowrap; }
 			.btn-primary { background: var(--ink); color: var(--cream); }
 			.btn-primary:hover { background: var(--accent); color: var(--cream); }
@@ -149,21 +158,25 @@ const meetingHref = `mailto:${resume.person.email}?subject=${encodeURIComponent(
 			.role-heading h3, .earlier-role h3, .engagements h3, .credential-grid h3 { font-family: 'Inter', 'Inter Fallback', sans-serif; font-size: 1rem; margin: 0; }
 			.role-heading p { margin: 0.25rem 0 0; color: var(--text-muted); font-size: 0.92rem; }
 			.role-heading .period { text-align: right; white-space: nowrap; margin: 0; }
-			.role-history { margin-top: 0.9rem; border-top: 1px solid var(--rule); }
-			.role-history-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem; padding: 0.55rem 0; border-bottom: 1px solid var(--rule); font-size: 0.9rem; }
-			.role-history-row span:last-child { color: var(--text-muted); white-space: nowrap; }
+			.role-history { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; margin-top: 1rem; }
+			.role-history-row { display: flex; flex-direction: column; gap: 0.35rem; padding: 0.9rem 1rem; border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; background: var(--cream-soft); font-size: 0.9rem; }
+			.role-history-row span:first-child { color: var(--ink); font-weight: 650; }
+			.role-history-row span:last-child { color: var(--text-muted); font-size: 0.8rem; letter-spacing: 0.04em; }
 			.role-block > ul { margin: 1.1rem 0 0; padding-left: 1.2rem; }
 			.role-block li, .credential-grid li { margin-bottom: 0.55rem; }
-			.earlier-grid { margin-top: 2rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
-			.earlier-role { padding: 1rem; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+			.earlier-grid { margin-top: 2rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; }
+			.earlier-role { position: relative; min-height: 7rem; padding: 1.1rem 1.15rem; border: 1px solid var(--rule); border-radius: 10px; background: linear-gradient(145deg, var(--cream-soft), transparent); box-shadow: 0 7px 18px rgb(15 31 58 / 5%); }
+			.earlier-role::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--accent); border-radius: 10px 0 0 10px; }
 			.earlier-role p { margin: 0.2rem 0 0; color: var(--text); font-size: 0.9rem; }
-			.earlier-role span { color: var(--text-muted); font-size: 0.82rem; }
+			.earlier-role span { display: inline-block; margin-top: 1rem; color: var(--accent); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 			.engagements { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
-			.engagements article { background: var(--cream-soft); border: 1px solid var(--rule); border-radius: 8px; padding: 1.25rem; }
+			.engagements article { position: relative; overflow: hidden; background: linear-gradient(145deg, var(--cream-soft), transparent); border: 1px solid var(--rule); border-radius: 12px; padding: 1.35rem; box-shadow: 0 8px 22px rgb(15 31 58 / 5%); }
+			.engagements article::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--accent); }
 			.engagement-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
 			.engagement-heading span { color: var(--text-muted); font-size: 0.82rem; white-space: nowrap; }
 			.engagements p { margin: 0.5rem 0 0; font-size: 0.92rem; line-height: 1.55; }
-			.engagement-role { color: var(--accent); font-weight: 600; }
+			.engagement-scale { color: var(--text-muted); font-size: 0.78rem !important; line-height: 1.45 !important; }
+			.engagement-role { color: var(--accent); font-weight: 650; }
 			.credential-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
 			.credential-grid ul { margin: 0.8rem 0 0; padding-left: 1.1rem; }
 			.credential-grid li { font-size: 0.92rem; line-height: 1.5; }
@@ -174,16 +187,16 @@ const meetingHref = `mailto:${resume.person.email}?subject=${encodeURIComponent(
 			.contact-concierge { border: 1px solid var(--rule); border-radius: 10px; margin-top: 2.6rem; padding: 2rem; background: var(--cream-soft); }
 			.contact-concierge h2 { margin: 0 0 0.7rem; }
 			.contact-concierge > p:not(.kicker) { max-width: 46rem; margin: 0 0 1.25rem; color: var(--ink-soft); }
+			.contact-actions { display: flex; gap: 0.65rem; flex-wrap: wrap; }
 			@media (max-width: 720px) {
 				.resume-page { width: 100%; max-width: 100%; min-width: 0; padding: 2rem 1rem 3rem; overflow-x: hidden; }
-				.resume-hero { align-items: flex-start; flex-direction: column; }
 				.hero-copy, .hero-copy > div, h1, .headline, .contact { width: 100%; max-width: 100%; min-width: 0; white-space: normal; }
-				.hero-copy { grid-template-columns: minmax(0, 1fr); }
-				.portrait { grid-row: 1; width: 7.5rem; }
-				h1 { font-size: clamp(2.1rem, 10vw, 2.7rem); line-height: 1.05; word-break: break-word; }
+				.hero-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+				.hero-copy > .portrait-frame { order: -1; flex: 0 0 8.25rem; width: 8.25rem; max-width: 8.25rem; }
+				h1 { font-size: clamp(2.35rem, 12vw, 3.25rem); line-height: 1; overflow-wrap: normal; word-break: normal; }
 				.headline { font-size: 1.25rem; }
-				.downloads { justify-content: flex-start; }
-				.strength-grid, .earlier-grid, .engagements, .credential-grid { grid-template-columns: 1fr; }
+				.downloads { margin-top: 1.25rem; }
+				.strength-grid, .role-history, .earlier-grid, .engagements, .credential-grid { grid-template-columns: 1fr; }
 				.role-heading { flex-direction: column; gap: 0.5rem; }
 				.role-heading .period { text-align: left; white-space: normal; }
 				.role-history-row { grid-template-columns: 1fr; gap: 0.15rem; }

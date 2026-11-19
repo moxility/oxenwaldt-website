@@ -1,4 +1,4 @@
-"""Generate the web resume downloads from src/data/resume.json."""
+"""Generate polished résumé downloads from src/data/resume.json."""
 
 from __future__ import annotations
 
@@ -7,13 +7,11 @@ import json
 from pathlib import Path
 
 from docx import Document
-from docx.enum.section import WD_SECTION_START
 from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT, WD_TABLE_ALIGNMENT
-from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Inches, Pt, RGBColor
-
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "src" / "data" / "resume.json"
@@ -21,82 +19,50 @@ OUTPUT_DIR = ROOT / "public" / "resume"
 OUTPUT_DOCX = OUTPUT_DIR / "Magnus-Oxenwaldt-Executive-Resume.docx"
 MANIFEST = OUTPUT_DIR / "resume-manifest.json"
 
-NAVY = "0F1F3A"
-COPPER = "A25525"
-MUTED = "5B6478"
-LIGHT = "E7E3DA"
+NAVY, COPPER, MUTED, PALE, RULE = "111E36", "A25525", "5F6878", "F5F1E9", "DDD7CB"
 
 
-def set_cell_shading(cell, fill: str) -> None:
-    tc_pr = cell._tc.get_or_add_tcPr()
-    shd = tc_pr.find(qn("w:shd"))
-    if shd is None:
-        shd = OxmlElement("w:shd")
-        tc_pr.append(shd)
-    shd.set(qn("w:fill"), fill)
+def shade(cell, fill: str) -> None:
+    props = cell._tc.get_or_add_tcPr()
+    node = props.find(qn("w:shd")) or OxmlElement("w:shd")
+    if node.getparent() is None:
+        props.append(node)
+    node.set(qn("w:fill"), fill)
 
 
-def set_cell_margins(cell, top=70, start=90, bottom=70, end=90) -> None:
-    tc = cell._tc
-    tc_pr = tc.get_or_add_tcPr()
-    tc_mar = tc_pr.first_child_found_in("w:tcMar")
-    if tc_mar is None:
-        tc_mar = OxmlElement("w:tcMar")
-        tc_pr.append(tc_mar)
-    for margin, value in (("top", top), ("start", start), ("bottom", bottom), ("end", end)):
-        node = tc_mar.find(qn(f"w:{margin}"))
+def cell_margins(cell, top=70, start=90, bottom=70, end=90) -> None:
+    props = cell._tc.get_or_add_tcPr()
+    margins = props.first_child_found_in("w:tcMar")
+    if margins is None:
+        margins = OxmlElement("w:tcMar")
+        props.append(margins)
+    for side, value in (("top", top), ("start", start), ("bottom", bottom), ("end", end)):
+        node = margins.find(qn(f"w:{side}"))
         if node is None:
-            node = OxmlElement(f"w:{margin}")
-            tc_mar.append(node)
+            node = OxmlElement(f"w:{side}")
+            margins.append(node)
         node.set(qn("w:w"), str(value))
         node.set(qn("w:type"), "dxa")
 
 
-def set_repeat_table_header(row) -> None:
-    tr_pr = row._tr.get_or_add_trPr()
-    tbl_header = OxmlElement("w:tblHeader")
-    tbl_header.set(qn("w:val"), "true")
-    tr_pr.append(tbl_header)
-
-
-def keep_with_next(paragraph) -> None:
-    paragraph.paragraph_format.keep_with_next = True
-
-
-def set_paragraph_rule(paragraph, color: str = LIGHT, size: str = "8", space: str = "5") -> None:
-    p_pr = paragraph._p.get_or_add_pPr()
-    borders = p_pr.find(qn("w:pBdr"))
+def paragraph_border(paragraph, edge: str, color: str, size="8", space="4") -> None:
+    props = paragraph._p.get_or_add_pPr()
+    borders = props.find(qn("w:pBdr"))
     if borders is None:
         borders = OxmlElement("w:pBdr")
-        p_pr.append(borders)
-    bottom = OxmlElement("w:bottom")
-    bottom.set(qn("w:val"), "single")
-    bottom.set(qn("w:sz"), size)
-    bottom.set(qn("w:space"), space)
-    bottom.set(qn("w:color"), color)
-    borders.append(bottom)
+        props.append(borders)
+    node = OxmlElement(f"w:{edge}")
+    node.set(qn("w:val"), "single")
+    node.set(qn("w:sz"), size)
+    node.set(qn("w:space"), space)
+    node.set(qn("w:color"), color)
+    borders.append(node)
 
 
-def add_page_number(paragraph) -> None:
-    paragraph.add_run("  |  ")
-    run = paragraph.add_run()
-    begin = OxmlElement("w:fldChar")
-    begin.set(qn("w:fldCharType"), "begin")
-    instruction = OxmlElement("w:instrText")
-    instruction.set(qn("xml:space"), "preserve")
-    instruction.text = "PAGE"
-    separate = OxmlElement("w:fldChar")
-    separate.set(qn("w:fldCharType"), "separate")
-    end = OxmlElement("w:fldChar")
-    end.set(qn("w:fldCharType"), "end")
-    run._r.extend((begin, instruction, separate, end))
-
-
-def add_link(paragraph, text: str, url: str, color: str = COPPER) -> None:
-    part = paragraph.part
-    rel_id = part.relate_to(url, "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink", is_external=True)
+def add_link(paragraph, text: str, url: str, color=COPPER) -> None:
+    rel = paragraph.part.relate_to(url, "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink", is_external=True)
     hyperlink = OxmlElement("w:hyperlink")
-    hyperlink.set(qn("r:id"), rel_id)
+    hyperlink.set(qn("r:id"), rel)
     run = OxmlElement("w:r")
     props = OxmlElement("w:rPr")
     clr = OxmlElement("w:color")
@@ -113,339 +79,296 @@ def add_link(paragraph, text: str, url: str, color: str = COPPER) -> None:
     paragraph._p.append(hyperlink)
 
 
-def add_bullet(doc: Document, text: str, compact: bool = True):
+def add_page_number(paragraph) -> None:
+    paragraph.add_run("  |  ")
+    run = paragraph.add_run()
+    begin, separate, end = (OxmlElement("w:fldChar") for _ in range(3))
+    begin.set(qn("w:fldCharType"), "begin")
+    separate.set(qn("w:fldCharType"), "separate")
+    end.set(qn("w:fldCharType"), "end")
+    text = OxmlElement("w:instrText")
+    text.set(qn("xml:space"), "preserve")
+    text.text = "PAGE"
+    run._r.extend((begin, text, separate, end))
+
+
+def section_heading(doc: Document, text: str, top=9) -> None:
+    p = doc.add_paragraph()
+    p.paragraph_format.space_before = Pt(top)
+    p.paragraph_format.space_after = Pt(5)
+    p.paragraph_format.keep_with_next = True
+    r = p.add_run(text.upper())
+    r.bold = True
+    r.font.name = "Aptos"
+    r.font.size = Pt(9)
+    r.font.color.rgb = RGBColor.from_string(COPPER)
+    r.font.letter_spacing = Pt(1.2)
+    paragraph_border(p, "bottom", RULE, size="7", space="5")
+
+
+def bullet(doc: Document, text: str, compact=True) -> None:
     p = doc.add_paragraph(style="List Bullet")
+    p.paragraph_format.left_indent = Cm(0.48)
+    p.paragraph_format.first_line_indent = Cm(-0.32)
+    p.paragraph_format.space_after = Pt(2.3 if compact else 3.5)
+    p.paragraph_format.line_spacing = 1.02
     p.add_run(text)
-    p.paragraph_format.left_indent = Inches(0.18)
-    p.paragraph_format.first_line_indent = Inches(-0.14)
-    p.paragraph_format.space_after = Pt(2 if compact else 3.5)
-    p.paragraph_format.line_spacing = 1.0
-    return p
 
 
-def add_section_heading(doc: Document, text: str):
-    p = doc.add_paragraph(style="Heading 1")
-    p.add_run(text)
-    set_paragraph_rule(p)
-    keep_with_next(p)
-    return p
-
-
-def add_role_heading(doc: Document, left: str, right: str, subtitle: str | None = None):
+def company_header(doc: Document, name: str, period: str, subtitle: str | None = None) -> None:
     table = doc.add_table(rows=1, cols=2)
     table.alignment = WD_TABLE_ALIGNMENT.CENTER
     table.autofit = False
-    table.columns[0].width = Inches(5.35)
-    table.columns[1].width = Inches(1.4)
-    table.rows[0].cells[0].width = Inches(5.35)
-    table.rows[0].cells[1].width = Inches(1.4)
-    set_repeat_table_header(table.rows[0])
-    for cell in table.rows[0].cells:
-        set_cell_margins(cell, top=0, start=0, bottom=0, end=0)
+    table.columns[0].width, table.columns[1].width = Inches(5.55), Inches(1.25)
+    left, right = table.rows[0].cells
+    for cell in (left, right):
+        cell_margins(cell, top=30, start=0, bottom=10, end=0)
         cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.TOP
-    p = table.cell(0, 0).paragraphs[0]
+    p = left.paragraphs[0]
     p.paragraph_format.space_after = Pt(0)
-    run = p.add_run(left)
-    run.bold = True
-    run.font.size = Pt(10.5)
-    run.font.color.rgb = RGBColor.from_string(NAVY)
+    r = p.add_run(name)
+    r.bold, r.font.size, r.font.color.rgb = True, Pt(12), RGBColor.from_string(NAVY)
     if subtitle:
-        p2 = table.cell(0, 0).add_paragraph()
-        p2.paragraph_format.space_before = Pt(0)
-        p2.paragraph_format.space_after = Pt(0)
-        r2 = p2.add_run(subtitle)
-        r2.italic = True
-        r2.font.size = Pt(9)
-        r2.font.color.rgb = RGBColor.from_string(MUTED)
-    pr = table.cell(0, 1).paragraphs[0]
-    pr.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-    pr.paragraph_format.space_after = Pt(0)
-    rr = pr.add_run(right)
-    rr.bold = True
-    rr.font.size = Pt(9)
-    rr.font.color.rgb = RGBColor.from_string(COPPER)
-    return table
+        p = left.add_paragraph()
+        p.paragraph_format.space_after = Pt(0)
+        r = p.add_run(subtitle)
+        r.italic, r.font.size, r.font.color.rgb = True, Pt(8.5), RGBColor.from_string(MUTED)
+    p = right.paragraphs[0]
+    p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+    p.paragraph_format.space_after = Pt(0)
+    r = p.add_run(period)
+    r.bold, r.font.size, r.font.color.rgb = True, Pt(8.5), RGBColor.from_string(COPPER)
 
 
-def add_role_history(doc: Document, roles: list[dict[str, str]]):
+def engagement(doc: Document, item: dict) -> None:
+    p = doc.add_paragraph()
+    p.paragraph_format.space_before = Pt(4)
+    p.paragraph_format.space_after = Pt(1)
+    p.paragraph_format.keep_with_next = True
+    paragraph_border(p, "left", COPPER, size="20", space="7")
+    r = p.add_run(item["client"])
+    r.bold, r.font.size, r.font.color.rgb = True, Pt(11), RGBColor.from_string(NAVY)
+    r = p.add_run(f'   {item["period"]}')
+    r.bold, r.font.size, r.font.color.rgb = True, Pt(8.2), RGBColor.from_string(COPPER)
+    p = doc.add_paragraph()
+    p.paragraph_format.left_indent = Cm(0.35)
+    p.paragraph_format.space_after = Pt(1)
+    p.paragraph_format.keep_with_next = True
+    r = p.add_run(item["scale"])
+    r.font.size, r.font.color.rgb = Pt(7.8), RGBColor.from_string(MUTED)
+    p = doc.add_paragraph()
+    p.paragraph_format.left_indent = Cm(0.35)
+    p.paragraph_format.space_after = Pt(1)
+    p.paragraph_format.keep_with_next = True
+    r = p.add_run(item["role"])
+    r.bold, r.font.size, r.font.color.rgb = True, Pt(8.6), RGBColor.from_string(COPPER)
+    p = doc.add_paragraph(item["description"])
+    p.paragraph_format.left_indent = Cm(0.35)
+    p.paragraph_format.space_after = Pt(3.5)
+    p.paragraph_format.keep_together = True
+
+
+def strengths(doc: Document, items: list[str]) -> None:
+    table = doc.add_table(rows=4, cols=2)
+    table.alignment = WD_TABLE_ALIGNMENT.CENTER
+    table.autofit = False
+    table.columns[0].width = table.columns[1].width = Inches(3.35)
+    for i, text in enumerate(items):
+        cell = table.cell(i // 2, i % 2)
+        cell_margins(cell, top=35, start=60, bottom=35, end=80)
+        p = cell.paragraphs[0]
+        p.paragraph_format.space_after = Pt(0)
+        r = p.add_run("●  ")
+        r.font.size, r.font.color.rgb = Pt(6.2), RGBColor.from_string(COPPER)
+        r = p.add_run(text)
+        r.bold, r.font.size = True, Pt(8.4)
+
+
+def earlier_roles(doc: Document, items: list[dict]) -> None:
     table = doc.add_table(rows=0, cols=2)
     table.alignment = WD_TABLE_ALIGNMENT.CENTER
     table.autofit = False
-    table.columns[0].width = Inches(5.35)
-    table.columns[1].width = Inches(1.4)
-    for role in roles:
+    table.columns[0].width = table.columns[1].width = Inches(3.35)
+    for idx in range(0, len(items), 2):
         cells = table.add_row().cells
-        cells[0].width = Inches(5.35)
-        cells[1].width = Inches(1.4)
-        for cell in cells:
-            set_cell_margins(cell, top=0, start=0, bottom=0, end=0)
-            cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.TOP
-        title = cells[0].paragraphs[0]
-        title.paragraph_format.space_after = Pt(0)
-        title_run = title.add_run(role["title"])
-        title_run.font.size = Pt(9)
-        title_run.font.color.rgb = RGBColor.from_string(NAVY)
-        period = cells[1].paragraphs[0]
-        period.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-        period.paragraph_format.space_after = Pt(0)
-        period_run = period.add_run(role["period"])
-        period_run.font.size = Pt(8.6)
-        period_run.font.color.rgb = RGBColor.from_string(MUTED)
-    return table
+        for col, item in enumerate(items[idx:idx + 2]):
+            cell = cells[col]
+            shade(cell, PALE)
+            cell_margins(cell, top=90, start=130, bottom=90, end=130)
+            p = cell.paragraphs[0]
+            p.paragraph_format.space_after = Pt(1)
+            r = p.add_run(item["company"])
+            r.bold, r.font.size = True, Pt(9.5)
+            p = cell.add_paragraph(item["title"])
+            p.paragraph_format.space_after = Pt(2)
+            p.runs[0].font.size = Pt(8.4)
+            p = cell.add_paragraph()
+            p.paragraph_format.space_after = Pt(0)
+            r = p.add_run(item["period"])
+            r.bold, r.font.size, r.font.color.rgb = True, Pt(7.6), RGBColor.from_string(COPPER)
+
+
+def compact_columns(doc: Document, left_title: str, left_items: list[str], right_title: str, right_items: list[str]) -> None:
+    table = doc.add_table(rows=1, cols=2)
+    table.alignment = WD_TABLE_ALIGNMENT.CENTER
+    table.autofit = False
+    table.columns[0].width = table.columns[1].width = Inches(3.35)
+    for cell, title, items in ((table.cell(0, 0), left_title, left_items), (table.cell(0, 1), right_title, right_items)):
+        cell_margins(cell, top=30, start=0, bottom=20, end=120)
+        p = cell.paragraphs[0]
+        p.paragraph_format.space_after = Pt(3)
+        r = p.add_run(title)
+        r.bold, r.font.size = True, Pt(9.5)
+        for item in items:
+            p = cell.add_paragraph()
+            p.paragraph_format.left_indent = Cm(0.3)
+            p.paragraph_format.first_line_indent = Cm(-0.3)
+            p.paragraph_format.space_after = Pt(2)
+            r = p.add_run("●  ")
+            r.font.size, r.font.color.rgb = Pt(5.5), RGBColor.from_string(COPPER)
+            p.add_run(item).font.size = Pt(8.3)
 
 
 def configure_styles(doc: Document) -> None:
     normal = doc.styles["Normal"]
-    normal.font.name = "Arial"
-    normal._element.rPr.rFonts.set(qn("w:ascii"), "Arial")
-    normal._element.rPr.rFonts.set(qn("w:hAnsi"), "Arial")
-    normal.font.size = Pt(9.2)
+    normal.font.name = "Aptos"
+    normal._element.rPr.rFonts.set(qn("w:ascii"), "Aptos")
+    normal._element.rPr.rFonts.set(qn("w:hAnsi"), "Aptos")
+    normal.font.size = Pt(9.1)
     normal.font.color.rgb = RGBColor.from_string(NAVY)
     normal.paragraph_format.space_after = Pt(4)
-    normal.paragraph_format.line_spacing = 1.0
-
-    title = doc.styles["Title"]
-    title.font.name = "Georgia"
-    title._element.rPr.rFonts.set(qn("w:ascii"), "Georgia")
-    title._element.rPr.rFonts.set(qn("w:hAnsi"), "Georgia")
-    title.font.size = Pt(26)
-    title.font.bold = True
-    title.font.color.rgb = RGBColor.from_string(NAVY)
-    title.paragraph_format.space_after = Pt(1)
-
-    h1 = doc.styles["Heading 1"]
-    h1.font.name = "Arial"
-    h1._element.rPr.rFonts.set(qn("w:ascii"), "Arial")
-    h1._element.rPr.rFonts.set(qn("w:hAnsi"), "Arial")
-    h1.font.size = Pt(10.5)
-    h1.font.bold = True
-    h1.font.color.rgb = RGBColor.from_string(COPPER)
-    h1.paragraph_format.space_before = Pt(6)
-    h1.paragraph_format.space_after = Pt(3)
-    h1.paragraph_format.keep_with_next = True
-
-    bullet = doc.styles["List Bullet"]
-    bullet.font.name = "Arial"
-    bullet._element.rPr.rFonts.set(qn("w:ascii"), "Arial")
-    bullet._element.rPr.rFonts.set(qn("w:hAnsi"), "Arial")
-    bullet.font.size = Pt(9.2)
+    normal.paragraph_format.line_spacing = 1.05
+    bullet_style = doc.styles["List Bullet"]
+    bullet_style.font.name = "Aptos"
+    bullet_style.font.size = Pt(8.9)
+    bullet_style.font.color.rgb = RGBColor.from_string(NAVY)
 
 
 def build_document(data: dict) -> Document:
     doc = Document()
-    section = doc.sections[0]
-    section.page_width = Cm(21)
-    section.page_height = Cm(29.7)
-    section.top_margin = Cm(1.25)
-    section.bottom_margin = Cm(1.15)
-    section.left_margin = Cm(1.45)
-    section.right_margin = Cm(1.45)
+    sec = doc.sections[0]
+    sec.page_width, sec.page_height = Cm(21), Cm(29.7)
+    sec.top_margin, sec.bottom_margin = Cm(1.3), Cm(1.25)
+    sec.left_margin = sec.right_margin = Cm(1.55)
     configure_styles(doc)
-
     person = data["person"]
+
+    bar = doc.add_table(rows=1, cols=1)
+    shade(bar.cell(0, 0), COPPER)
+    cell_margins(bar.cell(0, 0), top=25, start=0, bottom=25, end=0)
     header = doc.add_table(rows=1, cols=2)
-    header.alignment = WD_TABLE_ALIGNMENT.CENTER
-    header.autofit = False
-    header.columns[0].width = Inches(5.7)
-    header.columns[1].width = Inches(1.05)
-    set_repeat_table_header(header.rows[0])
+    header.alignment, header.autofit = WD_TABLE_ALIGNMENT.CENTER, False
+    header.columns[0].width, header.columns[1].width = Inches(5.2), Inches(1.55)
     left, right = header.rows[0].cells
     for cell in (left, right):
-        set_cell_margins(cell, top=0, start=0, bottom=0, end=0)
+        cell_margins(cell, top=95, start=0, bottom=70, end=0)
         cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
-
-    title = left.paragraphs[0]
-    title.paragraph_format.space_after = Pt(1)
-    title_run = title.add_run(person["name"])
-    title_run.font.name = "Georgia"
-    title_run._element.rPr.rFonts.set(qn("w:ascii"), "Georgia")
-    title_run._element.rPr.rFonts.set(qn("w:hAnsi"), "Georgia")
-    title_run.font.size = Pt(26)
-    title_run.font.bold = True
-    title_run.font.color.rgb = RGBColor.from_string(NAVY)
-
-    subtitle = left.add_paragraph()
-    subtitle.paragraph_format.space_after = Pt(3)
-    r = subtitle.add_run(person["headline"])
-    r.bold = True
-    r.font.size = Pt(12)
-    r.font.color.rgb = RGBColor.from_string(COPPER)
-
+    p = left.paragraphs[0]
+    p.paragraph_format.space_after = Pt(3)
+    r = p.add_run("EXECUTIVE RESUME")
+    r.bold, r.font.size, r.font.color.rgb = True, Pt(8), RGBColor.from_string(COPPER)
+    r.font.letter_spacing = Pt(1.4)
+    p = left.add_paragraph()
+    p.paragraph_format.space_after = Pt(3)
+    r = p.add_run(person["name"])
+    r.font.name, r.font.size, r.bold, r.font.color.rgb = "Georgia", Pt(29), True, RGBColor.from_string(NAVY)
+    r._element.rPr.rFonts.set(qn("w:ascii"), "Georgia")
+    r._element.rPr.rFonts.set(qn("w:hAnsi"), "Georgia")
+    p = left.add_paragraph()
+    p.paragraph_format.space_after = Pt(5)
+    r = p.add_run(person["headline"])
+    r.bold, r.font.size, r.font.color.rgb = True, Pt(11.2), RGBColor.from_string(COPPER)
+    p = left.add_paragraph()
+    p.paragraph_format.space_after = Pt(0)
+    p.add_run(f'{person["location"]} · {person["citizenship"]}\n')
+    add_link(p, person["email"], f'mailto:{person["email"]}', NAVY)
+    p.add_run("  ·  ")
+    add_link(p, "LinkedIn", person["linkedin"], NAVY)
+    p.add_run("  ·  ")
+    add_link(p, "Book a meeting", f'mailto:{person["email"]}?subject=Executive%20conversation%20with%20Magnus%20Oxenwaldt')
     portrait = ROOT / "public" / person["portrait"].lstrip("/")
-    picture = right.paragraphs[0]
-    picture.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-    picture.paragraph_format.space_after = Pt(0)
-    shape = picture.add_run().add_picture(str(portrait), width=Inches(0.95), height=Inches(1.0))
+    p = right.paragraphs[0]
+    p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+    shape = p.add_run().add_picture(str(portrait), width=Inches(1.48), height=Inches(1.72))
     shape._inline.docPr.set("descr", "Portrait of Magnus Oxenwaldt")
-    shape._inline.docPr.set("title", "Magnus Oxenwaldt")
 
-    contact = doc.add_paragraph()
-    contact.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    contact.paragraph_format.space_after = Pt(7)
-    contact.add_run(f'{person["location"]} | {person["citizenship"]} | {person["phone"]} | ')
-    add_link(contact, person["email"], f'mailto:{person["email"]}', NAVY)
-    contact.add_run(" | ")
-    add_link(contact, "LinkedIn", person["linkedin"], NAVY)
-    contact.add_run(" | ")
-    add_link(contact, "oxenwaldt.com", person["website"], NAVY)
-    contact.add_run(" | ")
-    add_link(
-        contact,
-        "Book a meeting",
-        f'mailto:{person["email"]}?subject=Executive%20conversation%20with%20Magnus%20Oxenwaldt',
-        COPPER,
-    )
-
-    rule = doc.add_paragraph()
-    rule.paragraph_format.space_before = Pt(0)
-    rule.paragraph_format.space_after = Pt(2)
-    set_paragraph_rule(rule, color=COPPER, size="18", space="1")
-
-    add_section_heading(doc, "Executive Profile")
+    section_heading(doc, "Executive profile", top=3)
     p = doc.add_paragraph(data["profile"])
     p.paragraph_format.space_after = Pt(5)
-
-    strengths = doc.add_table(rows=4, cols=2)
-    strengths.alignment = WD_TABLE_ALIGNMENT.CENTER
-    strengths.autofit = True
-    set_repeat_table_header(strengths.rows[0])
-    for idx, strength in enumerate(data["strengths"]):
-        cell = strengths.cell(idx // 2, idx % 2)
-        set_cell_shading(cell, "F6F3EB")
-        set_cell_margins(cell)
-        para = cell.paragraphs[0]
-        para.paragraph_format.space_after = Pt(0)
-        run = para.add_run(strength)
-        run.bold = True
-        run.font.size = Pt(8.7)
-        run.font.color.rgb = RGBColor.from_string(NAVY)
-
-    add_section_heading(doc, "Leadership Experience")
+    p.paragraph_format.line_spacing = 1.08
+    p.runs[0].font.size = Pt(9.4)
+    strengths(doc, data["strengths"])
+    section_heading(doc, "Leadership experience", top=7)
     for item in data["experience"]:
-        add_role_heading(doc, item["company"], item["period"], item["location"])
-        add_role_history(doc, item["roles"])
-        for bullet_text in item["bullets"]:
-            add_bullet(doc, bullet_text)
+        company_header(doc, item["company"], item["period"], item["location"])
+        for role in item["roles"]:
+            p = doc.add_paragraph()
+            p.paragraph_format.left_indent = Cm(0.35)
+            p.paragraph_format.space_after = Pt(2)
+            p.paragraph_format.keep_with_next = True
+            paragraph_border(p, "left", COPPER, size="18", space="7")
+            r = p.add_run(role["title"])
+            r.bold, r.font.size = True, Pt(8.9)
+            r = p.add_run(f'  {role["period"]}')
+            r.font.size, r.font.color.rgb = Pt(7.9), RGBColor.from_string(MUTED)
+        for text in item["bullets"]:
+            bullet(doc, text)
 
-    add_section_heading(doc, "Selected Transformation Engagements")
-    for item in data["engagements"][:3]:
-        add_role_heading(doc, item["client"], item["period"], item["role"])
-        p = doc.add_paragraph()
-        p.paragraph_format.space_after = Pt(3)
-        p.paragraph_format.keep_together = True
-        p.add_run(item["description"])
+    doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
+    section_heading(doc, "Selected transformation engagements", top=0)
+    p = doc.add_paragraph("Executive advisory and delivery across large Nordic and global organisations.")
+    p.paragraph_format.space_after = Pt(4)
+    p.runs[0].italic, p.runs[0].font.color.rgb = True, RGBColor.from_string(MUTED)
+    for item in data["engagements"]:
+        engagement(doc, item)
 
-    section2 = doc.add_section(WD_SECTION_START.NEW_PAGE)
-    section2.page_width = Cm(21)
-    section2.page_height = Cm(29.7)
-    section2.top_margin = Cm(0.8)
-    section2.bottom_margin = Cm(0.75)
-    section2.left_margin = Cm(1.45)
-    section2.right_margin = Cm(1.45)
-
-    add_section_heading(doc, "Selected Transformation Engagements, continued")
-    for item in data["engagements"][3:]:
-        add_role_heading(doc, item["client"], item["period"], item["role"])
-        p = doc.add_paragraph()
-        p.paragraph_format.space_after = Pt(3)
-        p.paragraph_format.keep_together = True
-        p.add_run(item["description"])
-
-    add_section_heading(doc, "Earlier Executive Leadership")
-    roles = doc.add_table(rows=1, cols=3)
-    roles.alignment = WD_TABLE_ALIGNMENT.CENTER
-    roles.style = "Table Grid"
-    headers = ("Organisation", "Role", "Period")
-    for i, heading in enumerate(headers):
-        cell = roles.cell(0, i)
-        set_cell_shading(cell, NAVY)
-        cell.paragraphs[0].paragraph_format.space_after = Pt(0)
-        run = cell.paragraphs[0].add_run(heading)
-        run.bold = True
-        run.font.color.rgb = RGBColor(255, 255, 255)
-        run.font.size = Pt(8.7)
-    set_repeat_table_header(roles.rows[0])
-    for item in data["earlierLeadership"]:
-        cells = roles.add_row().cells
-        for cell, value in zip(cells, (item["company"], item["title"], item["period"])):
-            set_cell_margins(cell, top=50, start=80, bottom=50, end=80)
-            cell.paragraphs[0].paragraph_format.space_after = Pt(0)
-            run = cell.paragraphs[0].add_run(value)
-            run.font.size = Pt(8.6)
-
-    add_section_heading(doc, "Business Transformation Expertise")
-    business = doc.add_table(rows=3, cols=2)
-    business.alignment = WD_TABLE_ALIGNMENT.CENTER
-    business.autofit = True
-    set_repeat_table_header(business.rows[0])
-    for idx, item in enumerate(data["business"]):
-        cell = business.cell(idx // 2, idx % 2)
-        set_cell_shading(cell, "F6F3EB")
-        set_cell_margins(cell, top=50, start=80, bottom=50, end=80)
-        para = cell.paragraphs[0]
-        para.paragraph_format.space_after = Pt(0)
-        para.add_run(item)
-
-    add_section_heading(doc, "Technology and Delivery Expertise")
-    for item in data["technology"]:
-        add_bullet(doc, item)
-
-    add_section_heading(doc, "Partnerships and Ecosystem Leadership")
+    doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
+    section_heading(doc, "Earlier executive leadership", top=0)
+    earlier_roles(doc, data["earlierLeadership"])
+    section_heading(doc, "Expertise", top=7)
+    compact_columns(doc, "Business transformation", data["business"], "Technology and delivery", data["technology"])
+    section_heading(doc, "Partnerships and ecosystem leadership", top=6)
     for item in data["partnerships"]:
-        add_bullet(doc, item)
-
-    credentials = doc.add_table(rows=1, cols=2)
-    credentials.alignment = WD_TABLE_ALIGNMENT.CENTER
-    credentials.autofit = True
-    set_repeat_table_header(credentials.rows[0])
-    left, right = credentials.rows[0].cells
-    for cell in (left, right):
-        set_cell_margins(cell, top=70, start=90, bottom=70, end=90)
-        set_cell_shading(cell, "F6F3EB")
-    left_title = left.paragraphs[0].add_run("Certifications")
-    left_title.bold = True
-    left_title.font.color.rgb = RGBColor.from_string(COPPER)
-    for item in data["certifications"]:
-        p = left.add_paragraph(style="List Bullet")
-        p.paragraph_format.space_after = Pt(1.5)
-        p.add_run(item)
-    right_title = right.paragraphs[0].add_run("Education and Languages")
-    right_title.bold = True
-    right_title.font.color.rgb = RGBColor.from_string(COPPER)
-    for item in [*data["education"], *data["languages"]]:
-        p = right.add_paragraph(style="List Bullet")
-        p.paragraph_format.space_after = Pt(1.5)
-        p.add_run(item)
-
-    add_section_heading(doc, "Thought Leadership")
+        bullet(doc, item, compact=False)
+    section_heading(doc, "Credentials", top=6)
+    compact_columns(doc, "Certifications", data["certifications"], "Education and languages", [*data["education"], *data["languages"]])
+    section_heading(doc, "Thought leadership", top=6)
     for item in data["thoughtLeadership"]:
-        add_bullet(doc, item)
-    p = add_bullet(
-        doc,
-        "Host and producer of Future Bytes, executive conversations on practical AI, transformation and future work. "
-        "Guests include Fredrik Sætre (Microsoft), Paulina Modlitba (MIT Media Lab) and Kacper Nowicki (Nomagic).",
-    )
-    p.add_run(" ")
-    add_link(p, "Future Bytes", data["futureBytes"]["url"])
-    p.add_run(" | ")
+        bullet(doc, item)
+    p = doc.add_paragraph(style="List Bullet")
+    p.paragraph_format.left_indent, p.paragraph_format.first_line_indent = Cm(0.48), Cm(-0.32)
+    p.add_run("Future Bytes: executive conversations with leaders from Microsoft and the wider AI ecosystem. ")
+    add_link(p, "Explore Future Bytes", data["futureBytes"]["url"])
+    p.add_run("  ·  ")
     add_link(p, "Speaking profile", person["speaking"])
 
-    for sec in doc.sections:
-        sec.footer.is_linked_to_previous = False
-        fp = sec.footer.paragraphs[0]
-        fp.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        fp.paragraph_format.space_before = Pt(4)
-        fp.text = "Magnus Oxenwaldt | Executive Resume"
-        add_page_number(fp)
-        run = fp.runs[0]
-        run.font.size = Pt(7.5)
-        run.font.color.rgb = RGBColor.from_string(MUTED)
+    box = doc.add_table(rows=1, cols=1)
+    cell = box.cell(0, 0)
+    shade(cell, PALE)
+    cell_margins(cell, top=100, start=140, bottom=100, end=140)
+    p = cell.paragraphs[0]
+    p.paragraph_format.space_after = Pt(2)
+    r = p.add_run("START A CONVERSATION")
+    r.bold, r.font.size, r.font.color.rgb = True, Pt(8), RGBColor.from_string(COPPER)
+    p = cell.add_paragraph("Book a conversation, email Magnus directly or connect on LinkedIn.")
+    p.paragraph_format.space_after = Pt(3)
+    p = cell.add_paragraph()
+    add_link(p, "Book a meeting", f'mailto:{person["email"]}?subject=Executive%20conversation%20with%20Magnus%20Oxenwaldt')
+    p.add_run("  ·  ")
+    add_link(p, "Email Magnus", f'mailto:{person["email"]}')
+    p.add_run("  ·  ")
+    add_link(p, "LinkedIn", person["linkedin"])
 
+    for section in doc.sections:
+        p = section.footer.paragraphs[0]
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p.text = "Magnus Oxenwaldt  ·  Executive Resume"
+        add_page_number(p)
+        for run in p.runs:
+            run.font.size, run.font.color.rgb = Pt(7.3), RGBColor.from_string(MUTED)
     core = doc.core_properties
-    core.title = "Magnus Oxenwaldt Executive Resume"
-    core.subject = "Business and AI Transformation Executive"
-    core.author = "Magnus Oxenwaldt"
-    core.keywords = "business transformation, AI transformation, frontier advisor, commercial leadership, enterprise architecture, executive advisory"
+    core.title, core.subject, core.author = "Magnus Oxenwaldt Executive Resume", "Business and AI Transformation Executive", "Magnus Oxenwaldt"
+    core.keywords = "business transformation, AI transformation, frontier advisor, commercial leadership, enterprise architecture"
     core.comments = "Generated from src/data/resume.json"
     return doc
 
@@ -454,13 +377,12 @@ def main() -> None:
     source_bytes = SOURCE.read_bytes()
     data = json.loads(source_bytes)
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    doc = build_document(data)
-    doc.save(OUTPUT_DOCX)
+    build_document(data).save(OUTPUT_DOCX)
     manifest = {
         "source": "src/data/resume.json",
         "sourceSha256": hashlib.sha256(source_bytes).hexdigest(),
         "generatedFrom": data["lastUpdated"],
-        "outputs": [OUTPUT_DOCX.name, "Magnus-Oxenwaldt-Executive-Resume.pdf"]
+        "outputs": [OUTPUT_DOCX.name, "Magnus-Oxenwaldt-Executive-Resume.pdf"],
     }
     MANIFEST.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     print(OUTPUT_DOCX)

@@ -10,7 +10,7 @@
     "linkedin": "https://www.linkedin.com/in/magnusoxenwaldt/",
     "website": "https://www.oxenwaldt.com",
     "speaking": "https://www.oxenwaldt.com/speaking/",
-    "portrait": "/images/magnus-oxenwaldt-2024-columbus.jpg"
+    "portrait": "/images/magnus_portrait_20251210_171536.png"
   },
   "profile": "Business and AI transformation executive, frontier advisor and C-suite partner with nearly thirty years spanning commercial leadership, operating roles, enterprise architecture and consulting. I help leaders turn AI disruption into business value by connecting strategy, economics, operating models, organisation and technology, then staying accountable through delivery. As VP Group AI at Columbus Global, I lead group AI strategy and the AI service portfolio while remaining close to clients. I built moxGPT and work AI-native with a hybrid organisation of human colleagues and digital coworkers, combining executive judgement with the delivery capacity of a multidisciplinary team. I build senior client relationships, originate and lead complex transformations, develop leaders and turn intellectual capital into repeatable propositions.",
   "strengths": [
@@ -89,48 +89,56 @@
   "engagements": [
     {
       "client": "Felleskjøpet Agri",
+      "scale": "Farmer-owned Nordic agricultural group · NOK 22.4bn revenue · 4,435 employees",
       "role": "AI Advisor and Solution Architect",
-      "period": "2021 - Present",
+      "period": "2023 - Present",
       "description": "Designed the strategy, architecture, governance and Dynamics 365 integration for an ASN Digital Coworker that automates inbound supplier communication and downstream processes."
     },
     {
       "client": "Stena",
+      "scale": "Diversified family-owned group across shipping, property and investment · around 18,000 people worldwide",
       "role": "AI Advisor",
       "period": "2026 - Present",
       "description": "Advise leaders on AI-first transformation, the Digital Coworker operating model and the connection between business priorities, data foundations and governed delivery."
     },
     {
       "client": "BOLIA International",
+      "scale": "International Scandinavian design company · DKK 1.7bn revenue · major European markets",
       "role": "AI Transformation Lead and Executive Advisor",
       "period": "2023 - 2026",
       "description": "Authored the AI First strategy and roadmap with the management team, established governance and the operating model, and shaped a Digital Colleague vision for all employees."
     },
     {
       "client": "Bang & Olufsen",
+      "scale": "Global luxury audio company · DKK 2.5bn revenue · 1,180 employees · 70 markets",
       "role": "Solution Architect and Transformation Advisor",
       "period": "2024 - 2025",
       "description": "Advised and delivered across customer-experience transformation, solution architecture, governance and the cloud integration decisions connecting business and technology teams."
     },
     {
       "client": "BAMA Gruppen",
+      "scale": "Nordic fruit and vegetable group · NOK 24.2bn revenue · more than 3,000 employees",
       "role": "AI Advisor and PoC Lead",
       "period": "2026",
       "description": "Led executive AI workshops and proof-of-concept work, translated use cases into business value and packaged successful approaches into repeatable offerings."
     },
     {
       "client": "NHO",
+      "scale": "Norway's largest employers' organisation · 34,000+ member companies · 700,000+ FTE jobs",
       "role": "Enterprise Architect",
       "period": "2024",
       "description": "Led enterprise architecture for a digital transformation programme covering NHO's member management services."
     },
     {
       "client": "Schibsted Denmark",
+      "scale": "Leading Nordic media group · NOK 12.5bn revenue · 2,900+ employees",
       "role": "Lead Solution Architect and Executive Business Consultant",
       "period": "2021 - 2026",
       "description": "Led design and implementation of an omni-channel customer platform integrated with internal applications and external order portals."
     },
     {
       "client": "Securitas",
+      "scale": "Global security services group · 322,000 employees · operations in 44 markets",
       "role": "Solution Architect",
       "period": "2021 - 2022",
       "description": "Advised on Dynamics 365, Field Service, Power Platform and ERP integration during a major platform modernisation programme."
