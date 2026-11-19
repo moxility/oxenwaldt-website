@@ -241,7 +241,7 @@ def build_document(data: dict) -> Document:
             add_bullet(doc, bullet_text)
 
     add_section_heading(doc, "Selected Transformation Engagements")
-    for item in data["engagements"][:2]:
+    for item in data["engagements"][:3]:
         p = doc.add_paragraph()
         p.paragraph_format.space_after = Pt(3)
         p.paragraph_format.keep_together = True
@@ -259,7 +259,7 @@ def build_document(data: dict) -> Document:
     section2.right_margin = Cm(1.45)
 
     add_section_heading(doc, "Selected Transformation Engagements, continued")
-    for item in data["engagements"][2:]:
+    for item in data["engagements"][3:]:
         p = doc.add_paragraph()
         p.paragraph_format.space_after = Pt(3)
         p.paragraph_format.keep_together = True
