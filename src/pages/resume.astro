@@ -6,7 +6,7 @@ import { SITE_TITLE } from '../consts';
 import resume from '../data/resume.json';
 
 const pageTitle = `Resume | ${SITE_TITLE}`;
-const pageDescription = 'Executive resume for Magnus Oxenwaldt, technology and AI transformation leader, enterprise architect and VP Group AI at Columbus Global.';
+const pageDescription = 'Executive resume for Magnus Oxenwaldt, business and AI transformation executive, frontier advisor and VP Group AI at Columbus Global.';
 ---
 
 <!doctype html>
@@ -18,15 +18,18 @@ const pageDescription = 'Executive resume for Magnus Oxenwaldt, technology and A
 		<Header />
 		<main class="resume-page">
 			<header class="resume-hero">
-				<div>
-					<p class="kicker">Executive resume</p>
-					<h1>{resume.person.name}</h1>
-					<p class="headline">{resume.person.headline}</p>
-					<p class="contact">
-						{resume.person.location} · {resume.person.citizenship} ·
-						<a href={`mailto:${resume.person.email}`}>{resume.person.email}</a> ·
-						<a href={resume.person.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-					</p>
+				<div class="hero-copy">
+					<div>
+						<p class="kicker">Executive resume</p>
+						<h1>{resume.person.name}</h1>
+						<p class="headline">{resume.person.headline}</p>
+						<p class="contact">
+							{resume.person.location} · {resume.person.citizenship} ·
+							<a href={`mailto:${resume.person.email}`}>{resume.person.email}</a> ·
+							<a href={resume.person.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+						</p>
+					</div>
+					<img class="portrait" src={resume.person.portrait} alt="Magnus Oxenwaldt" width="1036" height="1087" />
 				</div>
 				<div class="downloads" aria-label="Resume downloads">
 					<a class="btn btn-primary" href="/resume/Magnus-Oxenwaldt-Executive-Resume.pdf">Download PDF</a>
@@ -83,18 +86,22 @@ const pageDescription = 'Executive resume for Magnus Oxenwaldt, technology and A
 			<section class="credentials" aria-labelledby="credentials-heading">
 				<h2 id="credentials-heading">Credentials and expertise</h2>
 				<div class="credential-grid">
-					<div><h3>Technology</h3><ul>{resume.technology.map((item) => <li>{item}</li>)}</ul></div>
+					<div><h3>Business transformation</h3><ul>{resume.business.map((item) => <li>{item}</li>)}</ul></div>
+					<div><h3>Technology and delivery</h3><ul>{resume.technology.map((item) => <li>{item}</li>)}</ul></div>
 					<div><h3>Certifications</h3><ul>{resume.certifications.map((item) => <li>{item}</li>)}</ul></div>
 					<div><h3>Education and languages</h3><ul>{resume.education.map((item) => <li>{item}</li>)}{resume.languages.map((item) => <li>{item}</li>)}</ul></div>
-					<div><h3>Thought leadership</h3><ul>{resume.thoughtLeadership.map((item) => <li>{item}</li>)}</ul></div>
+					<div class="thought-leadership"><h3>Thought leadership</h3><ul>{resume.thoughtLeadership.map((item) => <li>{item}</li>)}</ul><a href={resume.person.speaking} target="_blank" rel="noopener noreferrer">Speaking profile and selected engagements</a></div>
 				</div>
 			</section>
 		</main>
 		<Footer />
 
 		<style>
-			.resume-page { max-width: 64rem; padding: 3rem 1.5rem 4rem; }
+			.resume-page { max-width: 64rem; padding: 3rem 1.5rem 4rem; overflow-wrap: anywhere; }
 			.resume-hero { display: flex; justify-content: space-between; gap: 2rem; align-items: flex-end; border-bottom: 1px solid var(--rule); padding-bottom: 2.5rem; }
+			.hero-copy { display: grid; grid-template-columns: minmax(0, 1fr) 8.5rem; gap: 1.5rem; align-items: center; flex: 1; min-width: 0; }
+			.hero-copy > div { min-width: 0; }
+			.portrait { width: 8.5rem; aspect-ratio: 1 / 1.05; object-fit: cover; object-position: 50% 30%; border-radius: 10px; border: 1px solid var(--rule); box-shadow: 0 10px 30px rgb(15 31 58 / 12%); }
 			.kicker { margin: 0 0 0.7rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.75rem; font-weight: 700; }
 			h1 { margin: 0; font-size: clamp(2.7rem, 6vw, 4.5rem); }
 			.headline { margin: 0.35rem 0 0.5rem; color: var(--ink-soft); font-family: 'Newsreader', 'Newsreader Fallback', Georgia, serif; font-size: 1.45rem; }
@@ -129,9 +136,16 @@ const pageDescription = 'Executive resume for Magnus Oxenwaldt, technology and A
 			.credential-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
 			.credential-grid ul { margin: 0.8rem 0 0; padding-left: 1.1rem; }
 			.credential-grid li { font-size: 0.92rem; line-height: 1.5; }
+			.thought-leadership { grid-column: 1 / -1; }
+			.thought-leadership a { display: inline-block; margin-top: 0.2rem; font-size: 0.92rem; font-weight: 600; }
 			@media (max-width: 720px) {
-				.resume-page { padding: 2rem 1rem 3rem; }
+				.resume-page { width: 100%; max-width: 100%; min-width: 0; padding: 2rem 1rem 3rem; overflow-x: hidden; }
 				.resume-hero { align-items: flex-start; flex-direction: column; }
+				.hero-copy, .hero-copy > div, h1, .headline, .contact { width: 100%; max-width: 100%; min-width: 0; white-space: normal; }
+				.hero-copy { grid-template-columns: minmax(0, 1fr); }
+				.portrait { grid-row: 1; width: 7.5rem; }
+				h1 { font-size: clamp(2.1rem, 10vw, 2.7rem); line-height: 1.05; word-break: break-word; }
+				.headline { font-size: 1.25rem; }
 				.downloads { justify-content: flex-start; }
 				.strength-grid, .earlier-grid, .engagements, .credential-grid { grid-template-columns: 1fr; }
 				.role-heading { flex-direction: column; gap: 0.5rem; }

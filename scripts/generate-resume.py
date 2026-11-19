@@ -186,8 +186,18 @@ def build_document(data: dict) -> Document:
     configure_styles(doc)
 
     person = data["person"]
-    title = doc.add_paragraph()
-    title.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    header = doc.add_table(rows=1, cols=2)
+    header.alignment = WD_TABLE_ALIGNMENT.CENTER
+    header.autofit = False
+    header.columns[0].width = Inches(5.7)
+    header.columns[1].width = Inches(1.05)
+    set_repeat_table_header(header.rows[0])
+    left, right = header.rows[0].cells
+    for cell in (left, right):
+        set_cell_margins(cell, top=0, start=0, bottom=0, end=0)
+        cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
+
+    title = left.paragraphs[0]
     title.paragraph_format.space_after = Pt(1)
     title_run = title.add_run(person["name"])
     title_run.font.name = "Georgia"
@@ -197,13 +207,20 @@ def build_document(data: dict) -> Document:
     title_run.font.bold = True
     title_run.font.color.rgb = RGBColor.from_string(NAVY)
 
-    subtitle = doc.add_paragraph()
-    subtitle.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    subtitle = left.add_paragraph()
     subtitle.paragraph_format.space_after = Pt(3)
     r = subtitle.add_run(person["headline"])
     r.bold = True
     r.font.size = Pt(12)
     r.font.color.rgb = RGBColor.from_string(COPPER)
+
+    portrait = ROOT / "public" / person["portrait"].lstrip("/")
+    picture = right.paragraphs[0]
+    picture.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+    picture.paragraph_format.space_after = Pt(0)
+    shape = picture.add_run().add_picture(str(portrait), width=Inches(0.95), height=Inches(1.0))
+    shape._inline.docPr.set("descr", "Portrait of Magnus Oxenwaldt")
+    shape._inline.docPr.set("title", "Magnus Oxenwaldt")
 
     contact = doc.add_paragraph()
     contact.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -290,7 +307,20 @@ def build_document(data: dict) -> Document:
             run = cell.paragraphs[0].add_run(value)
             run.font.size = Pt(8.6)
 
-    add_section_heading(doc, "Technology Expertise")
+    add_section_heading(doc, "Business Transformation Expertise")
+    business = doc.add_table(rows=3, cols=2)
+    business.alignment = WD_TABLE_ALIGNMENT.CENTER
+    business.autofit = True
+    set_repeat_table_header(business.rows[0])
+    for idx, item in enumerate(data["business"]):
+        cell = business.cell(idx // 2, idx % 2)
+        set_cell_shading(cell, "F6F3EB")
+        set_cell_margins(cell, top=50, start=80, bottom=50, end=80)
+        para = cell.paragraphs[0]
+        para.paragraph_format.space_after = Pt(0)
+        para.add_run(item)
+
+    add_section_heading(doc, "Technology and Delivery Expertise")
     for item in data["technology"]:
         add_bullet(doc, item)
 
@@ -320,6 +350,9 @@ def build_document(data: dict) -> Document:
     add_section_heading(doc, "Thought Leadership")
     for item in data["thoughtLeadership"]:
         add_bullet(doc, item)
+    p = doc.add_paragraph()
+    p.paragraph_format.space_after = Pt(2)
+    add_link(p, "Speaking profile and selected engagements", person["speaking"])
 
     for sec in doc.sections:
         sec.footer.is_linked_to_previous = False
@@ -333,9 +366,9 @@ def build_document(data: dict) -> Document:
 
     core = doc.core_properties
     core.title = "Magnus Oxenwaldt Executive Resume"
-    core.subject = "Technology and AI Transformation Executive"
+    core.subject = "Business and AI Transformation Executive"
     core.author = "Magnus Oxenwaldt"
-    core.keywords = "AI transformation, technology strategy, enterprise architecture, executive advisory"
+    core.keywords = "business transformation, AI transformation, frontier advisor, commercial leadership, enterprise architecture, executive advisory"
     core.comments = "Generated from src/data/resume.json"
     return doc
 

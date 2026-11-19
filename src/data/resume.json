@@ -2,41 +2,44 @@
   "lastUpdated": "2026-11-19",
   "person": {
     "name": "Magnus Oxenwaldt",
-    "headline": "Technology and AI Transformation Executive | C-suite Advisor | Enterprise Architect",
-    "location": "Oslo region | Based in Strömstad, Sweden",
+    "headline": "Business & AI Transformation Executive | Frontier Advisor | C-suite Partner",
+    "location": "Nordics | Based in Strömstad, Sweden | Remote with agreed travel",
     "citizenship": "Swedish citizen",
     "email": "Magnus.Oxenwaldt@columbusglobal.com",
     "phone": "+47 458 68 944",
     "linkedin": "https://www.linkedin.com/in/magnusoxenwaldt/",
-    "website": "https://www.oxenwaldt.com"
+    "website": "https://www.oxenwaldt.com",
+    "speaking": "https://www.oxenwaldt.com/speaking/",
+    "portrait": "/images/magnus-oxenwaldt-2024-columbus.jpg"
   },
-  "profile": "Technology and AI transformation executive, C-suite advisor and enterprise architect with nearly thirty years across consulting, commercial leadership and operating roles. I shape enterprise AI programmes from executive agenda, business case and opportunity through architecture, governance and delivery. As VP Group AI at Columbus Global, I lead group AI strategy, the Group AI Center of Excellence, the AI service portfolio, the Columbus Agentic AI Framework and the enterprise Digital Coworker platform. I combine global leadership with hands-on client delivery at approximately 1.5 times the standard billable target and built moxGPT, a model-agnostic AI operating system, to make my own work AI-native.",
+  "profile": "Business and AI transformation executive, frontier advisor and C-suite partner with nearly thirty years spanning commercial leadership, operating roles, enterprise architecture and consulting. I help leaders turn AI disruption into business value by connecting strategy, economics, operating models, organisation and technology, then staying accountable through delivery. As VP Group AI at Columbus Global, I lead group AI strategy and the AI service portfolio while remaining close to clients. I built moxGPT and work AI-native with a hybrid organisation of human colleagues and digital coworkers, combining executive judgement with the delivery capacity of a multidisciplinary team. I build senior client relationships, originate and lead complex transformations, develop leaders and turn intellectual capital into repeatable propositions.",
   "strengths": [
-    "C-suite technology and AI advisory",
-    "Enterprise AI and agentic systems",
-    "Technology strategy and enterprise architecture",
-    "Opportunity origination, proposition and value-case development",
+    "C-suite business and AI transformation",
+    "Commercial origination and account growth",
+    "Business value, economics and value cases",
+    "Operating models and organisational change",
+    "Enterprise strategy and architecture",
+    "AI strategy, governance and agentic systems",
     "Complex transformation programme leadership",
-    "AI governance and digital operating models",
-    "Commercial leadership and client relationships",
-    "Team leadership and capability building"
+    "Multidisciplinary team and talent leadership"
   ],
   "experience": [
     {
       "company": "Columbus Global",
-      "location": "Oslo with global remit",
+      "location": "Nordic base with global remit",
       "period": "2021 - Present",
       "roles": [
         "Vice President Group AI | 2026 - Present",
         "AI and Digital Transformation Director and Architect | 2021 - 2026"
       ],
       "bullets": [
-        "Established and lead the Group AI Center of Excellence, setting group AI strategy and governance and shaping the AI service portfolio across a global technology consultancy.",
-        "Created the Columbus Agentic AI Framework and lead the enterprise Digital Coworker platform, covering agent orchestration, memory, tool integration and the move from individual copilots to governed multi-agent systems.",
-        "Combine group-wide internal leadership with hands-on advisory to executive teams at Felleskjøpet Agri, BOLIA, Consilium and BAMA, sustaining client delivery at approximately 1.5 times the standard billable target.",
-        "Built and use moxGPT, a model-agnostic operating system for orchestrating digital coworkers, context, tools and decisions, making my own leadership, advisory and publishing practice AI-native.",
-        "Designed Columbus' first multi-agent customer solution, the Felleskjøpet Agri ASN Digital Coworker on Microsoft Foundry and Agent Framework, which became the template for the Columbus Digital Coworker offering.",
-        "Shape AI transformation opportunities, proposals and value cases with C-suite clients, convert successful delivery into repeatable offerings, and represent Columbus with Microsoft, OpenAI and Anthropic."
+        "Established and lead the Group AI Center of Excellence, setting group AI strategy, governance and the service portfolio across a global technology consultancy, with a clear focus on business value and adoption.",
+        "Advise executive teams on AI-first transformation, value pools, operating models and organisational change, connecting commercial ambition to architecture and executable transformation roadmaps.",
+        "Originate, shape and lead enterprise transformation work with Felleskjøpet Agri, Stena, BOLIA, BAMA and Bang & Olufsen, while developing repeatable propositions and senior client relationships.",
+        "Built moxGPT and work AI-native across a hybrid organisation of 20-30 human and digital contributors. In the measured Frontier Consultant month, I remained 100% billable while the combined operating model produced output equivalent to about ten roles.",
+        "Created the Columbus Agentic AI Framework and lead the enterprise Digital Coworker platform, moving clients from individual copilots to governed multi-agent operating models.",
+        "Designed Columbus' first multi-agent customer solution, the Felleskjøpet Agri ASN Digital Coworker, which became the template for the Columbus Digital Coworker offering.",
+        "Represent Columbus with technology partners, publish thought leadership and develop leaders who can combine strategic advisory, commercial judgement and technical delivery."
       ]
     }
   ],
@@ -81,7 +84,12 @@
     {
       "client": "Felleskjøpet Agri",
       "role": "AI Advisor and Solution Architect | 2026 - Present",
-      "description": "Designed the architecture, governance and Dynamics 365 integration for an ASN Digital Coworker that automates inbound supplier communication and downstream processes."
+      "description": "Designed the strategy, architecture, governance and Dynamics 365 integration for an ASN Digital Coworker that automates inbound supplier communication and downstream processes."
+    },
+    {
+      "client": "Stena",
+      "role": "AI Advisor | 2026 - Present",
+      "description": "Advise leaders on AI-first transformation, the Digital Coworker operating model and the connection between business priorities, data foundations and governed delivery."
     },
     {
       "client": "BOLIA International",
@@ -89,14 +97,14 @@
       "description": "Authored the AI First strategy and roadmap with the management team, established governance and the operating model, and shaped a Digital Colleague vision for all employees."
     },
     {
-      "client": "Consilium",
-      "role": "AI Transformation Advisor | 2026",
-      "description": "Led the executive AI dialogue and developed the transformation proposal and value hypotheses for AI-enabled ERP and Field Service."
+      "client": "Bang & Olufsen",
+      "role": "Solution Architect and Transformation Advisor | 2024 - 2025",
+      "description": "Advised and delivered across customer-experience transformation, solution architecture, governance and the cloud integration decisions connecting business and technology teams."
     },
     {
       "client": "BAMA Gruppen",
       "role": "AI Advisor and PoC Lead | 2024 - 2025",
-      "description": "Led AI-agent workshops and proof-of-concept work and packaged successful use cases into repeatable offerings."
+      "description": "Led executive AI workshops and proof-of-concept work, translated use cases into business value and packaged successful approaches into repeatable offerings."
     },
     {
       "client": "NHO",
@@ -106,15 +114,21 @@
     {
       "client": "Schibsted Denmark",
       "role": "Lead Solution Architect and Executive Business Consultant | 2021 - 2023",
-      "description": "Led design and implementation of an omni-channel Dynamics 365 customer platform integrated with internal applications and external order portals."
+      "description": "Led design and implementation of an omni-channel customer platform integrated with internal applications and external order portals."
     }
+  ],
+  "business": [
+    "Corporate, business and AI strategy",
+    "Commercial leadership, sales and account growth",
+    "Business cases, value pools and transformation economics",
+    "Operating models, organisational change and governance",
+    "Executive facilitation, stakeholder alignment and board-level communication"
   ],
   "technology": [
     "Enterprise AI, GenAI, LLMs and agentic AI",
-    "Microsoft Foundry, Agent Framework, Azure OpenAI and Azure AI Search",
     "Enterprise architecture, cloud, data, integration and digital platforms",
-    "Microsoft Dynamics 365, Power Platform, Microsoft 365 and Azure DevOps",
-    "C#, .NET, Python, TypeScript and JavaScript"
+    "Microsoft Foundry, Agent Framework, Azure OpenAI and Azure AI Search",
+    "Microsoft Dynamics 365, Power Platform, Microsoft 365 and Azure DevOps"
   ],
   "certifications": [
     "TOGAF Enterprise Architecture Practitioner",
@@ -133,6 +147,6 @@
   "thoughtLeadership": [
     "Author of AI Don't Fix Stupidity and AI Don't Make You Smarter",
     "Host and producer of Future Bytes, a podcast on AI and the future of work",
-    "Keynote speaker for Microsoft Norway, Virke, D&B Carnegie, the Embassy of Finland and Södra"
+    "Keynotes and executive briefings on AI-first transformation, leadership and the human-AI operating model"
   ]
 }
