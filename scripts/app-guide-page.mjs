@@ -141,18 +141,7 @@ export function guideCss() {
 `;
 }
 
-/**
- * The guide page's own graph.
- *
- * `image` is passed in rather than derived here, and is null when the app has no share
- * card. Measured 17 November 2026: all nine guide pages carried an Article node with no
- * `image`, while every one of them already emitted a 1200x630 og:image from a file on
- * disk - so the asset existed and only the graph omitted it. Google lists `image` as
- * recommended for Article and it affects how a rich result is presented. The caller owns
- * the existence check because it is the same one that decides the og tags, and a graph
- * pointing at an image the og tags suppressed would be a 404 in structured data.
- */
-export function guideJsonLd({ app, guide, OWNER, image = null }) {
+export function guideJsonLd({ app, guide, OWNER }) {
 	const pageUrl = `${OWNER.site}${guideHref(app.slug)}`;
 	const author = { '@type': 'Person', name: OWNER.name, url: OWNER.site, sameAs: [OWNER.linkedin] };
 	const graph = [
@@ -166,8 +155,6 @@ export function guideJsonLd({ app, guide, OWNER, image = null }) {
 			datePublished: guide.published ?? guide.updated,
 			dateModified: guide.updated,
 			inLanguage: 'en',
-			// The same 1200x630 card the page emits as og:image, omitted entirely when absent.
-			...(image ? { image: { '@type': 'ImageObject', url: image, width: 1200, height: 630 } } : {}),
 			author,
 			publisher: author,
 			// A guide may be about something other than the app (a book guide whose app is only a
@@ -209,7 +196,7 @@ export function guidePage({ app, guide, OWNER, shell }) {
 		title: guide.title,
 		description: guide.description,
 		pageUrl: url,
-		jsonld: guideJsonLd({ app, guide, OWNER, image: shell.shareImageUrl ? shell.shareImageUrl(app) : null }),
+		jsonld: guideJsonLd({ app, guide, OWNER }),
 		ogType: 'article',
 		ogTitle: guide.ogTitle,
 		ogDescription: guide.ogDescription,

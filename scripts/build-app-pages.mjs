@@ -73,23 +73,9 @@ const appTile = (app) =>
  * its own share image: a card that does not exist would be an og:image pointing at a
  * 404, which previews worse than no og:image at all.
  */
-/**
- * The share card's absolute URL, or null when the file is not there.
- *
- * Split out 17 November 2026 so the og:image tag and the Article node's `image`
- * property come from ONE decision rather than two that happen to agree. The gate is
- * the reason: structured data pointing at a 404 is worse than structured data with no
- * image, exactly as the comment above says of og:image - and two independent
- * existence checks are two chances to drift apart.
- */
-const shareImageUrl = (app) =>
-	fs.existsSync(path.join(PUBLIC_DIR, 'og', 'apps', `${app.slug}.jpg`))
-		? `${OWNER.site}/og/apps/${app.slug}.jpg`
-		: null;
-
 const shareImageTags = (app) => {
 	const rel = `/og/apps/${app.slug}.jpg`;
-	if (!shareImageUrl(app)) {
+	if (!fs.existsSync(path.join(PUBLIC_DIR, 'og', 'apps', `${app.slug}.jpg`))) {
 		return '\n<meta name="twitter:card" content="summary">';
 	}
 	return (
@@ -1194,7 +1180,7 @@ for (const app of targets) {
 	emit(app.slug, 'terms.html', docShell(app, { current: 'terms', title: `Terms of Use — ${app.name}`, heading: 'Terms of Use', body: termsBody(app) }));
 	emit(app.slug, 'support.html', docShell(app, { current: 'support', title: `Support — ${app.name}`, heading: 'Support', body: supportBody(app) }));
 	if (GUIDES[app.slug]) {
-		emit(app.slug, GUIDE_FILE, guidePage({ app, guide: GUIDES[app.slug], OWNER, shell: { head, siteHeader, siteFooter, ctaBlock, esc, shareImageUrl } }));
+		emit(app.slug, GUIDE_FILE, guidePage({ app, guide: GUIDES[app.slug], OWNER, shell: { head, siteHeader, siteFooter, ctaBlock, esc } }));
 		console.log(`  guide: ${guideWords(GUIDES[app.slug])} words, ${GUIDES[app.slug].sources.length} sources`);
 	}
 }
