@@ -1,9 +1,10 @@
 /**
  * Can git reproduce what we are about to deploy?
  *
- * A deploy here uploads the WORKING TREE - Vercel is not wired to GitHub - so the bytes
- * on disk under public/ are the bytes served. That makes git a record of the deliverable,
- * and the record has to be exact.
+ * A deploy here uploads the WORKING TREE - Vercel is not wired to GitHub - and Astro
+ * builds that tree before Vercel serves it. Most public/ bytes are copied verbatim; the
+ * seven sitemap-listed browser-app entry pages receive deterministic canonical links in
+ * `astro:build:done`. Git records both the input and that transform, and both must be exact.
  *
  * On 13 November 2026 it was not. The AI Act browser app had been live since 7 October
  * from four files no commit recorded, and `core.autocrlf=true` with no .gitattributes
@@ -37,15 +38,15 @@
  *
  * So the useful property is transitive and needs BOTH legs:
  *     index == disk   (--git, this file, free and offline)
- *   + disk  == live   (--live, this file, network)
- *   => index == live  - a clone reproduces what the world is being served.
- * Run with no flag to get both. Neither leg alone is sufficient, and the disk == live leg
+ *   + expected deploy output == live   (--live, this file, network)
+ *   => index plus build transforms == live - a clone reproduces what the world is served.
+ * Run with no flag to get both. Neither leg alone is sufficient, and the live leg
  * on its own is the one that was already being run on 30 October while the defect sat
  * there for another fortnight.
  *
  * Usage:  npm run apps:check-reproducible            both legs
  *         node scripts/check-reproducible.mjs --git  index vs disk only, no network
- *         node scripts/check-reproducible.mjs --live disk vs live only
+ *         node scripts/check-reproducible.mjs --live expected deploy vs live only
  * Exit 0 = reproducible. Exit 1 = a real finding. Exit 2 = the check itself is broken.
  */
 import { createHash } from 'node:crypto';
@@ -54,6 +55,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+import { expectedAppPages, withCanonical } from './app-canonical-integration.mjs';
 
 const siteRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SCOPE = 'public';
@@ -88,6 +91,9 @@ const LIVE_TEXT_EXT = /\.(html|htm|css|js|mjs|cjs|map|json|txt|xml|svg|webmanife
 const inLiveScope = (rel) => LIVE_APP_SCOPE.test(rel) || LIVE_TEXT_EXT.test(rel);
 const ORIGIN = 'https://www.oxenwaldt.com';
 const LIVE_CONCURRENCY = 8;
+const BUILD_TRANSFORMS = new Map(
+  expectedAppPages().map(({ href }) => [`public${href}index.html`, href]),
+);
 
 const argv = process.argv.slice(2);
 const runGit = !argv.includes('--live') || argv.includes('--git');
@@ -101,6 +107,17 @@ const sha = (buf) => createHash('sha256').update(buf).digest('hex');
 /** Hash from a Buffer, never by handing a path to an external tool: a Windows path
  *  passed to sha256sum breaks the compare and makes everything look like a mismatch. */
 const hashFile = (file) => sha(fs.readFileSync(file));
+
+/** `astro:build:done` adds canonical links to the seven sitemap-listed browser
+ *  app entry pages. Vercel serves that build output, not the byte copied from
+ *  public/. Compare live with the deterministic output of the same committed
+ *  transform or all seven pages become permanent false positives. */
+const expectedDeployBytes = (rel) => {
+  const disk = fs.readFileSync(path.join(siteRoot, rel));
+  const href = BUILD_TRANSFORMS.get(rel);
+  if (!href) return disk;
+  return Buffer.from(withCanonical(disk.toString('utf8'), href).html, 'utf8');
+};
 
 /** Bytes with every CR removed, for asking whether a difference is ONLY line endings.
  *  Worth separating because the two kinds fail differently in front of a human: a
@@ -196,9 +213,9 @@ try {
           const res = await fetch(url);
           if (!res.ok) { liveMissing.push(`${rel} (HTTP ${res.status})`); continue; }
           const live = Buffer.from(await res.arrayBuffer());
-          const disk = fs.readFileSync(path.join(siteRoot, rel));
-          if (sha(live) !== sha(disk)) {
-            const endingsOnly = sha(withoutCR(live)) === sha(withoutCR(disk));
+          const expected = expectedDeployBytes(rel);
+          if (sha(live) !== sha(expected)) {
+            const endingsOnly = sha(withoutCR(live)) === sha(withoutCR(expected));
             liveDiffer.push(endingsOnly ? `${rel}  [LINE ENDINGS ONLY]` : rel);
             if (endingsOnly) liveEndingsOnly += 1;
           }
@@ -225,15 +242,15 @@ try {
     }
     if (runLive) {
       console.log(
-        `disk == live: ${liveChecked} served text file(s) match what ${ORIGIN} serves ` +
+        `expected deploy == live: ${liveChecked} served text file(s) match what ${ORIGIN} serves ` +
         `(${liveScopedApp} built app files, ${liveChecked - liveScopedApp} pages and other text). ` +
         '(Control passed: a non-existent URL returns 404.)'
       );
     }
     if (runGit && runLive) {
       console.log(
-        `=> index == live for the ${liveChecked} file(s) BOTH legs covered. A clean clone ` +
-        'reproduces what the world is served, for those.'
+        `=> index plus committed build transforms == live for the ${liveChecked} file(s) ` +
+        'BOTH legs covered. A clean clone reproduces what the world is served, for those.'
       );
       if (liveSkippedBinary > 0) {
         console.log(
@@ -276,7 +293,7 @@ try {
   }
 
   if (liveDiffer.length) {
-    console.error(`On disk but DIFFERENT from what is served live (${liveDiffer.length}).`);
+    console.error(`Expected deploy output differs from what is served live (${liveDiffer.length}).`);
     console.error('A deploy from this tree would change these files for every visitor:');
     if (liveEndingsOnly > 0) {
       console.error(`  ${liveEndingsOnly} of them differ ONLY in line endings - identical text,`);
