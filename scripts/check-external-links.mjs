@@ -31,11 +31,36 @@
  * so a per-host egress block elsewhere leaves the controls passing while that host's links go quietly
  * unverified. That is why "unreachable" is printed with its hosts and error codes rather than folded
  * into a count.
+ * A 'blocked' RESULT IS NOW RETRIED ONCE THROUGH A SECOND CLIENT (20 Nov 2026), because "blocked"
+ * had become a place where links went to be permanently unverified: 35 of 298 on the 12 Nov run,
+ * nine of them the Adlibris, Bokus and Akademibokhandeln buy-links on /books/ - the site's own
+ * commercial surface. On 13 Nov the pacing hypothesis was properly killed (9 s per host still 429,
+ * and an identical 20,768-byte body for every path on all three hosts), and the conclusion drawn was
+ * that only a browser pass under Magnus's own Edge profile remained. That skipped the cheaper
+ * hypothesis: the CLIENT, not the rate. Node's fetch presents an OpenSSL TLS fingerprint; the same
+ * eight links through Windows curl.exe 8.21.0 (Schannel TLS, HTTP/1.1 - that build has no nghttp2)
+ * with a full Chrome header set returned 200 on the FIRST attempt, each page naming its own ISBN and
+ * the right book, at 4 s spacing. So the retry is a different TLS stack and header set, not another
+ * go at the same door; retrying with slower spacing is measured and dead, and this does not do it.
+ * The Node verdict is kept on the record as nodeVerdict, and if the second client is refused too the
+ * result stays 'blocked' with retried/retryStatus set, so nobody tests it by hand a third time.
+ * Two things the retry deliberately cannot do: it never turns a crash into a verdict (a non-zero
+ * exit, a signal or an empty body becomes 'unreachable', which is ours), and it is never a bare
+ * `curl` - always the explicit Windows binary, for the SIGSEGV reason above. The controls run
+ * through the same path, so if the second client could make a dead link look alive, they would stop
+ * reading 'dead' and the run would exit 2.
+ * Evidence: review/nordic-buylinks-20261120/ (probe, results, controls).
+ *
  * Exit 0 = nothing dead or suspect, 1 = at least one, 2 = controls failed.
  */
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
+import { execFile } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
+
+const execFileAsync = promisify(execFile);
 
 const SITE = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 // --dist <dir> checks another build (for example the live site/ build from a worktree).
@@ -45,6 +70,28 @@ const OUT_DIR = path.join(SITE, '..', 'review', 'external-links');
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36';
 const SPACING_MS = 1500;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+// --- second-client retry for a 'blocked' verdict (added 20 Nov 2026, see the header) -------------
+// Deliberately the EXPLICIT Windows binary and never a bare `curl`: in Git Bash `curl` resolves to a
+// build that SIGSEGVs on books.apple.com, which is the trap this file's header is about. Set
+// MOX_SCHANNEL_CURL to point elsewhere; an absent or non-Windows binary simply turns the retry off.
+const CURL = process.env.MOX_SCHANNEL_CURL || 'C:/Windows/System32/curl.exe';
+const CURL_AVAILABLE = process.platform === 'win32' && fs.existsSync(CURL);
+// A real Chrome sends these; the bot management in front of the Nordic bookshops looks at them as
+// well as at the TLS handshake, so the retry is worth nothing without them.
+const CURL_HEADERS = [
+	`user-agent: ${UA.replace('Chrome/130.0', 'Chrome/141.0.0.0')}`,
+	'accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8',
+	'accept-language: sv-SE,sv;q=0.9,en-GB;q=0.8,en;q=0.7',
+	'sec-ch-ua: "Chromium";v="141", "Not;A=Brand";v="24", "Google Chrome";v="141"',
+	'sec-ch-ua-mobile: ?0',
+	'sec-ch-ua-platform: "Windows"',
+	'sec-fetch-dest: document',
+	'sec-fetch-mode: navigate',
+	'sec-fetch-site: none',
+	'sec-fetch-user: ?1',
+	'upgrade-insecure-requests: 1',
+];
 
 const CONTROLS = [
 	'https://www.linkedin.com/feed/update/urn:li:activity:7000000000000000001/',
@@ -89,9 +136,70 @@ async function get(url, redirect = 'follow') {
 	}
 }
 
+/**
+ * The same GET through a different client: Windows curl.exe, Schannel TLS, HTTP/1.1. Returns the
+ * shape `get()` returns, so verdict() is reused unchanged.
+ *
+ * CRASH SAFETY, which is the whole reason this is written out rather than inlined: a non-zero exit,
+ * a missing body file or an empty body yields { status: 0, error } and therefore the 'unreachable'
+ * verdict - OURS, not the far end's. It never yields 'ok' and never yields 'dead'. That keeps the
+ * header's lesson intact: a crashed instrument must not be able to produce a verdict about a link.
+ */
+async function getViaCurl(url) {
+	if (!CURL_AVAILABLE) return null;
+	const body = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'extlink-')), 'body.html');
+	const args = ['-sS', '--compressed', '-L', '--max-time', '45', '-o', body, '-w', '%{http_code}\t%{url_effective}\t%{size_download}'];
+	for (const h of CURL_HEADERS) args.push('-H', h);
+	args.push(url);
+	try {
+		const { stdout } = await execFileAsync(CURL, args, { timeout: 60000, maxBuffer: 1 << 20 });
+		const [code, final, size] = String(stdout).trim().split('\t');
+		const bytes = Number(size) || 0;
+		if (!fs.existsSync(body) || bytes === 0) return { status: 0, error: `curl: empty body (rc 0, ${code || 'no status'})` };
+		const html = fs.readFileSync(body, 'utf8').slice(0, 400000);
+		const title = ((html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '').trim().replace(/\s+/g, ' ').slice(0, 140);
+		return { status: Number(code) || 0, final: final || url, location: '', title, html };
+	} catch (e) {
+		// Includes a signal death: e.signal is set and e.code is undefined, so both are reported.
+		return { status: 0, error: `curl: ${e.signal ? 'signal ' + e.signal : 'rc ' + (e.code ?? '?')}`.slice(0, 80) };
+	} finally {
+		fs.rmSync(path.dirname(body), { recursive: true, force: true });
+	}
+}
+
+/**
+ * Only ever called on a 'blocked' result, once, for the one URL. The Node verdict is kept beside the
+ * new one so the record shows both clients rather than quietly overwriting what the first one said.
+ */
+async function retryBlocked(out, target, nodeResult) {
+	if (!CURL_AVAILABLE) return null;
+	await sleep(1200);
+	const r = await getViaCurl(target);
+	if (!r) return null;
+	const v = verdict(r.status, target, r.final, r.title);
+	if (v === 'blocked' || v === 'unreachable') {
+		// The second client was refused too, or crashed. Keep the original blocked verdict and say
+		// that the retry was made, so nobody re-tests this by hand a third time.
+		return { ...out, status: nodeResult.status, final: nodeResult.final, title: nodeResult.title, error: nodeResult.error, verdict: 'blocked', retried: 'schannel-curl', retryStatus: r.status, retryError: r.error };
+	}
+	return { ...out, via: 'schannel-curl', status: r.status, final: r.final, title: r.title, error: r.error, verdict: v, nodeStatus: nodeResult.status, nodeVerdict: 'blocked' };
+}
+
 const segs = u => new URL(u).pathname.split('/').filter(Boolean).length;
-function verdict(status, url, final) {
+
+// A soft 404 that does NOT redirect: the shop answers 200 at the requested URL with its own
+// not-found page. Measured 20 Nov 2026 on two of the three Nordic shops - an impossible-ISBN path
+// returns 200 and the title "Sidan kunde inte hittas - Bokus" / "- Akademibokhandeln", while
+// Adlibris answers a hard 404. The existing redirect rule cannot see this, because nothing
+// redirects, so before this check a dead Bokus or Akademibokhandeln buy-link read 'ok': measured as
+// a false 'ok' in the fixture run that prompted this. Matched on the <title> ONLY - a product page's
+// scripts and reviews contain all sorts of prose, and the title is the one low-noise place.
+const NOT_FOUND_TITLE = /(sidan (kunde inte hittas|hittades inte))|(sivua ei l(ö|o)ytynyt)|(page not found)|(404 ?[-–|] )|(^404$)|(not found ?[-–|])/i;
+
+function verdict(status, url, final, title) {
 	if (status === 404 || status === 410) return 'dead';
+	// Checked before the 2xx branch below, or a soft 404 lands in it and reads 'ok'.
+	if (status >= 200 && status < 300 && title && NOT_FOUND_TITLE.test(title)) return 'suspect';
 	// A deep page redirected to a shallow listing on its own host is a soft 404, even when the listing
 	// itself then sits behind a bot wall: the redirect is the evidence (Columbus /en/blog -> /insights/articles).
 	if (final && final !== url && segs(url) >= 3 && segs(final) <= 2 && new URL(final).host === new URL(url).host) return 'suspect';
@@ -145,7 +253,12 @@ async function check(item) {
 		await sleep(800);
 	}
 	const r = await get(target);
-	return { ...out, status: r.status, final: r.final, title: r.title, error: r.error, verdict: verdict(r.status, target, r.final) };
+	const v = verdict(r.status, target, r.final, r.title);
+	if (v === 'blocked') {
+		const second = await retryBlocked(out, target, r);
+		if (second) return second;
+	}
+	return { ...out, status: r.status, final: r.final, title: r.title, error: r.error, verdict: v };
 }
 
 async function run(list) {
@@ -183,6 +296,10 @@ fs.writeFileSync(file, JSON.stringify({ checkedAt: new Date().toISOString(), tot
 console.log(`${results.length} external links: ${by('ok').length} ok, ${by('dead').length} dead, ${by('suspect').length} suspect, ${by('blocked').length} refused by the far end, ${by('unreachable').length} never reached (ours).`);
 for (const v of ['dead', 'suspect']) for (const r of by(v)) console.log(`${v.toUpperCase()} ${r.via === 'cdx' ? 'archive index: ' + r.captures + ' captures' : r.status} ${r.target ? r.url + ' -> ' + r.target : r.url}${r.final && r.final !== (r.target || r.url) ? ' => ' + r.final : ''}  on ${r.pages.join(', ')}`);
 console.log(`Refused by the far end: ${[...new Set(by('blocked').map(r => new URL(r.target || r.url).host))].join(', ') || 'none'}`);
+const recovered = results.filter(r => r.via === 'schannel-curl');
+const retriedStill = results.filter(r => r.retried === 'schannel-curl');
+if (!CURL_AVAILABLE) console.log(`Second-client retry OFF (${CURL} not present on this platform), so every 'blocked' above is first-client only.`);
+else console.log(`Second client (Schannel curl): ${recovered.length} recovered from blocked (${[...new Set(recovered.map(r => new URL(r.target || r.url).host))].join(', ') || 'none'}), ${retriedStill.length} still refused.`);
 const unreach = by('unreachable');
 if (unreach.length) {
 	// Printed per host with its error code, because this is the one not-verified class we can fix,
