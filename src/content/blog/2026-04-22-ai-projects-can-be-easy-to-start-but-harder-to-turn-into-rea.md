@@ -9,7 +9,7 @@ AI projects can be easy to start, but harder to turn into real business value. W
 
 Hear it from Garret Kersten, Senior Solutions Engineer from Wausau Supply Company.
 
-🎧 Full episode: https://lnkd.in/eZ5PvRTq
+🎧 Full episode: https://www.columbusglobal.com/insights/ai-in-business-podcast-future-bytes/future-bytes-with-garret-kersten/
 
 Wausau Supply Company, Andrew Kraus, Garret Kersten, Magnus Oxenwaldt  #Infor #M3
 
