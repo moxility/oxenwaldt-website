@@ -230,6 +230,13 @@ export const BOOKS = [
 				edition: 'Narrated by a digital voice',
 				verifiedAt: '2026-10-14T11:04:35.915Z',
 			}, {
+				store: 'Kobo',
+				href: 'https://www.kobo.com/se/sv/audiobook/ai-don-t-fix-stupidity-1',
+				market: 'Sweden',
+				edition: 'Narrated by a digital voice',
+				isbn: '6610001445119',
+				verifiedAt: '2026-11-21T23:46:00+00:00',
+			}, {
 				store: 'Additional audiobook stores', note: 'Availability not yet verified.' }],
 		},
 		press: [{
@@ -452,6 +459,13 @@ export const BOOKS = [
 				market: 'Norway',
 				edition: 'Narrated by a digital voice',
 				verifiedAt: '2026-10-15T07:30:00+00:00',
+			}, {
+				store: 'Kobo',
+				href: 'https://www.kobo.com/se/sv/audiobook/ai-don-t-make-you-smarter',
+				market: 'Sweden',
+				edition: 'Narrated by a digital voice',
+				isbn: '6610001451141',
+				verifiedAt: '2026-11-21T23:46:00+00:00',
 			}, {
 				store: 'Additional audiobook stores', note: 'Availability not yet verified.' }],
 		},
