@@ -122,6 +122,13 @@ export const BOOKS = [
 				edition: 'BoD edition',
 				isbn: '9789181501186',
 				verifiedAt: '2026-11-11T08:02:52.494912+00:00',
+			}, {
+				store: 'Thalia',
+				href: 'https://www.thalia.de/shop/home/artikeldetails/A1081836384',
+				market: 'Germany',
+				edition: 'BoD edition',
+				isbn: '9789181501186',
+				verifiedAt: '2026-11-22T11:03:46+00:00',
 			}],
 			hardcover: [{
 				store: 'Amazon',
@@ -197,6 +204,18 @@ export const BOOKS = [
 				market: 'Sweden',
 				isbn: '9789168594927',
 				verifiedAt: '2026-11-04T08:05:14.165902+00:00',
+			}, {
+				store: 'Thalia',
+				href: 'https://www.thalia.de/shop/home/artikeldetails/A1082273264',
+				market: 'Germany',
+				verifiedAt: '2026-11-22T11:03:46+00:00',
+			}, {
+				store: 'Unilibro',
+				href: 'https://www.unilibro.it/ebook/magnus-oxenwaldt/don-t-fix-stupiditytransforming-your-business-into-an-ai-first-operation-e-book-pdf/50479271',
+				market: 'Italy',
+				edition: 'PDF',
+				isbn: '9789168594927',
+				verifiedAt: '2026-11-22T11:03:46+00:00',
 			}],
 			audiobook: [{
 				store: 'Spotify',
@@ -236,6 +255,13 @@ export const BOOKS = [
 				edition: 'Narrated by a digital voice',
 				isbn: '6610001445119',
 				verifiedAt: '2026-11-21T23:46:00+00:00',
+			}, {
+				store: 'Kobo',
+				href: 'https://www.kobo.com/no/en/audiobook/ai-don-t-fix-stupidity-1',
+				market: 'Norway',
+				edition: 'Narrated by a digital voice',
+				isbn: '6610001445119',
+				verifiedAt: '2026-11-22T11:03:46+00:00',
 			}, {
 				store: 'Additional audiobook stores', note: 'Availability not yet verified.' }],
 		},
@@ -341,6 +367,13 @@ export const BOOKS = [
 				edition: 'BoD edition · 238 pages',
 				isbn: '9789181501575',
 				verifiedAt: '2026-10-18T22:48:00+00:00',
+			}, {
+				store: 'Thalia',
+				href: 'https://www.thalia.de/shop/home/artikeldetails/A1081896605',
+				market: 'Germany',
+				edition: 'BoD edition · 238 pages',
+				isbn: '9789181501575',
+				verifiedAt: '2026-11-22T11:03:46+00:00',
 			}],
 			hardcover: [{
 				store: 'Amazon',
@@ -411,6 +444,19 @@ export const BOOKS = [
 				market: 'Sweden',
 				isbn: '9789168594279',
 				verifiedAt: '2026-10-18T22:48:00+00:00',
+			}, {
+				store: 'Thalia',
+				href: 'https://www.thalia.de/shop/home/artikeldetails/A1082102630',
+				market: 'Germany',
+				edition: 'EPUB',
+				verifiedAt: '2026-11-22T11:03:46+00:00',
+			}, {
+				store: 'Unilibro',
+				href: 'https://www.unilibro.it/ebook/magnus-oxenwaldt/don-t-make-you-smarterthe-partnership-does-e-book-epub/50472013',
+				market: 'Italy',
+				edition: 'EPUB',
+				isbn: '9789168594279',
+				verifiedAt: '2026-11-22T11:03:46+00:00',
 			}],
 			// Adlibris ebook link HELD from 15 November 2026. It sat here, as the last entry of
 			// this ebook array, directly after Bokus:
@@ -466,6 +512,13 @@ export const BOOKS = [
 				edition: 'Narrated by a digital voice',
 				isbn: '6610001451141',
 				verifiedAt: '2026-11-21T23:46:00+00:00',
+			}, {
+				store: 'Kobo',
+				href: 'https://www.kobo.com/no/en/audiobook/ai-don-t-make-you-smarter',
+				market: 'Norway',
+				edition: 'Narrated by a digital voice',
+				isbn: '6610001451141',
+				verifiedAt: '2026-11-22T11:03:46+00:00',
 			}, {
 				store: 'Additional audiobook stores', note: 'Availability not yet verified.' }],
 		},
