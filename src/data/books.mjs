@@ -457,6 +457,13 @@ export const BOOKS = [
 				edition: 'EPUB',
 				isbn: '9789168594279',
 				verifiedAt: '2026-11-22T11:03:46+00:00',
+			}, {
+				store: 'bol.com',
+				href: 'https://www.bol.com/nl/nl/p/ai-don-t-make-you-smarter-ebook/9300000412679014/',
+				market: 'Netherlands',
+				edition: 'EPUB',
+				isbn: '9789168594279',
+				verifiedAt: '2026-11-22T11:18:00+00:00',
 			}],
 			// Adlibris ebook link HELD from 15 November 2026. It sat here, as the last entry of
 			// this ebook array, directly after Bokus:
