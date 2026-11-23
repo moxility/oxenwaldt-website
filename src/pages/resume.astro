@@ -1,0 +1,211 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_TITLE } from '../consts';
+import resume from '../data/resume.json';
+
+const pageTitle = `Resume | ${SITE_TITLE}`;
+const pageDescription = 'Executive resume for Magnus Oxenwaldt, business and AI transformation executive, frontier advisor and VP Group AI at Columbus Global.';
+const meetingHref = `mailto:${resume.person.email}?subject=${encodeURIComponent('Executive conversation with Magnus Oxenwaldt')}`;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={pageTitle} description={pageDescription} pageType="profile" />
+	</head>
+	<body>
+		<Header />
+		<main class="resume-page">
+			<header class="resume-hero">
+				<div class="hero-copy">
+					<div>
+						<p class="kicker">Executive resume</p>
+						<h1>{resume.person.name}</h1>
+						<p class="headline">{resume.person.headline}</p>
+						<p class="contact">
+							{resume.person.location} · {resume.person.citizenship} ·
+							<a href={`mailto:${resume.person.email}`}>{resume.person.email}</a> ·
+							<a href={resume.person.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+						</p>
+					</div>
+					<div class="portrait-frame">
+						<img class="portrait" src={resume.person.portrait} alt="Magnus Oxenwaldt" width="1036" height="1087" />
+					</div>
+				</div>
+				<div class="downloads" aria-label="Resume downloads">
+					<a class="btn btn-primary" href={meetingHref}>Book a meeting</a>
+					<a class="btn btn-ghost" href="/resume/Magnus-Oxenwaldt-Executive-Resume.pdf">Download PDF</a>
+					<a class="btn btn-ghost" href="/resume/Magnus-Oxenwaldt-Executive-Resume.docx">Download Word</a>
+				</div>
+			</header>
+
+			<section class="summary" aria-labelledby="summary-heading">
+				<h2 id="summary-heading">Executive profile</h2>
+				<p>{resume.profile}</p>
+				<ul class="strength-grid">
+					{resume.strengths.map((strength) => <li>{strength}</li>)}
+				</ul>
+			</section>
+
+			<section aria-labelledby="experience-heading">
+				<h2 id="experience-heading">Leadership experience</h2>
+				{resume.experience.map((item) => (
+					<article class="role-block">
+						<div class="role-heading">
+							<div>
+								<h3>{item.company}</h3>
+								<p class="role-location">{item.location}</p>
+							</div>
+							<p class="period">{item.period}</p>
+						</div>
+						<div class="role-history" aria-label={`${item.company} role history`}>
+							{item.roles.map((role) => (
+								<div class="role-history-row">
+									<span>{role.title}</span>
+									<span>{role.period}</span>
+								</div>
+							))}
+						</div>
+						<ul>{item.bullets.map((bullet) => <li>{bullet}</li>)}</ul>
+					</article>
+				))}
+				<div class="earlier-grid">
+					{resume.earlierLeadership.map((item) => (
+						<div class="earlier-role">
+							<h3>{item.company}</h3>
+							<p>{item.title}</p>
+							<span>{item.period}</span>
+						</div>
+					))}
+				</div>
+			</section>
+
+			<section aria-labelledby="engagements-heading">
+				<h2 id="engagements-heading">Selected transformation engagements</h2>
+				<div class="engagements">
+					{resume.engagements.map((item) => (
+						<article>
+							<div class="engagement-heading"><h3>{item.client}</h3><span>{item.period}</span></div>
+							<p class="engagement-scale">{item.scale}</p>
+							<p class="engagement-role">{item.role}</p>
+							<p>{item.description}</p>
+						</article>
+					))}
+				</div>
+			</section>
+
+			<section class="credentials" aria-labelledby="credentials-heading">
+				<h2 id="credentials-heading">Credentials and expertise</h2>
+				<div class="credential-grid">
+					<div><h3>Business transformation</h3><ul>{resume.business.map((item) => <li>{item}</li>)}</ul></div>
+					<div><h3>Technology and delivery</h3><ul>{resume.technology.map((item) => <li>{item}</li>)}</ul></div>
+					<div class="partnerships"><h3>Partnerships and ecosystem leadership</h3><ul>{resume.partnerships.map((item) => <li>{item}</li>)}</ul></div>
+					<div><h3>Certifications</h3><ul>{resume.certifications.map((item) => <li>{item}</li>)}</ul></div>
+					<div><h3>Education and languages</h3><ul>{resume.education.map((item) => <li>{item}</li>)}{resume.languages.map((item) => <li>{item}</li>)}</ul></div>
+					<div class="thought-leadership">
+						<h3>Thought leadership</h3>
+						<ul>
+							{resume.thoughtLeadership.map((item) => <li>{item}</li>)}
+							<li>{resume.futureBytes.description} <a href={resume.futureBytes.url}>Explore Future Bytes</a>.</li>
+						</ul>
+						<p class="featured-guests"><strong>Selected Future Bytes guests:</strong> {resume.futureBytes.featuredGuests.map((guest) => `${guest.name}, ${guest.context}`).join('; ')}.</p>
+						<a href={resume.person.speaking} target="_blank" rel="noopener noreferrer">Speaking profile and selected engagements</a>
+					</div>
+				</div>
+			</section>
+
+			<section class="contact-concierge" aria-labelledby="contact-heading">
+				<p class="kicker">Start a conversation</p>
+				<h2 id="contact-heading">Choose the channel that suits you</h2>
+				<p>Book a conversation, email Magnus directly or connect on LinkedIn.</p>
+				<div class="contact-actions">
+					<a class="btn btn-primary" href={meetingHref}>Book a meeting</a>
+					<a class="btn btn-ghost" href={`mailto:${resume.person.email}`}>Email Magnus</a>
+					<a class="btn btn-ghost" href={resume.person.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+				</div>
+			</section>
+		</main>
+		<Footer />
+
+		<style>
+			.resume-page { max-width: 64rem; padding: 3rem 1.5rem 4rem; overflow-wrap: anywhere; }
+			.resume-hero { border-bottom: 1px solid var(--rule); padding-bottom: 2.5rem; }
+			.hero-copy { display: grid; grid-template-columns: minmax(0, 1fr) 11.5rem; gap: 3rem; align-items: center; min-width: 0; }
+			.hero-copy > div { min-width: 0; }
+			.portrait-frame { position: relative; width: 11.5rem; padding: 0.55rem; border-radius: 8rem 8rem 1rem 1rem; background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 18%, var(--cream)), var(--cream-soft)); }
+			.portrait-frame::after { content: ''; position: absolute; right: -0.55rem; bottom: -0.55rem; width: 4.2rem; height: 4.2rem; border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); border-radius: 0 0 0.8rem 0; }
+			.portrait { display: block; width: 100%; aspect-ratio: 0.86 / 1; object-fit: cover; object-position: 50% 25%; border-radius: 7.5rem 7.5rem 0.7rem 0.7rem; box-shadow: 0 16px 34px rgb(15 31 58 / 18%); filter: contrast(1.03); }
+			.kicker { margin: 0 0 0.7rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.75rem; font-weight: 700; }
+			h1 { margin: 0; font-size: clamp(3.25rem, 6vw, 4.5rem); line-height: 0.98; letter-spacing: -0.025em; overflow-wrap: normal; word-break: normal; text-wrap: balance; }
+			.headline { margin: 0.35rem 0 0.5rem; color: var(--ink-soft); font-family: 'Newsreader', 'Newsreader Fallback', Georgia, serif; font-size: 1.45rem; }
+			.contact { margin: 0; color: var(--text-muted); font-size: 0.9rem; }
+			.downloads { display: flex; gap: 0.65rem; flex-wrap: wrap; justify-content: flex-start; margin-top: 1.5rem; }
+			.btn { display: inline-flex; text-decoration: none; padding: 0.72rem 1.1rem; border-radius: 6px; font-size: 0.9rem; font-weight: 600; white-space: nowrap; }
+			.btn-primary { background: var(--ink); color: var(--cream); }
+			.btn-primary:hover { background: var(--accent); color: var(--cream); }
+			.btn-ghost { color: var(--ink); border: 1px solid var(--rule); }
+			.btn-ghost:hover { border-color: var(--ink); }
+			section { padding: 2.6rem 0; border-bottom: 1px solid var(--rule); }
+			section:last-child { border-bottom: 0; }
+			section > h2 { font-size: 1.7rem; margin-bottom: 1.4rem; }
+			.summary > p { font-family: 'Newsreader', 'Newsreader Fallback', Georgia, serif; font-size: 1.25rem; line-height: 1.55; color: var(--ink-soft); }
+			.strength-grid { list-style: none; padding: 0; margin: 1.6rem 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem 1.5rem; }
+			.strength-grid li { padding-left: 1rem; position: relative; color: var(--text); font-size: 0.96rem; }
+			.strength-grid li::before { content: ''; width: 0.36rem; height: 0.36rem; background: var(--accent); border-radius: 50%; position: absolute; left: 0; top: 0.68rem; }
+			.role-heading { display: flex; justify-content: space-between; gap: 1.5rem; align-items: flex-start; }
+			.role-heading h3, .earlier-role h3, .engagements h3, .credential-grid h3 { font-family: 'Inter', 'Inter Fallback', sans-serif; font-size: 1rem; margin: 0; }
+			.role-heading p { margin: 0.25rem 0 0; color: var(--text-muted); font-size: 0.92rem; }
+			.role-heading .period { text-align: right; white-space: nowrap; margin: 0; }
+			.role-history { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; margin-top: 1rem; }
+			.role-history-row { display: flex; flex-direction: column; gap: 0.35rem; padding: 0.9rem 1rem; border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; background: var(--cream-soft); font-size: 0.9rem; }
+			.role-history-row span:first-child { color: var(--ink); font-weight: 650; }
+			.role-history-row span:last-child { color: var(--text-muted); font-size: 0.8rem; letter-spacing: 0.04em; }
+			.role-block > ul { margin: 1.1rem 0 0; padding-left: 1.2rem; }
+			.role-block li, .credential-grid li { margin-bottom: 0.55rem; }
+			.earlier-grid { margin-top: 2rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; }
+			.earlier-role { position: relative; min-height: 7rem; padding: 1.1rem 1.15rem; border: 1px solid var(--rule); border-radius: 10px; background: linear-gradient(145deg, var(--cream-soft), transparent); box-shadow: 0 7px 18px rgb(15 31 58 / 5%); }
+			.earlier-role::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--accent); border-radius: 10px 0 0 10px; }
+			.earlier-role p { margin: 0.2rem 0 0; color: var(--text); font-size: 0.9rem; }
+			.earlier-role span { display: inline-block; margin-top: 1rem; color: var(--accent); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+			.engagements { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+			.engagements article { position: relative; overflow: hidden; background: linear-gradient(145deg, var(--cream-soft), transparent); border: 1px solid var(--rule); border-radius: 12px; padding: 1.35rem; box-shadow: 0 8px 22px rgb(15 31 58 / 5%); }
+			.engagements article::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--accent); }
+			.engagement-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+			.engagement-heading span { color: var(--text-muted); font-size: 0.82rem; white-space: nowrap; }
+			.engagements p { margin: 0.5rem 0 0; font-size: 0.92rem; line-height: 1.55; }
+			.engagement-scale { color: var(--text-muted); font-size: 0.78rem !important; line-height: 1.45 !important; }
+			.engagement-role { color: var(--accent); font-weight: 650; }
+			.credential-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
+			.credential-grid ul { margin: 0.8rem 0 0; padding-left: 1.1rem; }
+			.credential-grid li { font-size: 0.92rem; line-height: 1.5; }
+			.partnerships, .thought-leadership { grid-column: 1 / -1; }
+			.thought-leadership a { display: inline-block; margin-top: 0.2rem; font-size: 0.92rem; font-weight: 600; }
+			.thought-leadership li a { display: inline; margin: 0; }
+			.featured-guests { margin: 0.7rem 0; color: var(--text-muted); font-size: 0.9rem; line-height: 1.5; }
+			.contact-concierge { border: 1px solid var(--rule); border-radius: 10px; margin-top: 2.6rem; padding: 2rem; background: var(--cream-soft); }
+			.contact-concierge h2 { margin: 0 0 0.7rem; }
+			.contact-concierge > p:not(.kicker) { max-width: 46rem; margin: 0 0 1.25rem; color: var(--ink-soft); }
+			.contact-actions { display: flex; gap: 0.65rem; flex-wrap: wrap; }
+			@media (max-width: 720px) {
+				.resume-page { width: 100%; max-width: 100%; min-width: 0; padding: 2rem 1rem 3rem; overflow-x: hidden; }
+				.hero-copy, .hero-copy > div, h1, .headline, .contact { width: 100%; max-width: 100%; min-width: 0; white-space: normal; }
+				.hero-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+				.hero-copy > .portrait-frame { order: -1; flex: 0 0 8.25rem; width: 8.25rem; max-width: 8.25rem; }
+				h1 { font-size: clamp(2.35rem, 12vw, 3.25rem); line-height: 1; overflow-wrap: normal; word-break: normal; }
+				.headline { font-size: 1.25rem; }
+				.downloads { margin-top: 1.25rem; }
+				.strength-grid, .role-history, .earlier-grid, .engagements, .credential-grid { grid-template-columns: 1fr; }
+				.role-heading { flex-direction: column; gap: 0.5rem; }
+				.role-heading .period { text-align: left; white-space: normal; }
+				.role-history-row { grid-template-columns: 1fr; gap: 0.15rem; }
+				.engagement-heading { align-items: flex-start; }
+			}
+			@media print {
+				body > :global(header), body > :global(footer), .downloads { display: none; }
+				.resume-page { padding: 0; }
+			}
+		</style>
+	</body>
+</html>
