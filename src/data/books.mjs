@@ -262,8 +262,7 @@ export const BOOKS = [
 				edition: 'Narrated by a digital voice',
 				isbn: '6610001445119',
 				verifiedAt: '2026-11-22T11:03:46+00:00',
-			}, {
-				store: 'Additional audiobook stores', note: 'Availability not yet verified.' }],
+			}],
 		},
 		press: [{
 			outlet: 'Columbus',
@@ -526,8 +525,7 @@ export const BOOKS = [
 				edition: 'Narrated by a digital voice',
 				isbn: '6610001451141',
 				verifiedAt: '2026-11-22T11:03:46+00:00',
-			}, {
-				store: 'Additional audiobook stores', note: 'Availability not yet verified.' }],
+			}],
 		},
 		companions: ['partnership'],
 	},
