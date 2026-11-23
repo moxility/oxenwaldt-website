@@ -20,7 +20,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
-import { APPS, GENERATED_APPS, OWNER, PRIVACY_ARCHETYPES, STATES, appStoreUrl, bySlug } from '../src/data/apps.mjs';
+import { APPS, GENERATED_APPS, OWNER, PRIVACY_ARCHETYPES, PROVIDER, STATES, appStoreUrl, bySlug } from '../src/data/apps.mjs';
 import { GUIDE_FILE, guideHref, guidePage, guideTeaser, guideWords, loadGuides } from './app-guide-page.mjs';
 import { landingDescription, landingJsonLd } from './app-schema.mjs';
 
@@ -699,7 +699,7 @@ function docShell(app, { current, title, heading, body }) {
 	// put it twice: every legal page read "Privacy Policy - TOGAF 10 Practice for
 	// TOGAF 10 Practice." in search results. Use the bare heading and spend the rest
 	// of the snippet on what the app actually is.
-	return `${head(app, { title, description: `${heading} for ${app.name}. ${app.tagline}`, pageUrl: url })}
+	return `${head(app, { title, description: `${heading} for ${app.name}. ${legalTagline(app, current)}`, pageUrl: url })}
 ${siteHeader(app, current)}
 <div class="doc">
   <div class="wrap narrow">
@@ -714,12 +714,32 @@ ${siteFooter(app)}
 
 const SUB_APP = (app) => (app.pricing ?? []).some((p) => /\$/.test(p.amount) || /\$/.test(p.per));
 
+/**
+ * The tagline as a LEGAL page's preview text. togaf10 and azureai sell themselves with
+ * "On your iPhone", and that string is what a shared link to their privacy policy previews -
+ * on a page that now also governs the Android build it is simply false. Neutral on the Play
+ * six, byte-identical on every other app, and untouched on the support page. The marketing
+ * tagline itself is deliberately not changed: that is copy rather than a legal statement, and
+ * nothing has asked it to announce Android yet.
+ */
+function legalTagline(app, current) {
+	if (!app.android || current === 'support') return app.tagline;
+	return app.tagline.replace(/([Oo])n your iPhone/g, (_m, c) => `${c}n your phone`);
+}
+
+/** The party the EULA is with: the company where the app is sold on Play, the person otherwise. */
+function provider(app) {
+	return app.android ? PROVIDER.name : OWNER.name;
+}
+
 function privacyBody(app) {
 	const A = app.privacy;
 	const parts = [];
 
 	parts.push(
-		`<p>This Privacy Policy describes how the iOS app <strong>${esc(app.name)}</strong> (the &ldquo;App&rdquo;), developed by ${esc(OWNER.name)} (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;), collects, uses and shares information.</p>`,
+		app.android
+			? `<p>This Privacy Policy describes how the App <strong>${esc(app.name)}</strong> (the &ldquo;App&rdquo;), on iOS and on Android, published by ${esc(PROVIDER.name)} (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;), collects, uses and shares information.</p>`
+			: `<p>This Privacy Policy describes how the iOS app <strong>${esc(app.name)}</strong> (the &ldquo;App&rdquo;), developed by ${esc(OWNER.name)} (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;), collects, uses and shares information.</p>`,
 	);
 
 	if (A === 'on-device-only') {
@@ -784,7 +804,7 @@ function privacyBody(app) {
   <li><strong>Sessions</strong> — when you started a practice session or mock exam, what mode, and how many questions it contained.</li>
   <li><strong>Daily quotas</strong> — how many free-tier questions you have used each day, so the free-tier limit can be enforced.</li>
   <li><strong>Topic progress</strong> — your best score and pace per topic, so your progress survives reinstalling the App.</li>
-  <li><strong>Subscription state</strong> — whether you have an active Pro subscription, as reported by Apple&rsquo;s StoreKit via RevenueCat.</li>${
+  <li><strong>Subscription state</strong> — whether you have an active Pro subscription, as reported by ${app.android ? 'Apple&rsquo;s StoreKit on iOS, or Google Play Billing on Android, through RevenueCat, Inc.' : 'Apple&rsquo;s StoreKit via RevenueCat.'}</li>${
 			app.promoCodes
 				? `\n  <li><strong>Promotional code redemptions</strong> — if you redeem a promo code, we record which code and when.</li>`
 				: ''
@@ -803,9 +823,9 @@ function privacyBody(app) {
 <h3>Product analytics</h3>
 <p>We use <a href="https://posthog.com">PostHog</a> to understand which screens you visit and which features you use, so we can improve the App. PostHog events are linked to a randomly generated app-install identifier, not to your email address. You can opt out by deleting the App.</p>
 <h3>Reminders</h3>
-<p>The optional daily streak reminder is scheduled entirely on your iPhone using local notifications. We do <strong>not</strong> collect a push token and we cannot send you a push notification. Turning the reminder on or off never leaves your device.</p>
+<p>The optional daily streak reminder is scheduled entirely on your ${app.android ? 'device' : 'iPhone'} using local notifications. We do <strong>not</strong> collect a push token and we cannot send you a push notification. Turning the reminder on or off never leaves your device.</p>
 <h3>AI Tutor</h3>
-<p>The AI Tutor runs entirely on your iPhone via Apple Foundation Models, which requires iPhone 15 Pro or newer with Apple Intelligence enabled. <strong>Your tutor questions never leave your device.</strong> We do not collect, store or have any access to what you type into the Tutor. On devices that do not support Apple Intelligence, the Tutor reports that it is unavailable rather than falling back to a server.</p>`);
+<p>${app.android ? 'The AI Tutor is an iOS-only feature. Where it is available it runs entirely on your device via Apple Foundation Models, which requires iPhone 15 Pro or newer with Apple Intelligence enabled. <strong>Your tutor questions never leave your device.</strong> We do not collect, store or have any access to what you type into the Tutor. On Android, and on any iPhone that does not support Apple Intelligence, the Tutor reports that it is unavailable rather than falling back to a server.' : 'The AI Tutor runs entirely on your iPhone via Apple Foundation Models, which requires iPhone 15 Pro or newer with Apple Intelligence enabled. <strong>Your tutor questions never leave your device.</strong> We do not collect, store or have any access to what you type into the Tutor. On devices that do not support Apple Intelligence, the Tutor reports that it is unavailable rather than falling back to a server.'}</p>`);
 		parts.push(`<h2>Data storage</h2>
 <p>Account and practice data are stored in Supabase (Postgres) in the EU (Frankfurt, <code>eu-central-1</code>). Crash reports${app.sessionReplay ? ' and session replays are' : ' are'} stored by Sentry. Product analytics are stored by PostHog in its US region.</p>`);
 	}
@@ -832,7 +852,7 @@ function privacyBody(app) {
 <h3>Product analytics</h3>
 <p>${app.privacyOverrides?.analytics ?? 'We use <a href="https://posthog.com">PostHog</a> to understand which screens are visited and which features are used, so we can improve the App. PostHog events are linked to a randomly generated app-install identifier, not to your email address. You can opt out by deleting the App.'}</p>
 <h3>AI Advisor</h3>
-<p>The Advisor runs entirely on your iPhone via Apple Foundation Models, which requires iPhone 15 Pro or newer with Apple Intelligence enabled. <strong>Your Advisor conversations never leave your device.</strong> We do not collect, store or have any access to anything you type into the Advisor.</p>
+<p>${app.android ? 'The Advisor is an iOS-only feature. Where it is available it runs entirely on your device via Apple Foundation Models, which requires iPhone 15 Pro or newer with Apple Intelligence enabled. <strong>Your Advisor conversations never leave your device.</strong> We do not collect, store or have any access to anything you type into the Advisor. On Android, and on any iPhone that does not support Apple Intelligence, the Advisor reports that it is unavailable rather than falling back to a server.' : 'The Advisor runs entirely on your iPhone via Apple Foundation Models, which requires iPhone 15 Pro or newer with Apple Intelligence enabled. <strong>Your Advisor conversations never leave your device.</strong> We do not collect, store or have any access to anything you type into the Advisor.'}</p>
 <h2>Data storage</h2>
 <p>${app.privacyOverrides?.optionalProfile?.storage ?? 'Account and progress data are stored in Supabase (Postgres) in the EU (Frankfurt region).'} ${app.privacyOverrides?.storageServices ?? 'Crash reports are stored by Sentry. Product analytics are stored by PostHog in its US region.'}</p>`);
 	}
@@ -840,7 +860,7 @@ function privacyBody(app) {
 	if (A === 'account-leaderboard') {
 		parts.push(`<h2>What we collect</h2>
 <h3>Nothing, until you choose to sign in</h3>
-<p>A run is played and stored entirely on your iPhone. The App works fully with no account, and if you never sign in we hold nothing about you at all.</p>
+<p>A run is played and stored entirely on your ${app.android ? 'device' : 'iPhone'}. The App works fully with no account, and if you never sign in we hold nothing about you at all.</p>
 <h3>Account information (optional)</h3>
 <ul>
   <li><strong>Email address and password</strong> — only if you create an account, and only so your leaderboard entry belongs to you across devices. The password is handled by Supabase authentication; we never see it.</li>
@@ -852,7 +872,7 @@ function privacyBody(app) {
 <h3>What we do not collect</h3>
 <p>No analytics, no usage statistics, no crash telemetry, no advertising identifiers. The App contains no Sentry, no PostHog and no advertising SDK. Your in-run decisions, beyond the summary figures above, stay on your device.</p>
 <h2>Data storage</h2>
-<p>Account and leaderboard data are stored in Supabase (Postgres). Everything else lives on your iPhone and is removed when you delete the App.</p>`);
+<p>Account and leaderboard data are stored in Supabase (Postgres). Everything else lives on your ${app.android ? 'device' : 'iPhone'} and is removed when you delete the App.</p>`);
 	}
 
 	if (A === 'anon-progress') {
@@ -920,17 +940,17 @@ function privacyBody(app) {
 </ul>`);
 	} else {
 		parts.push(`<h2>Your rights</h2>
-<p>Because we hold no data about you, there is nothing for us to show you, correct, export or erase. Deleting the App from your iPhone removes everything it stored. If you would like that confirmed in writing, email <a href="mailto:${OWNER.email}">${OWNER.email}</a>.</p>`);
+<p>Because we hold no data about you, there is nothing for us to show you, correct, export or erase. Deleting the App from your ${app.android ? 'device' : 'iPhone'} removes everything it stored. If you would like that confirmed in writing, email <a href="mailto:${OWNER.email}">${OWNER.email}</a>.</p>`);
 	}
 
 	if (SUB_APP(app)) {
 		parts.push(`<h2>Subscription handling</h2>
-<p>Subscriptions are processed by Apple via StoreKit. Apple shares minimal information with us through <strong>RevenueCat, Inc.</strong>: that you have an active subscription and which tier. We do not see your Apple ID, your payment details or your billing address. See <a href="https://www.revenuecat.com/privacy">RevenueCat&rsquo;s privacy policy</a>. Manage or cancel your subscription in your iPhone&rsquo;s Settings &rsaquo; Apple Account &rsaquo; Subscriptions. Deleting your data in the App does not cancel your subscription, because only Apple can do that.</p>`);
+<p>${app.android ? 'Subscriptions are processed by Apple&rsquo;s StoreKit on iOS, or by Google Play Billing on Android. The store shares minimal information with us through <strong>RevenueCat, Inc.</strong>: that you have an active subscription and which tier. We do not see your Apple ID, your Google account, your payment details or your billing address. See <a href="https://www.revenuecat.com/privacy">RevenueCat&rsquo;s privacy policy</a>. You can manage or cancel your subscription where you bought it: in your iPhone&rsquo;s Settings &rsaquo; Apple Account &rsaquo; Subscriptions for an App Store purchase, or in the Google Play Store app, under your subscriptions, for a Google Play purchase. Deleting your data in the App does not cancel your subscription, because only the store you bought it from can do that.' : 'Subscriptions are processed by Apple via StoreKit. Apple shares minimal information with us through <strong>RevenueCat, Inc.</strong>: that you have an active subscription and which tier. We do not see your Apple ID, your payment details or your billing address. See <a href="https://www.revenuecat.com/privacy">RevenueCat&rsquo;s privacy policy</a>. Manage or cancel your subscription in your iPhone&rsquo;s Settings &rsaquo; Apple Account &rsaquo; Subscriptions. Deleting your data in the App does not cancel your subscription, because only Apple can do that.'}</p>`);
 	}
 
 	if (app.consumables) {
 		parts.push(`<h2>Purchases</h2>
-<p>${esc(app.consumables.unit[0].toUpperCase() + app.consumables.unit.slice(1))} are sold through Apple&rsquo;s App Store. Apple processes the payment and passes the purchase to us through <strong>RevenueCat, Inc.</strong>, which records which pack was bought and when against a random identifier the App creates. That identifier is not linked to your email address or your leaderboard account. We do not see your Apple ID, your payment details or your billing address. See <a href="https://www.revenuecat.com/privacy">RevenueCat&rsquo;s privacy policy</a>. Your coin balance is stored on your iPhone.</p>`);
+<p>${esc(app.consumables.unit[0].toUpperCase() + app.consumables.unit.slice(1))} are sold through ${app.android ? 'Apple&rsquo;s App Store on iOS, or Google Play on Android. The store processes the payment and passes the purchase to us through' : 'Apple&rsquo;s App Store. Apple processes the payment and passes the purchase to us through'} <strong>RevenueCat, Inc.</strong>, which records which pack was bought and when against a random identifier the App creates. That identifier is not linked to your email address or your leaderboard account. We do not see your Apple ID, ${app.android ? 'your Google account, ' : ''}your payment details or your billing address. See <a href="https://www.revenuecat.com/privacy">RevenueCat&rsquo;s privacy policy</a>. Your coin balance is stored on your ${app.android ? 'device' : 'iPhone'}.</p>`);
 	}
 
 	parts.push(`<h2>Children</h2>
@@ -946,17 +966,17 @@ function privacyBody(app) {
 function termsBody(app) {
 	const sub = SUB_APP(app);
 	const parts = [];
-	parts.push(`<p>These terms are the End User Licence Agreement (&ldquo;EULA&rdquo;) between you and ${esc(OWNER.name)} for the iOS app <strong>${esc(app.name)}</strong> (the &ldquo;App&rdquo;). By downloading or using the App you agree to them. If you do not agree, do not use the App.</p>
+	parts.push(`<p>These terms are the End User Licence Agreement (&ldquo;EULA&rdquo;) between you and ${esc(provider(app))} for the ${app.android ? `App <strong>${esc(app.name)}</strong> (the &ldquo;App&rdquo;), on iOS and on Android` : `iOS app <strong>${esc(app.name)}</strong> (the &ldquo;App&rdquo;)`}. By downloading or using the App you agree to them. If you do not agree, do not use the App.</p>
 
 <h2>Licence</h2>
-<p>You are granted a personal, non-transferable, non-exclusive licence to use the App on any Apple device that you own or control, as permitted by the App Store Terms of Service. You may not sell, rent, sub-licence, reverse-engineer or redistribute the App or its content.</p>
+<p>You are granted a personal, non-transferable, non-exclusive licence to use the App on ${app.android ? 'any device you own or control, as permitted by the terms of the store you obtained it from' : 'any Apple device that you own or control, as permitted by the App Store Terms of Service'}. You may not sell, rent, sub-licence, reverse-engineer or redistribute the App or its content.</p>
 
 <h2>The content is a study and thinking aid</h2>
 <p>The App&rsquo;s content is provided for learning and professional development. It is offered in good faith and is checked, but it is not guaranteed to be complete, current or error-free, and it is <strong>not professional advice</strong>. Decisions you take remain yours.${app.trademark ? ' The App is independent and unaffiliated with any certification body — see the notice at the foot of this page.' : ''}</p>`);
 
 	if (app.privacy === 'on-device-only' || app.privacy === 'anon-progress' || app.privacy === 'anon-optional-profile') {
 		parts.push(`<h2>AI-generated output</h2>
-<p>Parts of the App generate text using Apple&rsquo;s on-device Foundation Models. Generated output can be wrong, incomplete or misleading, and it should be read and edited before you rely on it or send it to anyone. You are responsible for what you do with it. We do not receive that output and therefore cannot review, moderate or recover it.</p>`);
+<p>Parts of the App generate text ${app.android ? 'on iOS using Apple&rsquo;s on-device Foundation Models, a feature that is iOS-only and absent on Android' : 'using Apple&rsquo;s on-device Foundation Models'}. Generated output can be wrong, incomplete or misleading, and it should be read and edited before you rely on it or send it to anyone. You are responsible for what you do with it. We do not receive that output and therefore cannot review, moderate or recover it.</p>`);
 	}
 
 	if (app.privacy === 'on-device-only') {
@@ -978,26 +998,26 @@ function termsBody(app) {
 			.filter((p) => /\$/.test(p.amount))
 			.map((p) => `<li><strong>${esc(p.name)}</strong> — ${esc(p.amount)} ${esc(p.per)}.</li>`)
 			.join('\n  ')}
-  <li>Payment is charged to your Apple ID at confirmation of purchase.</li>
+  <li>${app.android ? 'Payment is charged at confirmation of purchase to the account you bought it with: your Apple ID on the App Store, or your Google account on Google Play.' : 'Payment is charged to your Apple ID at confirmation of purchase.'}</li>
   <li>Subscriptions renew automatically unless auto-renew is turned off at least 24 hours before the end of the current period.</li>
-  <li>Your Apple ID is charged for renewal within 24 hours before the end of the current period.</li>
-  <li>You can manage or cancel a subscription in your iPhone&rsquo;s Settings &rsaquo; Apple Account &rsaquo; Subscriptions.</li>
+  <li>${app.android ? 'That account is' : 'Your Apple ID is'} charged for renewal within 24 hours before the end of the current period.</li>
+  <li>${app.android ? 'You can manage or cancel a subscription where you bought it: in your iPhone&rsquo;s Settings &rsaquo; Apple Account &rsaquo; Subscriptions for an App Store purchase, or in the Google Play Store app, under your subscriptions, for a Google Play purchase.' : 'You can manage or cancel a subscription in your iPhone&rsquo;s Settings &rsaquo; Apple Account &rsaquo; Subscriptions.'}</li>
   <li>Where a free trial is offered, any unused portion is forfeited when you buy a subscription.</li>
 </ul>
 <h2>Refunds</h2>
-<p>Purchases are handled by Apple, so refunds are Apple&rsquo;s to give. Request one at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>. We cannot issue refunds directly.</p>`);
+<p>${app.android ? `Purchases made on the App Store are handled by Apple, so those refunds are Apple&rsquo;s to give. Request one at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>; we cannot issue an App Store refund directly. On Google Play the seller is ${esc(PROVIDER.name)}: ask through Google Play, or write to <a href="mailto:${OWNER.email}">${OWNER.email}</a>, and we can refund an order ourselves. Consumers in the EU and the UK keep their statutory withdrawal rights either way.` : `Purchases are handled by Apple, so refunds are Apple&rsquo;s to give. Request one at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>. We cannot issue refunds directly.`}</p>`);
 	} else if (app.consumables) {
 		const c = app.consumables;
 		parts.push(`<h2>Price and in-app purchases</h2>
 <p>${esc(app.name)} is free to download and play, and nothing in it is behind a payment. You can optionally buy ${esc(c.unit)} for extra help during a run:</p>
 <ul>
   ${c.packs.map(([name, n]) => `<li><strong>${esc(name)}</strong> — ${n} ${esc(c.unit)}.</li>`).join('\n  ')}
-  <li>Prices are shown in the App Store in your currency before you confirm.</li>
-  <li>Payment is charged to your Apple ID at confirmation of purchase. These are one-off purchases, not a subscription.</li>
+  <li>Prices are shown in ${app.android ? 'the App Store, or on Google Play,' : 'the App Store'} in your currency before you confirm.</li>
+  <li>${app.android ? 'Payment is charged at confirmation of purchase to the account you bought it with: your Apple ID on the App Store, or your Google account on Google Play.' : 'Payment is charged to your Apple ID at confirmation of purchase.'} These are one-off purchases, not a subscription.</li>
   <li>${esc(c.unit[0].toUpperCase() + c.unit.slice(1))} are consumable: they are used up when you spend them, and they cannot be restored on another device or after you delete the App.</li>
 </ul>
 <h2>Refunds</h2>
-<p>Purchases are handled by Apple, so refunds are Apple&rsquo;s to give. Request one at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>. We cannot issue refunds directly. If a purchase went through but the coins did not arrive, email us and we will put it right.</p>`);
+<p>${app.android ? `Purchases made on the App Store are handled by Apple, so those refunds are Apple&rsquo;s to give. Request one at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>; we cannot issue an App Store refund directly. On Google Play the seller is ${esc(PROVIDER.name)}: ask through Google Play, or write to <a href="mailto:${OWNER.email}">${OWNER.email}</a>, and we can refund an order ourselves. Consumers in the EU and the UK keep their statutory withdrawal rights either way.` : `Purchases are handled by Apple, so refunds are Apple&rsquo;s to give. Request one at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>. We cannot issue refunds directly.`} If a purchase went through but the coins did not arrive, email us and we will put it right.</p>`);
 	} else {
 		parts.push(`<h2>Price</h2>
 <p>${esc(app.name)} is currently offered free of charge. If that ever changes, existing functionality you already have will not be taken away without notice.</p>`);
@@ -1006,9 +1026,12 @@ function termsBody(app) {
 	// onDeviceAI: false means no Apple Intelligence feature is reachable in the app, so this
 	// paragraph would state a requirement for features it does not have. Opt-OUT, so every app
 	// that genuinely has them keeps this text byte-for-byte unchanged.
-	if (app.onDeviceAI !== false) {
+	if (app.android || app.onDeviceAI !== false) {
+		const appleAi = app.onDeviceAI === false
+			? ''
+			: ' Some features rely on Apple Intelligence and therefore additionally require iPhone 15 Pro or newer running iOS 26 with Apple Intelligence enabled; on every other device, including every Android device, those features report as unavailable rather than degrading to a server.';
 		parts.push(`<h2>Device requirements</h2>
-<p>Some features rely on Apple Intelligence and therefore require iPhone 15 Pro or newer running iOS 26 with Apple Intelligence enabled. On other devices those features report as unavailable rather than degrading to a server. Requirements are set by Apple and may change.</p>
+<p>${app.android ? `The App runs on iPhone and iPad with iOS ${esc(app.minOs ?? '26')} or later, and on Android 7.0 (API level 24) or later.${appleAi} Requirements are set by the platform and may change.` : 'Some features rely on Apple Intelligence and therefore require iPhone 15 Pro or newer running iOS 26 with Apple Intelligence enabled. On other devices those features report as unavailable rather than degrading to a server. Requirements are set by Apple and may change.'}</p>
 `);
 	}
 
@@ -1016,7 +1039,7 @@ function termsBody(app) {
 <p>The App is provided &ldquo;as is&rdquo;. We do not warrant that it will be uninterrupted or error-free, and we may change, suspend or discontinue features. To the maximum extent permitted by law, our total liability arising from the App is limited to the amount you paid for it in the twelve months before the claim.</p>
 
 <h2>Third-party terms</h2>
-<p>Your use of the App is also subject to the Apple Media Services Terms and Conditions. Apple is a third-party beneficiary of this EULA and may enforce it against you.</p>
+<p>${app.android ? 'If you obtained the App from the App Store, your use is also subject to the Apple Media Services Terms and Conditions, and Apple is a third-party beneficiary of this EULA and may enforce it against you. Google is not a party to this EULA.' : 'Your use of the App is also subject to the Apple Media Services Terms and Conditions. Apple is a third-party beneficiary of this EULA and may enforce it against you.'}</p>
 
 <h2>Privacy</h2>
 <p>How the App handles data is described in the <a href="/${app.slug}/privacy.html">Privacy Policy</a>, which forms part of these terms.</p>

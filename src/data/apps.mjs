@@ -16,6 +16,23 @@
  * host (PLAYBOOK §9b), so every cross-link must keep its .html suffix.
  */
 
+/**
+ * The party named on the legal pages of the apps that ship on Google Play: licensor under
+ * the EULA, seller of record for every Play purchase, and data controller. Magnus approved
+ * naming the company rather than himself on 21 November 2026 (ask LA-220, answered "Yes" by
+ * mail at 06:12 Oslo, read at source), because the Play trader declared on 20 November is
+ * Moximity AB and a page that names a different party than the store contradicts the store.
+ *
+ * His answer is scoped to those six apps' privacy and terms pages. It is not a publish
+ * approval, it does not reach any other page on this site, and OWNER stays the person
+ * everywhere else: the contact address, the named representative, and the copyright line in
+ * the site footer, none of which he was asked about. No registration number is recorded here:
+ * Moximity AB's organisationsnummer is not known in this project and was not invented.
+ */
+export const PROVIDER = {
+	name: 'Moximity AB',
+};
+
 export const OWNER = {
 	name: 'Magnus Oxenwaldt',
 	email: 'magnus@oxenwaldt.com',
@@ -154,6 +171,8 @@ export const APPS = [
 	// ─────────────────────────────────────────── live since Aug–Sep 2026 ──
 	{
 		slug: 'togaf10',
+		/** Also ships on Google Play, so its legal pages must serve both stores. */
+		android: true,
 		// Static expo-router export from the app repo HEAD, Supabase public env only (no analytics or
 		// purchase keys); served from public/togaf10/app/, deep links via the vercel.json rewrite.
 		webApp: '/togaf10/app/',
@@ -215,6 +234,8 @@ export const APPS = [
 	},
 	{
 		slug: 'azureai',
+		/** Also ships on Google Play, so its legal pages must serve both stores. */
+		android: true,
 		name: 'Azure AI Exam Prep',
 		tagline: 'Pass the Microsoft AI exams. In your browser or on your iPhone.',
 		category: 'Certification',
@@ -277,6 +298,8 @@ export const APPS = [
 	},
 	{
 		slug: 'archimate',
+		/** Also ships on Google Play, so its legal pages must serve both stores. */
+		android: true,
 		name: 'ArchiMate 3.2 Practice',
 		webApp: '/archimate/app/',
 		webAppAccount: true,
@@ -331,6 +354,8 @@ export const APPS = [
 	},
 	{
 		slug: 'aidfs',
+		/** Also ships on Google Play, so its legal pages must serve both stores. */
+		android: true,
 		// Static expo-router export of moxapps/app-the-shift 1d07408 (the 0.14.4 tree) plus the
 		// build-only app.config.js and scripts/build-web.mjs, built in review/the-shift-web-20261110;
 		// served from public/aidfs/app/, deep links via the vercel.json rewrite. The session is
@@ -393,6 +418,10 @@ export const APPS = [
 	// ────────────────────────────────────────── preparing / building ──
 	{
 		slug: 'aiact',
+		// Declarative only: aiact is generated:false, so its privacy and terms pages are
+		// hand-authored in public/aiact/ and the generator never writes them.
+		/** Also ships on Google Play, so its legal pages must serve both stores. */
+		android: true,
 		name: 'EU AI Act Navigator',
 		tagline: 'Assess your AI estate on your iPhone. Article 50 is already live.',
 		category: 'Governance',
@@ -416,6 +445,8 @@ export const APPS = [
 	},
 	{
 		slug: 'aidfsgame',
+		/** Also ships on Google Play, so its legal pages must serve both stores. */
+		android: true,
 		// Static expo-router export (repo scripts/build-web.mjs), served from public/aidfsgame/app/;
 		// deep links rely on the vercel.json rewrite, as for azureai.
 		webApp: '/aidfsgame/app/',

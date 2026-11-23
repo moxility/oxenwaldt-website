@@ -31,7 +31,9 @@
 <p style="font-size:14px;color:#64748b;margin-bottom:28px"><a href="/aiact/index.html">EU AI Act Navigator</a> &middot; <a href="/aiact/act.html">The Act</a> &middot; <a href="/aiact/app/">Web app</a> &middot; <a href="/aiact/terms.html">Terms</a> &middot; <a href="/aiact/support.html">Support</a></p>
 
 <h1>Privacy Policy</h1>
-<p class="last">EU AI Act Navigator &middot; Last updated 2026-08-07</p>
+<p class="last">EU AI Act Navigator &middot; Last updated 2026-11-21</p>
+
+<p>This Privacy Policy describes how the App <strong>EU AI Act Navigator</strong> (the &ldquo;App&rdquo;), on iOS and on Android, published by <strong>Moximity AB</strong> (&ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;), collects, uses and shares information.</p>
 
 <div class="card">
 <strong>EU AI Act Navigator is built on a single principle: nobody but you can read your AI
@@ -61,7 +63,7 @@ so the copy we store is one we have no way to open.
   <li>an <strong>encryption key</strong>, which <strong>never leaves your device</strong> and is held in memory only for the duration of your session.</li>
 </ul>
 <p>Your assessment is sealed with <strong>AES-256-GCM</strong> using the encryption key before it is uploaded. The two keys are computationally independent: learning the authentication key &mdash; which the server necessarily does &mdash; reveals nothing about the encryption key. The web app decrypts in your browser; the plaintext never exists on our infrastructure.</p>
-<p><strong>How two devices share a key without it ever being sent.</strong> The key is not transmitted or copied between your devices &mdash; it is <em>re-derived independently on each one</em>. Because the derivation is deterministic, entering the same passphrase on your iPhone and in your browser produces the identical key on both, without either device ever asking us for it. That is why the passphrase is the only thing that can open your vault, and why we cannot open it for you.</p>
+<p><strong>How two devices share a key without it ever being sent.</strong> The key is not transmitted or copied between your devices &mdash; it is <em>re-derived independently on each one</em>. Because the derivation is deterministic, entering the same passphrase on your phone and in your browser produces the identical key on both, without either device ever asking us for it. That is why the passphrase is the only thing that can open your vault, and why we cannot open it for you.</p>
 <div class="card">
 <strong>The consequence, stated plainly: we cannot reset your passphrase.</strong> There is no recovery
 process, no support override, and no back door. If you forget it, the synced copy of your
@@ -76,17 +78,17 @@ passphrase in a password manager, and export your registry regularly.
 
 <h2>How the app works</h2>
 <ul>
-  <li><strong>Guided interview.</strong> Speech is transcribed using Apple&rsquo;s on-device speech recognition. Where available, Apple&rsquo;s on-device Foundation Models suggest structured facts from your description. Audio, transcripts, and suggestions all stay on your device.</li>
+  <li><strong>Guided interview.</strong> On iOS, speech is transcribed using Apple&rsquo;s on-device speech recognition, and where available Apple&rsquo;s on-device Foundation Models suggest structured facts from your description; both are iOS-only features. Audio, transcripts, and suggestions all stay on your device.</li>
   <li><strong>Classification.</strong> Every classification is computed on your device from bundled methodology data. Nothing is sent to any server to be classified.</li>
   <li><strong>Storage.</strong> Everything you capture is stored locally in the operating system&rsquo;s standard app storage. Without sync, deleting the app deletes it permanently and we hold no copy. With sync, we hold an encrypted copy that only your passphrase can open.</li>
-  <li><strong>Export.</strong> Registry and action-plan documents are generated on your device and handed to the iOS share sheet. Where they go from there is entirely your choice.</li>
+  <li><strong>Export.</strong> Registry and action-plan documents are generated on your device and handed to the system share sheet &mdash; the iOS share sheet on iPhone and iPad, the Android share sheet on Android. Where they go from there is entirely your choice.</li>
   <li><strong>Offline.</strong> The assessment works in airplane mode. No network connection is needed to capture, classify, or export &mdash; only to sync, if you have enabled it.</li>
 </ul>
 
 <h2>Subscriptions</h2>
-<p>Navigator Pro is an auto-renewing subscription sold through Apple&rsquo;s App Store. Payment is handled by Apple and charged to your Apple ID.</p>
+<p>Navigator Pro is an auto-renewing subscription sold through Apple&rsquo;s App Store on iOS, or through Google Play on Android. Payment is handled by the store you bought it from and charged to that account: your Apple ID on the App Store, or your Google account on Google Play.</p>
 <p>Subscription status is managed by <strong>RevenueCat, Inc.</strong>, which processes an anonymous, randomly generated identifier and your purchase receipt solely to determine whether your subscription is active. This identifier is not linked to your name, email, or anything you capture in the app. See <a href="https://www.revenuecat.com/privacy">RevenueCat&rsquo;s privacy policy</a>.</p>
-<p><strong>No assessment content is ever shared with RevenueCat, Apple, or anyone else.</strong> Your free-tier system count is stored only on your device.</p>
+<p><strong>No assessment content is ever shared with RevenueCat, Apple, Google, or anyone else.</strong> Your free-tier system count is stored only on your device.</p>
 
 <h2>Permissions</h2>
 <ul>
