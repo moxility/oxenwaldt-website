@@ -117,6 +117,15 @@ if ($paths.Count -gt 0) {
     Say "Committed $((git rev-parse --short HEAD).Trim())."
 }
 
+# --- would this deploy undo what is already public? -------------------------
+# The same guard deploy.ps1 runs. A release made from a worktree is live but not
+# on main until someone fast-forwards main, and this script deploys main's working
+# tree, so without this check an episode run would silently revert that release.
+# HEAD here contains the previous HEAD, so the answer is the same before or after
+# the episode commit above; a refusal leaves the commit on main for the next run.
+node scripts/check-deploy-safe.mjs *>> $Log
+if ($LASTEXITCODE -ne 0) { Stop-Run 'check-deploy-safe refused: this tree does not contain the commit recorded as live, so deploying it would revert a release. Nothing deployed.' }
+
 if ($WhatIf) { Say '-WhatIf: built, checked and committed; not deployed.'; exit 0 }
 
 # --- deploy (the CLI answers "Not authorized" on its first call now and then) --
@@ -141,6 +150,13 @@ foreach ($try in 1..3) {
     Start-Sleep -Seconds 20
 }
 if (-not $ok) { Stop-Run 'deploy failed three times.' }
+
+# Record what went live, as deploy.ps1 does, so the next release's guard compares
+# against THIS commit. Without it the guard still named the previous deploy: on
+# 23 Nov 2026 it recorded e118f64 while f492605 (#88) was live, so a worktree
+# release based on e118f64 would have passed the guard and taken #88 down.
+node scripts/check-deploy-safe.mjs --record *>> $Log
+if ($LASTEXITCODE -ne 0) { Note 'deployed, but check-deploy-safe --record FAILED, so the next deploy cannot tell whether it would revert this one. Run: node scripts/check-deploy-safe.mjs --record in site/.' }
 
 # --- read back --------------------------------------------------------------
 # The edge cache takes a minute or two to turn over.
