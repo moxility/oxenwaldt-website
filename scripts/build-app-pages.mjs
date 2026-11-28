@@ -925,7 +925,7 @@ function privacyBody(app) {
 	if (A === 'account-study') {
 		parts.push(`<h2>Your rights</h2>
 <ul>
-  <li id="delete-account">${app.deletionRequestOnly ? `<strong>Request deletion</strong> of your account and associated data by emailing <a href="mailto:${OWNER.email}">${OWNER.email}</a>.` : '<strong>Delete</strong> your account and everything attached to it from inside the App — Settings &rsaquo; Delete account. This removes your practice history, sessions, progress, support tickets and your login, immediately and permanently.'}</li>
+  <li id="delete-account">${app.deletionRequestOnly ? `<strong>Request deletion</strong> of your account and associated data by emailing <a href="mailto:${OWNER.email}">${OWNER.email}</a>.` : `<strong>Delete</strong> your account and everything attached to it from inside the App — Settings &rsaquo; Delete account. This removes your practice history, sessions, progress, support tickets and your login, immediately and permanently.${app.android ? ` You do not need the App installed to ask: email <a href="mailto:${OWNER.email}">${OWNER.email}</a> and we will action the request within 30 days.` : ''}`}</li>
   <li><strong>Access</strong> all data we hold about you by emailing <a href="mailto:${OWNER.email}">${OWNER.email}</a>.</li>
   <li><strong>Correct</strong> your account email by contacting support.</li>
   <li><strong>Export</strong> your practice history by emailing support; we will provide a JSON export within 30 days.</li>
