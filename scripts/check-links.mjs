@@ -68,3 +68,56 @@ if (fs.existsSync(blogIndex)) {
 		process.exit(1);
 	}
 }
+
+// Every post gets its own 1200x630 link preview, built by
+// scripts/make-share-images.mjs from the post's card art. The ratio rule above
+// cannot see one post missing out of ninety-two - and deliberately so, since a
+// small count means art is missing rather than the lookup being broken. But
+// nothing checked the share image AT ALL, which is the file that decides how the
+// piece looks when he posts it on LinkedIn. Post 92 shipped with the site-wide
+// card and nothing said so.
+//
+// The convention is measured, not assumed: 91 of 92 post pages have one, the two
+// hidden posts included, so there is no legitimate exemption to carve out.
+function missingShareImages(slugs, hasShareImage) {
+	return slugs.filter((slug) => !hasShareImage(slug));
+}
+
+const blogDir = path.join(DIST, 'blog');
+if (fs.existsSync(blogDir)) {
+	const slugs = fs
+		.readdirSync(blogDir, { withFileTypes: true })
+		.filter((e) => e.isDirectory() && fs.existsSync(path.join(blogDir, e.name, 'index.html')))
+		.map((e) => e.name);
+	const hasShareImage = (slug) => fs.existsSync(path.join(DIST, 'og', 'blog', `${slug}.jpg`));
+	const withoutShare = missingShareImages(slugs, hasShareImage);
+	console.log(`Share images: ${slugs.length - withoutShare.length} of ${slugs.length} post(s) have their own link preview.`);
+
+	// Prove the check can fail before believing that it passed.
+	const controls = [
+		{ what: 'a post with no share image', slugs: ['present', 'absent'], has: (s) => s === 'present', expect: 1 },
+		{ what: 'every post having one', slugs: ['present'], has: () => true, expect: 0 },
+	];
+	let controlFailures = 0;
+	for (const c of controls) {
+		const got = missingShareImages(c.slugs, c.has).length;
+		if (got !== c.expect) {
+			console.error(`  control expected ${c.expect} from ${c.what}, got ${got}`);
+			controlFailures++;
+		} else {
+			console.log(`  control ${c.expect ? 'rejected' : 'accepted'} ${c.what}`);
+		}
+	}
+
+	if (withoutShare.length || controlFailures) {
+		for (const slug of withoutShare) {
+			console.error(
+				`\n/blog/${slug}/ has no /og/blog/${slug}.jpg, so sharing it falls back to the ` +
+					'site-wide card. It needs card art at public/blog-images/' +
+					`${slug}.png (or assets/blog-masters/${slug}.png), then ` +
+					'`npm run blog:share-images` and `npm run blog:card-images`.',
+			);
+		}
+		process.exit(1);
+	}
+}
