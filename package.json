@@ -15,6 +15,7 @@
     "apps:check-links": "node scripts/check-links.mjs",
     "apps:check-schema": "node scripts/check-app-schema.mjs",
 		"apps:check-fragments": "node scripts/check-fragments.mjs",
+		"apps:check-positioning": "node scripts/check-positioning.mjs",
 		"apps:check-resume": "node scripts/check-resume-downloads.mjs",
 		"apps:check-head": "node scripts/check-head.mjs",
     "apps:check-store": "node scripts/check-store-links.mjs",

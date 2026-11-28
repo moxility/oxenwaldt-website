@@ -12,6 +12,23 @@ import { BOOKS } from '../data/books.mjs';
 import { byNewest, isEssay } from '../data/posts.mjs';
 import { thumb } from '../data/images.mjs';
 
+// The front door inherits the canonical facts (Magnus, 18 November 2026: the
+// same canonical resume content must drive both the downloadable resume and the
+// website). Facts only - this page keeps its own voice. See
+// src/data/positioning.mjs for why that distinction is load-bearing.
+import ClientWork from '../components/ClientWork.astro';
+import resume from '../data/resume.json';
+import {
+	agenticFramework,
+	centreOfExcellence,
+	clientEvidence,
+	firstPerson,
+	hybridOrganisation,
+} from '../data/positioning.mjs';
+
+const clients = clientEvidence(resume);
+const howIWork = [hybridOrganisation(resume), centreOfExcellence(resume), agenticFramework(resume)].map(firstPerson);
+
 const posts = (await getCollection('blog')).filter(isEssay).sort(byNewest).slice(0, 6);
 
 // Front-page strip: the shipped ones first, so the row leads with what you can
@@ -121,6 +138,29 @@ const appIcon = (app: { accent: string; glyph: string }) =>
 						<p>Keynotes, executive briefings, and board advisory on how AI changes business models — not just workflows.</p>
 					</article>
 				</div>
+			</div>
+		</section>
+
+		<!-- How I work — canonical facts, inherited from src/data/resume.json -->
+		<section class="band">
+			<div class="band-inner">
+				<h2 class="section-h">How I work</h2>
+				<p class="work-lede">{howIWork[0]}</p>
+				<ul class="work-list">
+					<li>{howIWork[1]}</li>
+					<li>{howIWork[2]}</li>
+				</ul>
+			</div>
+		</section>
+
+		<!-- Selected client work — names and scale from engagements[] -->
+		<section class="band band-soft">
+			<div class="band-inner">
+				<div class="section-head">
+					<h2 class="section-h">Selected client work</h2>
+					<a href="/resume" class="link-arrow">The full resume →</a>
+				</div>
+				<ClientWork clients={clients} variant="strip" />
 			</div>
 		</section>
 
@@ -404,6 +444,17 @@ const appIcon = (app: { accent: string; glyph: string }) =>
 				font-size: 1rem;
 				color: var(--accent);
 			}
+
+			.work-lede {
+				font-size: 1.15rem;
+				line-height: 1.65;
+				color: var(--text);
+				max-width: 44rem;
+				margin: 0 0 1.5rem;
+			}
+			.work-list { margin: 0; padding-left: 1.2rem; max-width: 44rem; }
+			.work-list li { color: var(--text-muted); line-height: 1.6; margin-bottom: 0.6rem; }
+			.work-list li:last-child { margin-bottom: 0; }
 
 			.apps-lede { margin: -0.25rem 0 1.75rem; max-width: 44rem; }
 			.app-strip {

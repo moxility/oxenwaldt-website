@@ -4,6 +4,23 @@ import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { SITE_TITLE } from '../consts';
 import { thumb } from '../data/images.mjs';
+
+// Facts inherited from the canonical resume, not re-typed here. See
+// src/data/positioning.mjs.
+import ClientWork from '../components/ClientWork.astro';
+import resume from '../data/resume.json';
+import {
+	agenticFramework,
+	centreOfExcellence,
+	clientEvidence,
+	firstPerson,
+	hybridOrganisation,
+} from '../data/positioning.mjs';
+
+const clients = clientEvidence(resume);
+const leadership = firstPerson(centreOfExcellence(resume));
+const framework = firstPerson(agenticFramework(resume));
+const hybrid = firstPerson(hybridOrganisation(resume));
 ---
 
 <!doctype html>
@@ -33,6 +50,9 @@ import { thumb } from '../data/images.mjs';
 						<p>
 							I've spent nearly thirty years in technology leadership: IT manager, eight years as CTO, five as Chief Commercial Officer, then enterprise architect across ERP, customer engagement, integration, and now AI. Today I lead Columbus Global's AI practice as VP Group AI, driving "The Shift" — our strategy for delivering measurable AI outcomes to clients across Europe and North America.
 						</p>
+						<p>{leadership}</p>
+						<p>{framework}</p>
+						<p>{hybrid}</p>
 						<p>
 							I host <em>Future Bytes</em>, a weekly podcast unpacking the AI news that actually matters for business leaders. I speak at executive forums, board off-sites, and industry events. I write here about the things I keep hitting in practice — and the patterns that separate AI projects that ship from the ones that don't.
 						</p>
@@ -63,6 +83,15 @@ import { thumb } from '../data/images.mjs';
 						<p>Board-level briefings, AI strategy reviews, and trusted second opinions for CIOs and CEOs navigating the next decade.</p>
 					</div>
 				</div>
+			</section>
+
+			<section class="client-section">
+				<h2>Selected client work</h2>
+				<p class="client-lede">
+					The groups I have led transformation work for, at the scale they operate.
+					<a href="/resume">The full resume</a> carries what each engagement delivered.
+				</p>
+				<ClientWork clients={clients} variant="list" />
 			</section>
 
 			<section class="links">
@@ -176,6 +205,10 @@ import { thumb } from '../data/images.mjs';
 				line-height: 1.6;
 				margin: 0;
 			}
+
+			.client-section { padding: 3rem 0; border-bottom: 1px solid var(--rule); }
+			.client-section h2 { font-size: 1.6rem; margin: 0 0 1rem; color: var(--ink); }
+			.client-lede { color: var(--text-muted); font-size: 0.98rem; line-height: 1.6; max-width: 40rem; margin: 0 0 1.75rem; }
 
 			.links {
 				padding: 3rem 0;
