@@ -1,9 +1,25 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
+import fs from 'node:fs';
+
 import { SITE_URL, PERSON, PODCAST } from '../consts';
 import { PUBLIC_APPS, STATES, appStoreUrl } from '../data/apps.mjs';
 import { BOOKS, bookFormats, fullTitle } from '../data/books.mjs';
 import { byEpisodeNumber, byNewest, byNewestEvent } from '../data/posts.mjs';
+
+// The canonical executive resume, which also drives /resume and the downloads.
+// This file is the index an AI crawler reads about him, and until now it carried
+// none of it: zero clients, zero scale figures, none of the three leadership
+// facts, and no link to /resume at all even though the sitemap lists it.
+import resume from '../data/resume.json';
+import { agenticFramework, centreOfExcellence, clientEvidence, hybridOrganisation } from '../data/positioning.mjs';
+
+// Read from the published manifest rather than retyping the filenames, so a
+// link here cannot outlive the file it points at. scripts/check-resume-downloads.mjs
+// verifies every name in that list actually exists.
+const RESUME_OUTPUTS: string[] = JSON.parse(
+	fs.readFileSync(new URL('../../public/resume/resume-manifest.json', import.meta.url), 'utf8'),
+).outputs;
 
 // The free reference guides (scripts/build-app-pages.mjs writes /<slug>/guide.html from these).
 const GUIDES: Record<string, { title: string }> = Object.fromEntries(
@@ -34,6 +50,28 @@ export const GET: APIRoute = async () => {
 	lines.push(`- Areas: ${PERSON.knowsAbout.join(', ')}`);
 	lines.push(`- Email: ${PERSON.email}`);
 	lines.push(`- LinkedIn: https://www.linkedin.com/in/magnusoxenwaldt/`);
+	lines.push(`- ${resume.person.headline}`);
+	lines.push(`- ${resume.person.location}. ${resume.person.citizenship}.`);
+	lines.push('');
+	lines.push('## Operating model and group leadership');
+	lines.push('- ' + centreOfExcellence(resume));
+	lines.push('- ' + agenticFramework(resume));
+	lines.push('- ' + hybridOrganisation(resume));
+	lines.push('');
+	lines.push('## Executive resume');
+	lines.push(`- Page: ${SITE_URL}/resume/`);
+	for (const name of RESUME_OUTPUTS) {
+		lines.push(`- Download: ${SITE_URL}/resume/${name}`);
+	}
+	lines.push(`- ${resume.profile}`);
+	lines.push('');
+	const clients = clientEvidence(resume);
+	lines.push(`## Selected client work (${clients.length})`);
+	lines.push('- Named engagements with the scale at which each operates, as published on the resume page.');
+	for (const c of clients) {
+		const engagement = resume.engagements.find((e) => e.client === c.client);
+		lines.push(`- ${c.client} — ${c.descriptor} · ${c.scale} — ${c.role}, ${c.period}. ${engagement?.description ?? ''}`);
+	}
 	lines.push('');
 	lines.push(`## Books (${BOOKS.length})`);
 	for (const b of BOOKS) {

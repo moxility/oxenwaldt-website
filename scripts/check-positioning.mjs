@@ -36,6 +36,19 @@ export const FRONT_DOOR = [
 ];
 
 /**
+ * The index an AI crawler reads instead of the pages. It carried none of this
+ * either, and it did not even link /resume - the richest page about him, and one
+ * the sitemap does list. "Research me Magnus Oxenwaldt" is increasingly asked of
+ * a model rather than typed into a search box, so this file is a front door too.
+ */
+export const AGENT_SURFACES = [{ label: 'llms.txt', url: '/llms.txt' }];
+
+/** What the agent-readable index must carry beyond the facts themselves. */
+export const AGENT_LINKS = [
+	{ item: 'a link to the resume page', needle: 'https://www.oxenwaldt.com/resume/' },
+];
+
+/**
  * The wordings that carry his instruction. Each names the item it serves, so a
  * failure says which of the four things he asked for has gone missing rather
  * than only which string vanished.
@@ -172,6 +185,19 @@ function positiveControls() {
 	// engagements must produce a contract that checks no clients - and one with a
 	// figure-first scale must refuse rather than print half a sentence as a
 	// statistic.
+	const linkCases = [
+		{ what: 'an agent index that does not link the resume page', text: 'moxGPT and clients', expect: 1 },
+		{ what: 'an agent index that links it', text: 'see https://www.oxenwaldt.com/resume/ for more', expect: 0 },
+	];
+	for (const c of linkCases) {
+		const problems = pageProblems(readableText(c.text), AGENT_LINKS);
+		if (problems.length !== c.expect) {
+			failures.push(`control expected ${c.expect} problem(s) from ${c.what}, got ${problems.length}`);
+		} else {
+			console.log(`  control ${c.expect ? 'rejected' : 'accepted'} ${c.what}`);
+		}
+	}
+
 	if (contractFor({ engagements: [] }).length !== REQUIRED_WORDINGS.length) {
 		failures.push('control: an empty engagements list still produced client rows');
 	} else {
@@ -199,8 +225,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToP
 	const resume = JSON.parse(fs.readFileSync(RESUME, 'utf8'));
 	const contract = contractFor(resume);
 	console.log(
-		`checking ${contract.length} canonical fact(s) on ${FRONT_DOOR.length} front-door page(s), ` +
-			`derived from src/data/resume.json (${resume.engagements.length} engagements)`,
+		`checking ${contract.length} canonical fact(s) on ${FRONT_DOOR.length} front-door page(s) ` +
+			`and ${AGENT_SURFACES.length} agent-readable surface(s), derived from src/data/resume.json ` +
+			`(${resume.engagements.length} engagements)`,
 	);
 
 	let broken = 0;
@@ -218,6 +245,24 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToP
 		}
 		broken += problems.length;
 		console.error(`\n${page.label} (${page.url}) is missing ${problems.length} of ${contract.length}:`);
+		for (const p of problems) console.error(`  ${p}`);
+	}
+
+	for (const surface of AGENT_SURFACES) {
+		const file = resolvePage(surface.url);
+		if (file === null) {
+			console.error(`\n${surface.label} (${surface.url}): not served at all`);
+			broken++;
+			continue;
+		}
+		const agentContract = [...contract, ...AGENT_LINKS];
+		const problems = pageProblems(readableText(fs.readFileSync(file, 'utf8')), agentContract);
+		if (!problems.length) {
+			console.log(`  ${surface.label}: all ${agentContract.length} present`);
+			continue;
+		}
+		broken += problems.length;
+		console.error(`\n${surface.label} (${surface.url}) is missing ${problems.length} of ${agentContract.length}:`);
 		for (const p of problems) console.error(`  ${p}`);
 	}
 
