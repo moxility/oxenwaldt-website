@@ -4,7 +4,7 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/check-public-clean.mjs && node scripts/check-app-schema.mjs && astro build",
+    "build": "node scripts/check-public-clean.mjs && node scripts/check-app-schema.mjs && node scripts/check-resume-downloads.mjs && astro build",
     "site:check-public": "node scripts/check-public-clean.mjs",
     "preview": "astro preview",
     "astro": "astro",
@@ -15,6 +15,7 @@
     "apps:check-links": "node scripts/check-links.mjs",
     "apps:check-schema": "node scripts/check-app-schema.mjs",
 		"apps:check-fragments": "node scripts/check-fragments.mjs",
+		"apps:check-resume": "node scripts/check-resume-downloads.mjs",
     "apps:check-store": "node scripts/check-store-links.mjs",
     "site:images": "node scripts/make-site-images.mjs",
     "site:share-card": "node scripts/make-main-share-card.mjs",

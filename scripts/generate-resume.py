@@ -1,4 +1,12 @@
-"""Generate polished résumé downloads from src/data/resume.json."""
+"""Generate polished résumé downloads from src/data/resume.json.
+
+Writes the .docx and resume-manifest.json. It does NOT write the PDF, although
+the manifest lists it among the outputs: that file is exported by hand from the
+.docx. So running this after editing the source leaves a fresh Word file, a
+manifest vouching for the new source, and a PDF still carrying the old one.
+Re-export it, and let "npm run apps:check-resume" confirm both downloads agree
+with src/data/resume.json before anything is published.
+"""
 
 from __future__ import annotations
 
@@ -18,6 +26,9 @@ SOURCE = ROOT / "src" / "data" / "resume.json"
 OUTPUT_DIR = ROOT / "public" / "resume"
 OUTPUT_DOCX = OUTPUT_DIR / "Magnus-Oxenwaldt-Executive-Resume.docx"
 MANIFEST = OUTPUT_DIR / "resume-manifest.json"
+# Declared in the manifest and published, but exported by hand: see the module
+# docstring. Named once so the manifest and the reminder below cannot disagree.
+PDF_NAME = "Magnus-Oxenwaldt-Executive-Resume.pdf"
 
 NAVY, COPPER, MUTED, PALE, RULE = "111E36", "A25525", "5F6878", "F5F1E9", "DDD7CB"
 
@@ -382,10 +393,16 @@ def main() -> None:
         "source": "src/data/resume.json",
         "sourceSha256": hashlib.sha256(source_bytes).hexdigest(),
         "generatedFrom": data["lastUpdated"],
-        "outputs": [OUTPUT_DOCX.name, "Magnus-Oxenwaldt-Executive-Resume.pdf"],
+        "outputs": [OUTPUT_DOCX.name, PDF_NAME],
     }
     MANIFEST.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     print(OUTPUT_DOCX)
+    print(
+        "NOTE: the PDF is NOT written here. Re-export\n"
+        f"  {OUTPUT_DIR / PDF_NAME}\n"
+        "from the .docx above, or the site serves a PDF that disagrees with the Word\n"
+        "file and with the resume page. Then run: npm run apps:check-resume"
+    )
 
 
 if __name__ == "__main__":
