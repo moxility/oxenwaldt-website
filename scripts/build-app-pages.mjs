@@ -925,7 +925,7 @@ function privacyBody(app) {
 	if (A === 'account-study') {
 		parts.push(`<h2>Your rights</h2>
 <ul>
-  <li>${app.deletionRequestOnly ? `<strong>Request deletion</strong> of your account and associated data by emailing <a href="mailto:${OWNER.email}">${OWNER.email}</a>.` : '<strong>Delete</strong> your account and everything attached to it from inside the App — Settings &rsaquo; Delete account. This removes your practice history, sessions, progress, support tickets and your login, immediately and permanently.'}</li>
+  <li id="delete-account">${app.deletionRequestOnly ? `<strong>Request deletion</strong> of your account and associated data by emailing <a href="mailto:${OWNER.email}">${OWNER.email}</a>.` : '<strong>Delete</strong> your account and everything attached to it from inside the App — Settings &rsaquo; Delete account. This removes your practice history, sessions, progress, support tickets and your login, immediately and permanently.'}</li>
   <li><strong>Access</strong> all data we hold about you by emailing <a href="mailto:${OWNER.email}">${OWNER.email}</a>.</li>
   <li><strong>Correct</strong> your account email by contacting support.</li>
   <li><strong>Export</strong> your practice history by emailing support; we will provide a JSON export within 30 days.</li>
@@ -935,12 +935,12 @@ function privacyBody(app) {
 <ul>
   <li><strong>Access</strong> all data we hold about you by emailing <a href="mailto:${OWNER.email}">${OWNER.email}</a>.</li>
   <li><strong>Correct</strong> any profile field by contacting us.</li>
-  <li><strong>Delete</strong> ${app.privacyOverrides?.deletion ?? 'your account and all associated data by emailing us — we will action it within 30 days. Deleting the App also removes everything held on the device.'}</li>
+  <li id="delete-account"><strong>Delete</strong> ${app.privacyOverrides?.deletion ?? 'your account and all associated data by emailing us — we will action it within 30 days. Deleting the App also removes everything held on the device.'}</li>
   <li><strong>Export</strong> your progress${A === 'anon-optional-profile' ? ' and profile' : A === 'account-leaderboard' ? ' and leaderboard entries' : ''} by emailing us; we will provide a JSON export within 30 days.</li>
 </ul>`);
 	} else {
 		parts.push(`<h2>Your rights</h2>
-<p>Because we hold no data about you, there is nothing for us to show you, correct, export or erase. Deleting the App from your ${app.android ? 'device' : 'iPhone'} removes everything it stored. If you would like that confirmed in writing, email <a href="mailto:${OWNER.email}">${OWNER.email}</a>.</p>`);
+<p id="delete-account">Because we hold no data about you, there is nothing for us to show you, correct, export or erase. Deleting the App from your ${app.android ? 'device' : 'iPhone'} removes everything it stored. If you would like that confirmed in writing, email <a href="mailto:${OWNER.email}">${OWNER.email}</a>.</p>`);
 	}
 
 	if (SUB_APP(app)) {
