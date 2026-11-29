@@ -1,5 +1,5 @@
 ---
-title: 'OpenAI GPT-5 coming with unlimited free access merging with'
+title: 'OpenAI GPT-5 coming with unlimited free access, merging with ''o3'' model'
 description: 'OpenAI GPT-5 coming with unlimited free access, merging with ''o3'' model, while GPT-4.5 (Orion) marks the end of the non thinking models - Plus & Pro users…'
 pubDate: 2025-02-13
 ---

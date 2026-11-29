@@ -1,5 +1,5 @@
 ---
-title: 'Microsoft is now developing what I created for myself all those years ago, which I called moxGPT. It’s also known as Cla'
+title: 'Microsoft is now developing what I created for myself all those years ago, which I called moxGPT'
 description: 'Microsoft is now developing what I created for myself all those years ago, which I called moxGPT. It’s also known as Claude Cowork, Google Personal Intelligence, OpenAI’s frontier offering, Perplexity…'
 pubDate: 2026-03-09
 ---

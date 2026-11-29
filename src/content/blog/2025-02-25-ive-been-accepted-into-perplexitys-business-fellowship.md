@@ -1,5 +1,5 @@
 ---
-title: 'Ive been accepted into Perplexitys Business Fellowship'
+title: 'I''ve been accepted into Perplexity''s Business Fellowship'
 description: 'Over the past years working with these digital companions, I''ve realized that acknowledging their limitations transforms them from tools into true…'
 pubDate: 2025-02-25
 ---

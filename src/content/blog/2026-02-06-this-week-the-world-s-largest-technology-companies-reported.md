@@ -1,5 +1,5 @@
 ---
-title: 'This week, the world’s largest technology companies reported their results, and the market reaction should change how yo'
+title: 'Markets demand proof of AI returns'
 description: 'This week, the world’s largest technology companies reported their results, and the market reaction should change how you think about AI investments.…'
 pubDate: 2026-02-06
 heroImage: '/blog-images/this-week-the-world-s-largest-technology-companies-reported.png'

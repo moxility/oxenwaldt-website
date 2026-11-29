@@ -1,5 +1,5 @@
 ---
-title: 'What an incredible AI adoption event Im genuinely proud to b'
+title: 'What an incredible AI adoption event!'
 description: 'What an incredible AI adoption event! I''m genuinely proud to be part of a team with so many talented individuals who are driving meaningful AI innovation…'
 pubDate: 2025-05-27
 ---
