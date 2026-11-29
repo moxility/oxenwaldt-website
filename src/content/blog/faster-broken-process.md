@@ -4,8 +4,6 @@ description: "Why the gap between an AI pilot and production is organisational, 
 pubDate: 2026-11-27
 ---
 
-## Point it at a broken process and you get a faster broken process
-
 At the AI Retail Forum in Stockholm on 24 November, I put two questions to the room.
 Does your company have an AI pilot running? Is one of those pilots in production,
 carrying real work every day?
