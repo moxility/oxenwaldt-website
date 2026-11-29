@@ -25,9 +25,9 @@ We might not get Xris today, but we do get an experience that will allow organiz
 
 For all geeks out there like me, check out Microsoft’s development framework investing in supporting virtual assistants in your environments. Why not make your next customer experience project, whether internal or customer-facing – include a virtual assistant in the teams channel answering all those reoccurring queries?
 
-[https://microsoft.github.io/botframework-solutions/index](https://web.archive.org/web/20230328210139/https://microsoft.github.io/botframework-solutions/index)
+[https://microsoft.github.io/botframework-solutions/index](https://microsoft.github.io/botframework-solutions/index)
 
-[https://docs.microsoft.com/en-us/microsoftteams/platform/samples/virtual-assistant](https://web.archive.org/web/20230328210139/https://docs.microsoft.com/en-us/microsoftteams/platform/samples/virtual-assistant)
+[https://learn.microsoft.com/en-us/previous-versions/microsoftteams/platform/samples/virtual-assistant](https://learn.microsoft.com/en-us/previous-versions/microsoftteams/platform/samples/virtual-assistant)
 
 Hoping to see many examples and ideas in the upcoming #MicrosoftBuild
 
