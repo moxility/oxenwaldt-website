@@ -118,9 +118,19 @@ function walk(dir, out = []) {
 	return out;
 }
 
-/** A <script> or <style> body is code, not markup. Drop both before reading. */
+/**
+ * A <script> or <style> body is code and an HTML comment is prose. None of the
+ * three is markup, so all three go before anything is counted.
+ *
+ * The comment case is not hypothetical and not only about code fences: a comment
+ * ships to the reader, so a component that explains itself in one, naming the
+ * tags it talks about, puts those tag names in the served bytes. One such
+ * comment made this check report 252 problems across 126 correct pages.
+ */
 export function stripCode(html) {
-	return html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ');
+	return html
+		.replace(/<!--[\s\S]*?-->/g, ' ')
+		.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ');
 }
 
 const NAMED_ENTITIES = {
@@ -296,6 +306,8 @@ export function positiveControls() {
 	expectReject('an img with no alt', '/x/', page('', '<h1>One</h1><img src="/a.png">'), 'carry no alt');
 	expectAccept('an img with a bare empty alt', '/x/', page('', '<h1>One</h1><img src="/a.png" alt>'));
 	expectAccept('an h1 built inside an inline script', '/x/', page('', `<h1>One</h1><script>document.write('<h1>' + t + '</h1>')</script>`));
+	expectAccept('a heading named inside an HTML comment', '/x/', page('', '<!-- this used to be an <h1> wrapped in an <h2> --><h1>One</h1>'));
+	expectReject('an img with no alt that a comment cannot excuse', '/x/', page('', '<h1>One</h1><!-- <img src="x" alt="decorative"> --><img src="/a.png">'), 'carry no alt');
 	expectReject(
 		'a title over the search clamp',
 		'/x/',
