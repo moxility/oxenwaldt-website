@@ -31,9 +31,14 @@ export const personAuthor = () => ({
 	sameAs: [OWNER.linkedin],
 });
 
+/**
+ * An app's lede with its markup removed. The lede carries <em> for book titles,
+ * which belongs on the page and not in a meta description or a JSON-LD string.
+ */
+export const plainLede = (app) => String(app.lede).replace(/<[^>]+>/g, '');
+
 /** How the generator and the hand-authored landing page both derive a description. */
-export const landingDescription = (app) =>
-	`${app.tagline} ${String(app.lede).replace(/<[^>]+>/g, '')}`.slice(0, 300);
+export const landingDescription = (app) => `${app.tagline} ${plainLede(app)}`.slice(0, 300);
 
 /**
  * Structured data for a companion landing page: the page itself, its author,
