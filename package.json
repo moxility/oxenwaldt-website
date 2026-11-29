@@ -16,6 +16,7 @@
     "apps:check-schema": "node scripts/check-app-schema.mjs",
 		"apps:check-fragments": "node scripts/check-fragments.mjs",
 		"apps:check-resume": "node scripts/check-resume-downloads.mjs",
+		"apps:check-head": "node scripts/check-head.mjs",
     "apps:check-store": "node scripts/check-store-links.mjs",
     "site:images": "node scripts/make-site-images.mjs",
     "site:share-card": "node scripts/make-main-share-card.mjs",
