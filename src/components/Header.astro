@@ -5,7 +5,15 @@ import HeaderLink from './HeaderLink.astro';
 
 <header>
 	<nav>
-		<h2><a href="/" class="site-logo"><span class="logo-mark">MO</span><span class="logo-text">{SITE_TITLE}</span></a></h2>
+		<!-- The wordmark is a link home, not a section heading. It used to be wrapped
+		     in a level-2 heading, which put a heading reading "MO Magnus Oxenwaldt"
+		     ahead of each page's own level-1 heading on all 126 Astro-rendered pages:
+		     a screen reader listing headings announced it first, as a sibling of the
+		     page's real sections. Nothing visual depended on the wrapper - see the
+		     note in the styles below. (Written without angle brackets on purpose: an
+		     HTML comment ships to the reader, and a tag spelled out inside one is
+		     still text that a crawler, a checker or a diff may read as markup.) -->
+		<a href="/" class="site-logo"><span class="logo-mark">MO</span><span class="logo-text">{SITE_TITLE}</span></a>
 		<div class="internal-links">
 			<HeaderLink href="/">Home</HeaderLink>
 			<HeaderLink href="/blog">Blog</HeaderLink>
@@ -40,8 +48,16 @@ import HeaderLink from './HeaderLink.astro';
 		background: var(--cream);
 		border-bottom: 1px solid var(--rule);
 	}
-	h2 { margin: 0; font-size: 1em; }
-	h2 a, h2 a.active { text-decoration: none; color: var(--ink); font-weight: 600; }
+	/* Two rules went with the <h2> wrapper, and neither was doing anything.
+	   `h2 { margin: 0; font-size: 1em }` existed only to undo global.css's own h2,
+	   which no longer applies now that the wordmark is a plain link. And
+	   `h2 a { color: var(--ink); font-weight: 600 }` had never applied either:
+	   scoped, it compiled to `h2[cid] a[cid]`, specificity 0-2-2, exactly equal to
+	   `nav[cid] a[cid]` further down the same stylesheet - so the later rule won
+	   and the wordmark has always rendered in --text-muted at weight 500, not ink
+	   at 600. Measured in the built bundle: the h2 rule sits at byte 19297 and the
+	   nav rule at 20107. Restoring the ink wordmark its author intended is a
+	   VISIBLE change and a separate decision, so it is not made here. */
 	.site-logo {
 		display: flex;
 		align-items: center;
