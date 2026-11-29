@@ -78,7 +78,7 @@ export const NO_H1_IN_MARKUP = {
  */
 export const SITEMAP_EXEMPT = {
 	'/togaf10/togaf-attribution.html':
-		'TOGAF licence attribution, present for compliance rather than for search; whether it belongs in the sitemap is one line for Magnus (bk-20261129-head-contract)',
+		'TOGAF licence attribution, present for compliance rather than for search; whether it belongs in the sitemap is one line for Magnus (bk-20261129-21eb9244)',
 };
 
 /**
