@@ -48,6 +48,15 @@ if (-not $SkipChecks) {
     Write-Host "Checking App Store links..." -ForegroundColor Cyan
     npm run apps:check-store
     if ($LASTEXITCODE -ne 0) { Fail "App Store link flags are out of date. Fix them or re-run with -SkipChecks." }
+
+    # Added 29 November 2026, once check-head had run green alongside a real
+    # release rather than only on a branch. It reads what dist actually serves:
+    # one title, one h1, a canonical, an alt on every image, a search snippet
+    # inside the 65/158 clamp, no two indexable pages competing for the same
+    # words, and a sitemap listing exactly the indexable pages.
+    Write-Host "Checking every page head..." -ForegroundColor Cyan
+    npm run apps:check-head
+    if ($LASTEXITCODE -ne 0) { Fail "A page head breaks the contract. Fix it or re-run with -SkipChecks." }
 }
 
 if ($WhatIf) {
