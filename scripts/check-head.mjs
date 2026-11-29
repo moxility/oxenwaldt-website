@@ -70,16 +70,17 @@ export const NO_H1_IN_MARKUP = {
 };
 
 /**
- * Indexable pages the sitemap deliberately does not list. astro.config.mjs
- * enumerates four page types per app (index, privacy, terms, support) plus the
- * extraLinks and the guide, so a fifth page type invented for one app reaches
- * no sitemap. That is how this one got missed, and it is why the rule is worth
- * keeping: the next such page fails here instead of quietly going unlisted.
+ * Indexable pages the sitemap deliberately does not list.
+ *
+ * Empty since 29 November 2026. /togaf10/togaf-attribution.html used to be
+ * here: astro.config.mjs enumerated four page types per app by hand, so a fifth
+ * type invented for one app reached no sitemap at all. The config now READS
+ * every indexable .html under public/<slug>/ instead of naming four, so the
+ * attribution page is listed and the next such page will be too. Measured: the
+ * derived set reproduced the hand-written one exactly and added only that page.
+ * Nothing is excused here any more.
  */
-export const SITEMAP_EXEMPT = {
-	'/togaf10/togaf-attribution.html':
-		'TOGAF licence attribution, present for compliance rather than for search; whether it belongs in the sitemap is one line for Magnus (bk-20261129-21eb9244)',
-};
+export const SITEMAP_EXEMPT = {};
 
 /**
  * Known over-length snippets, each a hand-authored file under public/ that the
