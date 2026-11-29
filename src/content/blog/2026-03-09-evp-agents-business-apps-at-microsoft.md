@@ -1,6 +1,6 @@
 ---
 title: 'EVP, Agents & Business Apps at Microsoft'
-description: 'It’s been great to see the excitement around today’s Copilot Cowork announcement. Over the past few weeks, I have been using Cowork in my own work, and it…'
+description: 'It’s been great to see the excitement around today’s Copilot Cowork announcement.'
 pubDate: 2026-03-09
 hidden: true
 ---

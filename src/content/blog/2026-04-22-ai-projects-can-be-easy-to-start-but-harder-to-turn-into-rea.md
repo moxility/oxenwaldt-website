@@ -1,6 +1,6 @@
 ---
 title: 'AI projects can be easy to start, but harder to turn into real business value. What works in practice? 🤔'
-description: 'AI projects can be easy to start, but harder to turn into real business value. What works in practice? 🤔 Hear it from Garret Kersten, Senior Solutions…'
+description: 'AI projects can be easy to start, but harder to turn into real business value.'
 pubDate: 2026-04-22
 heroImage: '/blog-images/ai-projects-can-be-easy-to-start-but-harder-to-turn-into-rea.png'
 short: true

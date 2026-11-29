@@ -1,6 +1,6 @@
 ---
 title: 'Anthropic just released its most capable model ever.'
-description: 'Anthropic just released its most capable model ever. The pricing tells you more than the benchmarks. Today: Claude Fable 5 — the first Mythos-class model made generally available. Same brain as Mythos…'
+description: 'Anthropic just released its most capable model ever. The pricing tells you more than the benchmarks.'
 pubDate: 2026-06-09
 heroImage: '/blog-images/anthropic-just-released-its-most-capable-model-ever.png'
 ---

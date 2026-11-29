@@ -1,6 +1,6 @@
 ---
 title: 'Food companies can''t afford to wait on AI.'
-description: 'Food companies can''t afford to wait on AI. Here''s why: - Margins are razor thin (2-6%) - Waste directly impacts profit - Traceability is mandatory - Consumer demands change weekly At Columbus, we''ve t…'
+description: 'Food companies can''t afford to wait on AI.'
 pubDate: 2026-01-12
 heroImage: '/blog-images/food-companies-can-t-afford-to-wait-on-ai.png'
 ---

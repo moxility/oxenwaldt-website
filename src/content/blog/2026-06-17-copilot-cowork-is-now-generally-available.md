@@ -1,6 +1,6 @@
 ---
 title: 'Copilot Cowork is now generally available.'
-description: 'Copilot Cowork is now generally available. This is more important than it may first appear. For the last two years, much of the enterprise AI discussion has focused on personal productivity: Can AI su…'
+description: 'Copilot Cowork is now generally available. This is more important than it may first appear.'
 pubDate: 2026-06-17
 heroImage: '/blog-images/copilot-cowork-is-now-generally-available.png'
 ---

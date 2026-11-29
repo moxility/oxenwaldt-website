@@ -1,6 +1,6 @@
 ---
 title: 'ChatGPT monitored Microsoft Teams chats'
-description: 'Use ChatGPT to automatically update your team chat messages for clarity. Use ChatGPT to update chat messages to boost clarity! As we continue to work remotely in the wake of…'
+description: 'Use ChatGPT to automatically update your team chat messages for clarity. Use ChatGPT to update chat messages to boost clarity!'
 pubDate: 2023-03-13
 ---
 Use ChatGPT to automatically update your team chat messages for clarity.

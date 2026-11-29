@@ -1,6 +1,6 @@
 ---
 title: 'Amazon Just Hijacked Your Customer JourneyAnd Youre Thanking'
-description: 'While you’re celebrating an easier shopping experience, Amazon quietly took control of your customer interactions, checkout processes, and valuable data…'
+description: 'Amazon Just Hijacked Your Customer Journey—And You’re Thanking Them Amazon’s new ‘Buy for Me’ feature lets customers shop directly from other brands’ websites without ever leaving the Amazon app.'
 pubDate: 2025-04-12
 ---
 

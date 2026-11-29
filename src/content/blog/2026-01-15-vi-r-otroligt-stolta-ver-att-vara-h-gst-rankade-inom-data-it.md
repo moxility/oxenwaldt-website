@@ -1,6 +1,6 @@
 ---
 title: '🏆 Vi är otroligt stolta över att vara högst rankade inom Data & IT'
-description: '🏆 Vi är otroligt stolta över att vara högst rankade inom Data & IT När det är medarbetarna själva som sätter betyget, då betyder det extra mycket. I CareerEyes ranking, helt utan jury och utan filtrer…'
+description: '🏆 Vi är otroligt stolta över att vara högst rankade inom Data & IT När det är medarbetarna själva som sätter betyget, då betyder det extra mycket.'
 pubDate: 2026-01-15
 heroImage: '/blog-images/vi-r-otroligt-stolta-ver-att-vara-h-gst-rankade-inom-data-it.png'
 ---

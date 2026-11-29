@@ -1,6 +1,6 @@
 ---
 title: 'Join me for a weekly breakdown of what truly matters in the AI for your business'
-description: 'Join me for a weekly breakdown of what truly matters in the AI for your business. Follow me to stay ahead of the curve and unlock insights that can…'
+description: 'Join me for a weekly breakdown of what truly matters in the AI for your business.'
 pubDate: 2025-09-30
 ---
 

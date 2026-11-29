@@ -1,6 +1,6 @@
 ---
 title: 'R.I.P LCS – long live PPAC'
-description: 'The recent Dynamics 365 FastTrack TechTalks topic was Power Platform Admin Center Integration with LCS. The integration has existed for some time, and development is being done…'
+description: 'The recent Dynamics 365 FastTrack TechTalks topic was Power Platform Admin Center Integration with LCS.'
 pubDate: 2023-02-07
 ---
 The recent Dynamics 365 FastTrack TechTalks topic was Power Platform Admin Center Integration with LCS. The integration has existed for some time, and development is being done. But the major takeaway is the future existence of admin tools within LCS to deploy and maintain Dynamics environments with the current One Dynamics Admin platform strategy. Not far into the session following statement was proclaimed.

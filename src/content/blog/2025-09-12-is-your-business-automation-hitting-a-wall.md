@@ -1,6 +1,6 @@
 ---
 title: 'Is your business automation hitting a wall'
-description: 'Is your business automation hitting a wall? You''ve optimized every process within Dynamics 365, M3, or your leading ERP—but what about the gaps between your…'
+description: 'Is your business automation hitting a wall?'
 pubDate: 2025-09-12
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: 'You can''t hire your way to AI success.'
-description: 'You can''t hire your way to AI success. Here''s why: - There aren''t enough data scientists - They''re expensive and leave - They don''t know your business - The bottleneck isn''t talent The real equation…'
+description: 'You can''t hire your way to AI success.'
 pubDate: 2026-01-22
 heroImage: '/blog-images/you-can-t-hire-your-way-to-ai-success.png'
 ---

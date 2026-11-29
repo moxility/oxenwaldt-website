@@ -1,6 +1,6 @@
 ---
 title: '🎨 The Polymath Renaissance ✨'
-description: 'Da Vinci painted masterpieces, dissected bodies, designed war machines, and studied the flow of water. He could do all of it because the boundaries between disciplines had…'
+description: '🎨 The Polymath Renaissance ✨ Da Vinci painted masterpieces, dissected bodies, designed war machines, and studied the flow of water.'
 pubDate: 2026-04-19
 heroImage: '/blog-images/the-polymath-renaissance.png'
 ---

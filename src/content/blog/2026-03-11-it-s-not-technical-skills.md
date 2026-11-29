@@ -1,6 +1,6 @@
 ---
 title: 'It''s not technical skills.'
-description: 'It''s not technical skills. It''s not an MBA. It''s not industry experience. It''s curiosity. They ask "what if" more than "why not." They experiment before they strategize. They learn by doing, not by re…'
+description: 'It''s not technical skills. It''s not an MBA. It''s not industry experience. It''s curiosity.'
 pubDate: 2026-03-11
 heroImage: '/blog-images/it-s-not-technical-skills.png'
 ---

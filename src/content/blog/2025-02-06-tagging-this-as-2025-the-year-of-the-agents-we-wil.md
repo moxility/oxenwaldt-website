@@ -1,6 +1,6 @@
 ---
 title: 'Tagging this as 2025 - The Year of the Agents'
-description: 'Tagging this as 2025 - The Year of the Agents. We will see more upgrades across the entire apps ecosystem. It''s cool that Microsoft''s GitHub is leading; I…'
+description: 'Tagging this as 2025 - The Year of the Agents. We will see more upgrades across the entire apps ecosystem.'
 pubDate: 2025-02-06
 ---
 

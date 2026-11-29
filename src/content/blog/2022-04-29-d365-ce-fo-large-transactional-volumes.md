@@ -1,6 +1,6 @@
 ---
 title: 'D365 CE + FO + Large transactional volumes'
-description: 'When integrating Dynamics 365 CE (Customer Engagement) Platform which is based on Microsoft Dataverse with D365 FO (Finance and Operations) we have a few options. The suggested…'
+description: 'When integrating Dynamics 365 CE (Customer Engagement) Platform which is based on Microsoft Dataverse with D365 FO (Finance and Operations) we have a few options.'
 pubDate: 2022-04-29
 ---
 When integrating Dynamics 365 CE (Customer Engagement) Platform which is based on Microsoft Dataverse with D365 FO (Finance and Operations) we have a few options.

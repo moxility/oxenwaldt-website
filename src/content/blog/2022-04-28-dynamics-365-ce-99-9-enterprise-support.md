@@ -1,6 +1,6 @@
 ---
 title: 'Dynamics 365 CE 99.9% Enterprise Support'
-description: 'As the title suggests, when dealing with D365 CE deployment projects, we expect it to fit organizational requirements to close to 99.9%. No I am not talking about the SLA from…'
+description: 'As the title suggests, when dealing with D365 CE deployment projects, we expect it to fit organizational requirements to close to 99.9%.'
 pubDate: 2022-04-28
 ---
 As the title suggests, when dealing with D365 CE deployment projects, we expect it to fit organizational requirements to close to 99.9%.

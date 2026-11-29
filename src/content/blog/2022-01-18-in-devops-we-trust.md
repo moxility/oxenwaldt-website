@@ -1,6 +1,6 @@
 ---
 title: 'In DevOps we trust'
-description: 'In DevOps we trust – to not become fools in love! Recently I was challenged as a solution architect to deliver a fairly large project with a fixed hard date for go live. The…'
+description: 'In DevOps we trust – to not become fools in love!'
 pubDate: 2022-01-18
 ---
 ## In DevOps we trust – to not become fools in love!

@@ -1,6 +1,6 @@
 ---
 title: 'Your digital colleague just got promoted.'
-description: 'Your digital colleague just got promoted. Last year: It answered questions. This year: It takes action. The evolution is real: 2023: "Here''s the report you asked for" 2024: "I noticed an anomaly and d…'
+description: 'Your digital colleague just got promoted. Last year: It answered questions. This year: It takes action.'
 pubDate: 2026-03-04
 heroImage: '/blog-images/your-digital-colleague-just-got-promoted.png'
 ---

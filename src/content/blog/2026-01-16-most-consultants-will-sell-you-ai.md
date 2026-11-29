@@ -1,6 +1,6 @@
 ---
 title: 'Most consultants will sell you AI.'
-description: 'Most consultants will sell you AI. Few will make it work. Here''s the difference: Strategy Consultants: - Great PowerPoints - No implementation experience - "Here''s what you should do" - Leave before r…'
+description: 'Most consultants will sell you AI. Few will make it work.'
 pubDate: 2026-01-16
 heroImage: '/blog-images/most-consultants-will-sell-you-ai.png'
 ---

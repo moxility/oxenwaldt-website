@@ -1,6 +1,6 @@
 ---
 title: 'Coding viagra for oldtimers'
-description: 'Over the years, I’ve developed a lot of programming skills through various projects and assignments. However, as time passed, some of these skills became less useful or outdated…'
+description: 'Over the years, I’ve developed a lot of programming skills through various projects and assignments.'
 pubDate: 2023-02-25
 ---
 Over the years, I’ve developed a lot of programming skills through various projects and assignments. However, as time passed, some of these skills became less useful or outdated, and I found myself struggling to find new and exciting ways to stay engaged with coding.

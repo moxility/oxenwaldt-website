@@ -1,6 +1,6 @@
 ---
 title: 'How Elon’s war with OpenAI became Anthropic’s biggest data center.'
-description: 'How Elon’s war with OpenAI became Anthropic’s biggest data center. Your AI provider went down again this week, didn’t it? Look at the chart — Anthropic over the last 30 days, pulled directly from its…'
+description: 'How Elon’s war with OpenAI became Anthropic’s biggest data center. Your AI provider went down again this week, didn’t it?'
 pubDate: 2026-05-06
 heroImage: '/blog-images/how-elon-s-war-with-openai-became-anthropic-s-biggest-data-c.png'
 ---

@@ -1,6 +1,6 @@
 ---
 title: 'When excitement and burnout live in the same person.'
-description: 'When excitement and burnout live in the same person. Magnus Oxenwaldt sits down with Paulina Modlitba, for a conversation about the human side of AI. 💬 The…'
+description: 'When excitement and burnout live in the same person.'
 pubDate: 2026-04-23
 heroImage: '/blog-images/when-excitement-and-burnout-live-in-the-same-person.png'
 short: true

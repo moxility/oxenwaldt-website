@@ -1,6 +1,6 @@
 ---
 title: 'AI won''t replace your job.'
-description: 'AI won''t replace your job. Someone using AI will. The future of work reality: What''s changing: - Every role gets AI augmentation - Skills > Titles - Continuous learning = survival - Hybrid human-AI wo…'
+description: 'AI won''t replace your job. Someone using AI will.'
 pubDate: 2026-03-02
 heroImage: '/blog-images/ai-won-t-replace-your-job.png'
 ---

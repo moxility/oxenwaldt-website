@@ -1,6 +1,6 @@
 ---
 title: 'Investor, entrepreneur & bestselling author'
-description: 'I60 PEOPLE’S WORK, DONE DAILY BY AI I recently had a fascinating conversation with Magnus Oxenwaldt Columbus about how AI - especially agentic AI - is…'
+description: 'I60 PEOPLE’S WORK, DONE DAILY BY AI I recently had a fascinating conversation with Magnus Oxenwaldt (Columbus) about how AI - especially agentic AI - is actually being used in practice, not in slides.'
 pubDate: 2025-12-15
 heroImage: '/blog-images/investor-entrepreneur-bestselling-author.png'
 hidden: true

@@ -1,6 +1,6 @@
 ---
 title: '🥇 We are proud to have earned the AI Platform on Microsoft Azure Specialization, with outstanding results. A recognition'
-description: '🥇 We are proud to have earned the AI Platform on Microsoft Azure Specialization, with outstanding results. A recognition that validates our deep expertise in designing, building, and delivering produc…'
+description: '🥇 We are proud to have earned the AI Platform on Microsoft Azure Specialization, with outstanding results.'
 pubDate: 2026-01-19
 heroImage: '/blog-images/we-are-proud-to-have-earned-the-ai-platform-on-microsoft-azu.png'
 ---

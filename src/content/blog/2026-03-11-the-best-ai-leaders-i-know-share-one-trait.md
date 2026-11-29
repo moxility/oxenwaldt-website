@@ -1,6 +1,6 @@
 ---
 title: 'The best AI leaders I know share one trait.'
-description: 'The best AI leaders I know share one trait. It''s not technical skills. It''s not an MBA. It''s not industry experience. It''s curiosity. They ask "what if" more than "why not." They experiment before the…'
+description: 'The best AI leaders I know share one trait. It''s not technical skills. It''s not an MBA. It''s not industry experience. It''s curiosity.'
 pubDate: 2026-03-11
 heroImage: '/blog-images/the-best-ai-leaders-i-know-share-one-trait.png'
 ---

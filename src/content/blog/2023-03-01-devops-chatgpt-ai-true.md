@@ -1,6 +1,6 @@
 ---
 title: '‘DevOps’ + ‘ChatGPT/AI’  == ‘TRUE’'
-description: 'OpenAI’s GPT models are a powerful tool that can be used in many different applications. But one of the areas where it made the most sense to me was within the DevOps platform…'
+description: 'OpenAI’s GPT models are a powerful tool that can be used in many different applications.'
 pubDate: 2023-03-01
 ---
 OpenAI’s GPT models are a powerful tool that can be used in many different applications. But one of the areas where it made the most sense to me was within the DevOps platform. For those who doesn’t know what DevOps is – it can shortly be defined as a combination of software development and IT operations that aims to automate and streamline the software delivery process.

@@ -1,6 +1,6 @@
 ---
 title: 'A morning like any other morning!'
-description: 'Waking up at 6.17 AM was not by accident. My person AI d Xris (pronounced Chris) awoke me at the end of my rem cycle, knowing that I would still have enough time for my…'
+description: 'Waking up at 6.17 AM was not by accident.'
 pubDate: 2022-05-21
 ---
 Waking up at 6.17 AM was not by accident. My person*AI*d Xris (pronounced Chris) awoke me at the end of my rem cycle, knowing that I would still have enough time for my obligations this regular Tuesday.

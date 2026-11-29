@@ -1,6 +1,6 @@
 ---
 title: 'When AI makes us more human, and people partner with AI!'
-description: 'When AI makes us more human, and people partner with AI! Listen to Paulina - she is truly a full-stack expert in AI, from data bits to humans. --- When excitement and burnout live in the same person…'
+description: 'When AI makes us more human, and people partner with AI!'
 pubDate: 2026-04-23
 heroImage: '/blog-images/when-ai-makes-us-more-human-and-people-partner-with-ai.png'
 ---

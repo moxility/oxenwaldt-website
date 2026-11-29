@@ -1,6 +1,6 @@
 ---
 title: 'Few will make it work.'
-description: 'Few will make it work. Here''s the difference: Strategy Consultants: - Great PowerPoints - No implementation experience - "Here''s what you should do" - Leave before results Technology Vendors: - Push t…'
+description: 'Few will make it work.'
 pubDate: 2026-01-16
 heroImage: '/blog-images/few-will-make-it-work.png'
 ---

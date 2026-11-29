@@ -1,6 +1,6 @@
 ---
 title: 'One customer journey – One Solution – Thousands of connectors.'
-description: 'Most Connectors win! Microsoft announced recently that they surpassed 1000 connectors. This might not mean much to many, but successful digital transformation projects are…'
+description: 'Most Connectors win! Microsoft announced recently that they surpassed 1000 connectors.'
 pubDate: 2023-02-03
 ---
 **Most Connectors win!**

@@ -1,6 +1,6 @@
 ---
 title: 'Your Store Just Became Invisible to 700M Shoppers'
-description: 'Today marks the biggest shift in retail since e-commerce began. What used to be UX problems are now protocol problems. ⚡ Agents parse data, not pretty pages…'
+description: '🚨 Your Store Just Became Invisible to 700M Shoppers Today marks the biggest shift in retail since e-commerce began.'
 pubDate: 2025-09-29
 ---
 
