@@ -136,9 +136,20 @@ export function fragmentProblems(page, lookupIds) {
  * page: each row is a URL a named external system actually declares. Only add
  * a row you have seen declared, and name where it was declared.
  *
- * This list is only as complete as what the declaring owner has told us. The
- * question "does any other declared URL carry a fragment we never built?" is
- * open with moxapps, whose app-content.mjs holds the declarations.
+ * That open question is now CLOSED, and the list is complete rather than
+ * merely unfalsified. It used to say this list was only as complete as what the
+ * declaring owner had told us, and that "does any other declared URL carry a
+ * fragment we never built?" was open with moxapps. They answered it on 29
+ * November 2026: #delete-account is the ONLY fragment-bearing URL they declare
+ * anywhere. They read every remote branch of 15 app repositories and found the
+ * three rows below, then read every URL field of their 10 App Store apps and
+ * found none. The declarations live in each app's own repository (for example
+ * app-togaf10 origin/main marketing/play/data-safety.md), not under the moxapps
+ * root, which is why they could not be enumerated from this side.
+ *
+ * Complete AS OF THAT DATE. It stops being complete the moment they declare a
+ * new fragment URL, so the rule above still stands: add a row only when you
+ * have seen it declared, and name where.
  */
 export const EXTERNAL_CONTRACTS = [
 	// Google Play "Data safety" -> account deletion URL, a mandatory App content
