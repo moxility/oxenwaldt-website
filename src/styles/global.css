@@ -196,3 +196,28 @@ hr {
 	clip-path: inset(50%);
 	white-space: nowrap;
 }
+
+/* WCAG 2.4.1 Bypass Blocks, a Level A requirement this site failed on all 199
+   pages until 29 November 2026. Every page puts the wordmark and nine header
+   links before its own content, so reaching the content by keyboard cost nine
+   tabs on every page of the site.
+
+   .sr-only above cannot be reused for this. It has no :focus escape, so a skip
+   link wearing it would stay invisible at the one moment someone needed to see
+   it. This moves off-screen vertically instead and comes back on focus. */
+.skip-link {
+	position: absolute;
+	top: -3rem;
+	left: 0.5rem;
+	z-index: 100;
+	padding: 0.55rem 1rem;
+	border-radius: 0 0 4px 4px;
+	background: var(--ink);
+	color: var(--cream);
+	font-size: 0.95rem;
+	text-decoration: none;
+}
+
+.skip-link:focus {
+	top: 0;
+}

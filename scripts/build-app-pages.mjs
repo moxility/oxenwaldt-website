@@ -137,7 +137,8 @@ function head(app, { title: fullTitle, description: fullDescription, pageUrl, js
 	}
 <style>${css(app)}${extraCss}</style>
 </head>
-<body>`;
+<body>
+<a class="skip-link" href="#content">Skip to content</a>`;
 }
 
 function css(app) {
@@ -153,6 +154,11 @@ function css(app) {
     --card: rgba(234,240,250,0.045);
   }
   * { box-sizing: border-box; }
+  /* WCAG 2.4.1 Bypass Blocks: these pages open with a brand link and up to six
+     nav links, so give a keyboard a way past them. Same contract as .skip-link
+     in src/styles/global.css, in this file's palette. */
+  .skip-link { position: absolute; top: -3rem; left: .5rem; z-index: 100; padding: .55rem 1rem; border-radius: 0 0 4px 4px; background: var(--text); color: var(--bg); font-size: .95rem; text-decoration: none; }
+  .skip-link:focus { top: 0; }
   html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
   body {
     margin: 0; background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.65;
@@ -531,6 +537,7 @@ function landing(app) {
 	return `${head(app, { title: `${app.name} — ${app.tagline}`, description, pageUrl: url, jsonld: landingJsonLd(app, url, description) })}
 ${siteHeader(app, 'overview')}
 
+<main id="content">
 <div class="hero">
   <div class="wrap">
     <div class="hero-grid">
@@ -673,6 +680,7 @@ ${siblingBlock(app)}
     </div>
   </div>
 </section>
+</main>
 ${siteFooter(app)}
 `;
 }
@@ -701,13 +709,13 @@ function docShell(app, { current, title, heading, body }) {
 	// of the snippet on what the app actually is.
 	return `${head(app, { title, description: `${heading} for ${app.name}. ${legalTagline(app, current)}`, pageUrl: url })}
 ${siteHeader(app, current)}
-<div class="doc">
+<main id="content" class="doc">
   <div class="wrap narrow">
     <h1>${esc(heading)}</h1>
     <p class="updated">${esc(app.name)} &middot; Last updated ${updated}</p>
 ${body}
   </div>
-</div>
+</main>
 ${siteFooter(app)}
 `;
 }
@@ -1064,7 +1072,7 @@ function supportBody(app) {
 	parts.push(`<div class="callout"><p><strong>Email <a href="mailto:${OWNER.email}?subject=${encodeURIComponent(`${app.name} support`)}">${OWNER.email}</a></strong> and you will get a reply from a person, usually within two working days. There is no ticket system and no bot.</p></div>`);
 
 	parts.push(`<h2>Status</h2>
-<p>${esc(app.name)} ${app.version ? `version ${esc(app.version)} ` : ''}is currently <strong>${esc(state.label.toLowerCase())}</strong>.${url ? ` The App Store listing is <a href="${url}">here</a>.` : ''}</p>`);
+<p>${esc(app.name)} ${app.version ? `version ${esc(app.version)} ` : ''}is currently <strong>${esc(state.label.toLowerCase())}</strong>.${url ? ` See the <a href="${url}">App Store listing</a>.` : ''}</p>`);
 
 	parts.push(`<h2>What to include</h2>
 <p>To get to an answer in one round trip rather than three, include:</p>

@@ -30,6 +30,11 @@
     --card: rgba(234,240,250,0.045);
   }
   * { box-sizing: border-box; }
+  /* WCAG 2.4.1 Bypass Blocks: these pages open with a brand link and up to six
+     nav links, so give a keyboard a way past them. Same contract as .skip-link
+     in src/styles/global.css, in this file's palette. */
+  .skip-link { position: absolute; top: -3rem; left: .5rem; z-index: 100; padding: .55rem 1rem; border-radius: 0 0 4px 4px; background: var(--text); color: var(--bg); font-size: .95rem; text-decoration: none; }
+  .skip-link:focus { top: 0; }
   html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
   body {
     margin: 0; background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.65;
@@ -171,6 +176,7 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#content">Skip to content</a>
 
 <header class="site">
   <div class="wrap">
@@ -187,7 +193,7 @@
     </nav>
   </div>
 </header>
-<div class="doc">
+<main id="content" class="doc">
   <div class="wrap narrow">
     <h1>Terms of Use</h1>
     <p class="updated">Architect Simulator &middot; Last updated 2026-11-16</p>
@@ -225,7 +231,7 @@
 <h2>Contact</h2>
 <p><a href="mailto:magnus@oxenwaldt.com">magnus@oxenwaldt.com</a></p>
   </div>
-</div>
+</main>
 
 <footer class="site">
   <div class="wrap">
