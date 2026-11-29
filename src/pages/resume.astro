@@ -4,6 +4,7 @@ import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { SITE_TITLE } from '../consts';
 import resume from '../data/resume.json';
+import { thumb } from '../data/images.mjs';
 
 const pageTitle = `Resume | ${SITE_TITLE}`;
 const pageDescription = 'Executive resume for Magnus Oxenwaldt, business and AI transformation executive, frontier advisor and VP Group AI at Columbus Global.';
@@ -31,7 +32,7 @@ const meetingHref = `mailto:${resume.person.email}?subject=${encodeURIComponent(
 						</p>
 					</div>
 					<div class="portrait-frame">
-						<img class="portrait" src={resume.person.portrait} alt="Magnus Oxenwaldt" width="1036" height="1087" />
+						<img class="portrait" src={thumb(resume.person.portrait)} alt="Magnus Oxenwaldt" width="400" height="400" />
 					</div>
 				</div>
 				<div class="downloads" aria-label="Resume downloads">

@@ -33,6 +33,13 @@ mkdirSync(out, { recursive: true });
 // Everything referenced by a page as a small photograph: the fixed ones, plus
 // every speaking event's heroImage, which lives in the content collection.
 const fixed = [
+	// Added 29 November 2026. The resume page served this at its full 1164 KB,
+	// which was 97 per cent of that page's critical weight, because this list is
+	// hand-written and the portrait was added to resume.json after it. The frame
+	// is 11.5rem, SMALLER than the 12rem box /about/ already covers with a 400w
+	// derivative, so 400w is the site's existing answer for this size rather than
+	// a new decision.
+	'/images/magnus_portrait_20251210_171536.png',
 	'/images/magnus_portrait_casual.png',
 	'/images/magnus-oxenwaldt-2024-columbus.jpg',
 	'/images/future_bytes_cover.jpg',
