@@ -18,6 +18,9 @@
 <meta name="twitter:image" content="https://www.oxenwaldt.com/og/apps/aiact.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <style>
+/* WCAG 2.4.1 Bypass Blocks. Matches .skip-link in src/styles/global.css. */
+.skip-link { position: absolute; top: -3rem; left: .5rem; z-index: 100; padding: .55rem 1rem; border-radius: 0 0 4px 4px; background: #0f1f3a; color: #fff; font-size: 15px; text-decoration: none; }
+.skip-link:focus { top: 0; }
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; color: #0f172a; line-height: 1.6; }
   h1 { font-size: 28px; margin-bottom: 0; }
   h2 { font-size: 20px; margin-top: 32px; color: #1e40af; }
@@ -27,9 +30,11 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#content">Skip to content</a>
 
 <p style="font-size:14px;color:#64748b;margin-bottom:28px"><a href="/aiact/index.html">EU AI Act Navigator</a> &middot; <a href="/aiact/act.html">The Act</a> &middot; <a href="/aiact/app/">Web app</a> &middot; <a href="/aiact/terms.html">Terms</a> &middot; <a href="/aiact/support.html">Support</a></p>
 
+<main id="content">
 <h1>Privacy Policy</h1>
 <p class="last">EU AI Act Navigator &middot; Last updated 2026-11-21</p>
 
@@ -104,5 +109,6 @@ passphrase in a password manager, and export your registry regularly.
 <h2>Contact</h2>
 <p>Questions about privacy or this policy: <a href="mailto:magnus@oxenwaldt.com">magnus@oxenwaldt.com</a></p>
 
+</main>
 </body>
 </html>

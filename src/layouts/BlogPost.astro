@@ -107,7 +107,7 @@ const slug = (Astro.params as any).slug ?? '';
 
 	<body>
 		<Header />
-		<main>
+		<main id="content">
 			<article>
 				<div class="hero-image">
 					{heroImage && <Image width={1020} height={510} src={heroImage} alt="" />}

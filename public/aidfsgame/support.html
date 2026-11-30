@@ -30,6 +30,11 @@
     --card: rgba(234,240,250,0.045);
   }
   * { box-sizing: border-box; }
+  /* WCAG 2.4.1 Bypass Blocks: these pages open with a brand link and up to six
+     nav links, so give a keyboard a way past them. Same contract as .skip-link
+     in src/styles/global.css, in this file's palette. */
+  .skip-link { position: absolute; top: -3rem; left: .5rem; z-index: 100; padding: .55rem 1rem; border-radius: 0 0 4px 4px; background: var(--text); color: var(--bg); font-size: .95rem; text-decoration: none; }
+  .skip-link:focus { top: 0; }
   html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
   body {
     margin: 0; background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.65;
@@ -171,6 +176,7 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#content">Skip to content</a>
 
 <header class="site">
   <div class="wrap">
@@ -189,13 +195,13 @@
     </nav>
   </div>
 </header>
-<div class="doc">
+<main id="content" class="doc">
   <div class="wrap narrow">
     <h1>Support</h1>
-    <p class="updated">AI Don't Fix Stupidity — the Game &middot; Last updated 2026-09-28</p>
+    <p class="updated">AI Don't Fix Stupidity — the Game &middot; Last updated 2026-11-29</p>
 <div class="callout"><p><strong>Email <a href="mailto:magnus@oxenwaldt.com?subject=AI%20Don't%20Fix%20Stupidity%20%E2%80%94%20the%20Game%20support">magnus@oxenwaldt.com</a></strong> and you will get a reply from a person, usually within two working days. There is no ticket system and no bot.</p></div>
 <h2>Status</h2>
-<p>AI Don't Fix Stupidity — the Game version 1.0.2 is currently <strong>on the app store</strong>. The App Store listing is <a href="https://apps.apple.com/app/id6796604437">here</a>.</p>
+<p>AI Don't Fix Stupidity — the Game version 1.0.2 is currently <strong>on the app store</strong>. See the <a href="https://apps.apple.com/app/id6796604437">App Store listing</a>.</p>
 <h2>What to include</h2>
 <p>To get to an answer in one round trip rather than three, include:</p>
 <ul>
@@ -218,7 +224,7 @@
 <h2>Contact</h2>
 <p><a href="mailto:magnus@oxenwaldt.com">magnus@oxenwaldt.com</a> &middot; <a href="https://www.linkedin.com/in/magnusoxenwaldt">LinkedIn</a> &middot; <a href="https://www.oxenwaldt.com">oxenwaldt.com</a></p>
   </div>
-</div>
+</main>
 
 <footer class="site">
   <div class="wrap">

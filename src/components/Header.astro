@@ -3,6 +3,15 @@ import { SITE_TITLE } from '../consts';
 import HeaderLink from './HeaderLink.astro';
 ---
 
+<!--
+	The skip link must be the first focusable thing in the document, which is why
+	it lives here rather than in each page: every page renders this component
+	before its own content, so no page can forget it. Styled by .skip-link in
+	global.css - off-screen until a keyboard focuses it. Its target is the
+	id="content" on each page's main element.
+-->
+<a class="skip-link" href="#content">Skip to content</a>
+
 <header>
 	<nav>
 		<h2><a href="/" class="site-logo"><span class="logo-mark">MO</span><span class="logo-text">{SITE_TITLE}</span></a></h2>

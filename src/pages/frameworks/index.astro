@@ -28,7 +28,7 @@ const firstSentence = (s: string) => (s.match(/^.*?[.!?](\s|$)/)?.[0] ?? s).trim
 				<p class="lede">Every framework from <em>AI Don't Fix Stupidity</em> and <em>AI Don't Make You Smarter</em>, one page each. Use them, adapt them, and cite them.</p>
 			</div>
 		</section>
-		<main class="fw-main">
+		<main id="content" class="fw-main">
 			{lead && (
 				<a class="lead" href={`/frameworks/${lead.slug}/`}>
 					<span class="label">Start here</span>

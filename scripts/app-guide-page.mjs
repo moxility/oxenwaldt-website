@@ -216,6 +216,7 @@ export function guidePage({ app, guide, OWNER, shell }) {
 		extraCss: guideCss(),
 	})}
 ${siteHeader(app, 'guide')}
+<main id="content">
 <article class="doc guide">
   <div class="wrap narrow">
     <span class="eyebrow"><span class="dot"></span>${esc(guide.eyebrow ?? 'Free reference')}</span>
@@ -278,6 +279,7 @@ ${
     </div>
   </div>
 </article>
+</main>
 ${siteFooter(app)}
 `;
 }

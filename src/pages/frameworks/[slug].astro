@@ -37,7 +37,7 @@ const jsonLd = {
 	</head>
 	<body>
 		<Header />
-		<main class="fw">
+		<main id="content" class="fw">
 			<p class="crumb"><a href="/frameworks">Frameworks</a> · <em>{sources.map((b: typeof book) => b.title).join(' and ')}</em></p>
 			<h1>{f.name}</h1>
 			{f.aka && <p class="aka">Also called {f.aka}</p>}
