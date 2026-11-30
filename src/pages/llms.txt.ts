@@ -9,10 +9,11 @@ import { byEpisodeNumber, byNewest, byNewestEvent } from '../data/posts.mjs';
 
 // The canonical executive resume, which also drives /resume and the downloads.
 // This file is the index an AI crawler reads about him, and until now it carried
-// none of it: zero clients, zero scale figures, none of the three leadership
-// facts, and no link to /resume at all even though the sitemap lists it.
+// none of it: none of the three leadership facts and no link to /resume at all,
+// even though the sitemap lists it. Client names stay on /resume only (Magnus,
+// 30 November 2026, LA-322: "keep customers only on resume").
 import resume from '../data/resume.json';
-import { agenticFramework, centreOfExcellence, clientEvidence, hybridOrganisation } from '../data/positioning.mjs';
+import { agenticFramework, centreOfExcellence, hybridOrganisation } from '../data/positioning.mjs';
 
 // Read from the published manifest rather than retyping the filenames, so a
 // link here cannot outlive the file it points at. scripts/check-resume-downloads.mjs
@@ -64,14 +65,6 @@ export const GET: APIRoute = async () => {
 		lines.push(`- Download: ${SITE_URL}/resume/${name}`);
 	}
 	lines.push(`- ${resume.profile}`);
-	lines.push('');
-	const clients = clientEvidence(resume);
-	lines.push(`## Selected client work (${clients.length})`);
-	lines.push('- Named engagements with the scale at which each operates, as published on the resume page.');
-	for (const c of clients) {
-		const engagement = resume.engagements.find((e) => e.client === c.client);
-		lines.push(`- ${c.client} — ${c.descriptor} · ${c.scale} — ${c.role}, ${c.period}. ${engagement?.description ?? ''}`);
-	}
 	lines.push('');
 	lines.push(`## Books (${BOOKS.length})`);
 	for (const b of BOOKS) {

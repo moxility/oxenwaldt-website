@@ -1,29 +1,30 @@
 /**
- * Verifies the two front-door pages actually serve the positioning facts the
- * canonical resume carries, by reading what a reader is served rather than
- * trusting that a page imports the right module.
+ * Verifies the two front-door pages and llms.txt serve the positioning facts the
+ * canonical resume carries, AND that they do not name his clients, by reading
+ * what a reader is served rather than trusting that a page imports the right
+ * module.
  *
- * Exists because the instruction drifted silently for three weeks. Magnus asked
- * on 18 November 2026 for his combined operating model to be visible - the
- * quantified client delivery, the internal group leadership, moxGPT as the
- * AI-native system he runs, and Future Bytes - and for the same canonical
- * content to drive both the downloadable resume and the website. Measured on
- * 28 November 2026 against dist built from main da07de5, TWELVE of fourteen
- * wordings were zero on both the homepage and the about page and present on the
- * resume page. Nothing failed; nothing was watching.
+ * Two instructions of his, both enforced here:
  *
- * The contract is derived from src/data/resume.json, not typed here: add an
- * engagement to the canonical source and this check starts requiring it on both
- * pages. A hand-written list would have to be remembered, which is the failure
- * mode this check exists to replace.
+ * 1. 18 November 2026: make the combined operating model visible - internal
+ *    group leadership, moxGPT as the AI-native system he runs, Future Bytes - and
+ *    let the same canonical content drive both the downloadable resume and the
+ *    website. Measured on 28 November 2026, the leadership and moxGPT wordings
+ *    were zero on the homepage and the about page and present only on /resume.
+ *
+ * 2. 30 November 2026, LA-322: "keep customers only on resume". The named
+ *    engagements and their scale figures stay on /resume and the downloads, and
+ *    must not appear on the homepage, the about page or llms.txt.
+ *
+ * Both lists are derived from src/data/resume.json, not typed here: add an
+ * engagement to the canonical source and this check starts keeping it off the
+ * front door too.
  *
  *   npm run apps:check-positioning
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-
-import { clientEvidence } from '../src/data/positioning.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.join(HERE, '..', 'dist');
@@ -36,10 +37,9 @@ export const FRONT_DOOR = [
 ];
 
 /**
- * The index an AI crawler reads instead of the pages. It carried none of this
- * either, and it did not even link /resume - the richest page about him, and one
- * the sitemap does list. "Research me Magnus Oxenwaldt" is increasingly asked of
- * a model rather than typed into a search box, so this file is a front door too.
+ * The index an AI crawler reads instead of the pages. "Research me Magnus
+ * Oxenwaldt" is increasingly asked of a model rather than typed into a search
+ * box, so this file is a front door too: same facts, same client rule.
  */
 export const AGENT_SURFACES = [{ label: 'llms.txt', url: '/llms.txt' }];
 
@@ -49,8 +49,8 @@ export const AGENT_LINKS = [
 ];
 
 /**
- * The wordings that carry his instruction. Each names the item it serves, so a
- * failure says which of the four things he asked for has gone missing rather
+ * The wordings that carry his 18 November instruction. Each names the item it
+ * serves, so a failure says which thing he asked for has gone missing rather
  * than only which string vanished.
  */
 export const REQUIRED_WORDINGS = [
@@ -65,10 +65,9 @@ export const REQUIRED_WORDINGS = [
 
 /**
  * What a reader is served, not what the markup says. Style and script bodies go
- * first - a selector named .client-work must never satisfy a claim about client
- * work - then tags become spaces, so a phrase only counts when it is contiguous
+ * first, then tags become spaces, so a phrase only counts when it is contiguous
  * readable text. Entities are decoded because "Bang & Olufsen" is served as
- * "Bang &#38; Olufsen" and a byte comparison would call a correct page broken.
+ * "Bang &#38; Olufsen" and a byte comparison would miss it.
  */
 export function readableText(html) {
 	return html
@@ -90,21 +89,34 @@ export function readableText(html) {
 }
 
 /**
- * Build the contract from the canonical source: the fixed wordings, plus every
- * named client and one of its scale figures, so "named the clients" and "named
- * them with their scale" are separate claims and both are checked.
+ * The name a reader would recognise: "Bang & Olufsen" whole, otherwise the
+ * first word ("Felleskjøpet Agri" -> "Felleskjøpet", "BAMA Gruppen" -> "BAMA"),
+ * so the short form a page would actually print is caught too.
  */
-export function contractFor(resume) {
-	const rows = [...REQUIRED_WORDINGS];
-	for (const client of clientEvidence(resume)) {
-		rows.push({ item: `the client ${client.client}`, needle: client.client });
-		rows.push({ item: `${client.client}'s scale`, needle: client.figures[0] });
-	}
-	return rows;
+export function clientNeedle(name) {
+	return name.includes('&') ? name : name.split(/\s+/)[0];
 }
 
-export function pageProblems(text, contract) {
-	return contract.filter((row) => !text.includes(row.needle)).map((row) => `${row.item}: no "${row.needle}"`);
+/** Client names derived from the canonical engagements, never from a typed list. */
+export function forbiddenFor(resume) {
+	return (resume?.engagements ?? []).map((e) => ({
+		item: `the client ${e.client} (customers stay on /resume)`,
+		needle: clientNeedle(e.client),
+	}));
+}
+
+/** A whole-word test: "Stena" must not match inside "Stenaline-free" or "Stenography". */
+function containsWord(text, needle) {
+	const escaped = needle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+	return new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`, 'u').test(text);
+}
+
+export function missing(text, contract) {
+	return contract.filter((row) => !text.includes(row.needle)).map((row) => `missing ${row.item}: no "${row.needle}"`);
+}
+
+export function present(text, forbidden) {
+	return forbidden.filter((row) => containsWord(text, row.needle)).map((row) => `names ${row.item}: "${row.needle}"`);
 }
 
 /** Resolve a root-relative URL path to the dist file a request would serve. */
@@ -118,100 +130,47 @@ function resolvePage(urlPath) {
 	return null;
 }
 
-/**
- * Prove the check can fail before believing that it passed. Six controls, one
- * for each way this could go quietly wrong.
- */
+/** Prove the check can fail, in both directions, before believing it passed. */
 function positiveControls() {
 	const failures = [];
-	const contract = [
-		{ item: 'a required wording', needle: 'moxGPT' },
-		{ item: 'a named client', needle: 'Bang & Olufsen' },
-	];
+	const contract = [{ item: 'a required wording', needle: 'moxGPT' }];
+	const forbidden = forbiddenFor({
+		engagements: [{ client: 'Bang & Olufsen' }, { client: 'Felleskjøpet Agri' }, { client: 'Stena' }],
+	});
+	const problems = (html) => {
+		const text = readableText(html);
+		return [...missing(text, contract), ...present(text, forbidden)];
+	};
 
 	const cases = [
-		{
-			what: 'a page missing a required wording',
-			html: '<p>Bang &#38; Olufsen</p>',
-			expect: 1,
-		},
-		{
-			what: 'a page missing a named client',
-			html: '<p>moxGPT</p>',
-			expect: 1,
-		},
-		{
-			what: 'a wording that appears only inside a <style> block',
-			html: '<style>.moxGPT { color: red }</style><p>Bang &#38; Olufsen</p>',
-			expect: 1,
-		},
-		{
-			// Tags become spaces, so words separated by inline markup still read as
-			// one phrase. That is deliberate: an <em> between two words of a claim
-			// must not make the claim invisible to this check.
-			what: 'a phrase whose words are split by an inline element (must be accepted)',
-			html: '<p>moxGPT and Bang <em>&#38;</em> Olufsen</p>',
-			expect: 0,
-		},
-		{
-			// The other side of the same rule, and the reason it is safe: markup
-			// inside a WORD does break it, because "mox GPT" is not the name.
-			what: 'a name broken mid-word by markup',
-			html: '<p>mox<em>GPT</em> and Bang &#38; Olufsen</p>',
-			expect: 1,
-		},
-		{
-			what: 'an ampersand served as an HTML entity (must be accepted)',
-			html: '<p>moxGPT and Bang &#38; Olufsen</p>',
-			expect: 0,
-		},
-		{
-			what: 'an ampersand served as &amp; (must be accepted)',
-			html: '<p>moxGPT and Bang &amp; Olufsen</p>',
-			expect: 0,
-		},
+		{ what: 'a page missing a required wording', html: '<p>nothing here</p>', expect: 1 },
+		{ what: 'a wording that appears only inside a <style> block', html: '<style>.moxGPT{}</style>', expect: 1 },
+		{ what: 'a name broken mid-word by markup', html: '<p>mox<em>GPT</em></p>', expect: 1 },
+		{ what: 'a clean page (must be accepted)', html: '<p>I built moxGPT.</p>', expect: 0 },
+		{ what: 'a client named as an HTML entity', html: '<p>moxGPT for Bang &#38; Olufsen</p>', expect: 1 },
+		{ what: 'a client named by its short form', html: '<p>moxGPT at Felleskjøpet</p>', expect: 1 },
+		{ what: 'two clients named', html: '<p>moxGPT, Stena and Bang &amp; Olufsen</p>', expect: 2 },
+		{ what: 'a client name only inside a longer word (must be accepted)', html: '<p>moxGPT and stenography, Stenaline</p>', expect: 0 },
+		{ what: 'a client name only inside a <script> body (must be accepted)', html: '<p>moxGPT</p><script>"Stena"</script>', expect: 0 },
 	];
-
 	for (const c of cases) {
-		const problems = pageProblems(readableText(c.html), contract);
-		if (problems.length !== c.expect) {
-			failures.push(`control expected ${c.expect} problem(s) from ${c.what}, got ${problems.length}`);
-		} else {
-			console.log(`  control ${c.expect ? 'rejected' : 'accepted'} ${c.what}`);
-		}
+		const got = problems(c.html).length;
+		if (got !== c.expect) failures.push(`control expected ${c.expect} problem(s) from ${c.what}, got ${got}`);
+		else console.log(`  control ${c.expect ? 'rejected' : 'accepted'} ${c.what}`);
 	}
 
-	// The contract must come from the canonical source, so a resume with no
-	// engagements must produce a contract that checks no clients - and one with a
-	// figure-first scale must refuse rather than print half a sentence as a
-	// statistic.
 	const linkCases = [
-		{ what: 'an agent index that does not link the resume page', text: 'moxGPT and clients', expect: 1 },
-		{ what: 'an agent index that links it', text: 'see https://www.oxenwaldt.com/resume/ for more', expect: 0 },
+		{ what: 'an agent index that does not link the resume page', text: 'moxGPT', expect: 1 },
+		{ what: 'an agent index that links it', text: 'see https://www.oxenwaldt.com/resume/', expect: 0 },
 	];
 	for (const c of linkCases) {
-		const problems = pageProblems(readableText(c.text), AGENT_LINKS);
-		if (problems.length !== c.expect) {
-			failures.push(`control expected ${c.expect} problem(s) from ${c.what}, got ${problems.length}`);
-		} else {
-			console.log(`  control ${c.expect ? 'rejected' : 'accepted'} ${c.what}`);
-		}
+		const got = missing(readableText(c.text), AGENT_LINKS).length;
+		if (got !== c.expect) failures.push(`control expected ${c.expect} problem(s) from ${c.what}, got ${got}`);
+		else console.log(`  control ${c.expect ? 'rejected' : 'accepted'} ${c.what}`);
 	}
 
-	if (contractFor({ engagements: [] }).length !== REQUIRED_WORDINGS.length) {
-		failures.push('control: an empty engagements list still produced client rows');
-	} else {
-		console.log('  control derived the client rows from the canonical source, not from a fixed list');
-	}
-
-	let threw = false;
-	try {
-		contractFor({ engagements: [{ client: 'Control', scale: '4,435 employees · a group' }] });
-	} catch {
-		threw = true;
-	}
-	if (!threw) failures.push('control: a figure-first scale was accepted');
-	else console.log('  control rejected a scale that leads with a figure instead of a descriptor');
+	if (forbiddenFor({ engagements: [] }).length !== 0) failures.push('control: an empty engagements list forbade something');
+	else console.log('  control derived the client list from the canonical source, not from a fixed list');
 
 	return failures;
 }
@@ -223,46 +182,33 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToP
 	}
 
 	const resume = JSON.parse(fs.readFileSync(RESUME, 'utf8'));
-	const contract = contractFor(resume);
+	const forbidden = forbiddenFor(resume);
 	console.log(
-		`checking ${contract.length} canonical fact(s) on ${FRONT_DOOR.length} front-door page(s) ` +
-			`and ${AGENT_SURFACES.length} agent-readable surface(s), derived from src/data/resume.json ` +
-			`(${resume.engagements.length} engagements)`,
+		`checking ${REQUIRED_WORDINGS.length} required wording(s) and ${forbidden.length} client name(s) kept off ` +
+			`${FRONT_DOOR.length} front-door page(s) and ${AGENT_SURFACES.length} agent-readable surface(s), ` +
+			'derived from src/data/resume.json',
 	);
 
 	let broken = 0;
-	for (const page of FRONT_DOOR) {
-		const file = resolvePage(page.url);
-		if (file === null) {
-			console.error(`\n${page.label} (${page.url}): no such page in dist/`);
-			broken++;
-			continue;
-		}
-		const problems = pageProblems(readableText(fs.readFileSync(file, 'utf8')), contract);
-		if (!problems.length) {
-			console.log(`  ${page.label}: all ${contract.length} present`);
-			continue;
-		}
-		broken += problems.length;
-		console.error(`\n${page.label} (${page.url}) is missing ${problems.length} of ${contract.length}:`);
-		for (const p of problems) console.error(`  ${p}`);
-	}
-
-	for (const surface of AGENT_SURFACES) {
+	const surfaces = [
+		...FRONT_DOOR.map((p) => ({ ...p, contract: REQUIRED_WORDINGS })),
+		...AGENT_SURFACES.map((p) => ({ ...p, contract: [...REQUIRED_WORDINGS, ...AGENT_LINKS] })),
+	];
+	for (const surface of surfaces) {
 		const file = resolvePage(surface.url);
 		if (file === null) {
 			console.error(`\n${surface.label} (${surface.url}): not served at all`);
 			broken++;
 			continue;
 		}
-		const agentContract = [...contract, ...AGENT_LINKS];
-		const problems = pageProblems(readableText(fs.readFileSync(file, 'utf8')), agentContract);
+		const text = readableText(fs.readFileSync(file, 'utf8'));
+		const problems = [...missing(text, surface.contract), ...present(text, forbidden)];
 		if (!problems.length) {
-			console.log(`  ${surface.label}: all ${agentContract.length} present`);
+			console.log(`  ${surface.label}: all ${surface.contract.length} present, 0 of ${forbidden.length} clients named`);
 			continue;
 		}
 		broken += problems.length;
-		console.error(`\n${surface.label} (${surface.url}) is missing ${problems.length} of ${agentContract.length}:`);
+		console.error(`\n${surface.label} (${surface.url}) has ${problems.length} problem(s):`);
 		for (const p of problems) console.error(`  ${p}`);
 	}
 
@@ -271,9 +217,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToP
 	for (const f of controlFailures) console.error(`  ${f}`);
 
 	if (broken || controlFailures.length) {
-		console.error(
-			`\ncheck-positioning FAILED: ${broken} missing fact(s), ${controlFailures.length} broken control(s).`,
-		);
+		console.error(`\ncheck-positioning FAILED: ${broken} problem(s), ${controlFailures.length} broken control(s).`);
 		process.exit(1);
 	}
 	console.log('\ncheck-positioning passed, and the check was shown capable of rejecting.');

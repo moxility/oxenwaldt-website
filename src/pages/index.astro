@@ -16,17 +16,14 @@ import { thumb } from '../data/images.mjs';
 // same canonical resume content must drive both the downloadable resume and the
 // website). Facts only - this page keeps its own voice. See
 // src/data/positioning.mjs for why that distinction is load-bearing.
-import ClientWork from '../components/ClientWork.astro';
 import resume from '../data/resume.json';
 import {
 	agenticFramework,
 	centreOfExcellence,
-	clientEvidence,
 	firstPerson,
 	hybridOrganisation,
 } from '../data/positioning.mjs';
 
-const clients = clientEvidence(resume);
 const howIWork = [hybridOrganisation(resume), centreOfExcellence(resume), agenticFramework(resume)].map(firstPerson);
 
 const posts = (await getCollection('blog')).filter(isEssay).sort(byNewest).slice(0, 6);
@@ -150,17 +147,6 @@ const appIcon = (app: { accent: string; glyph: string }) =>
 					<li>{howIWork[1]}</li>
 					<li>{howIWork[2]}</li>
 				</ul>
-			</div>
-		</section>
-
-		<!-- Selected client work — names and scale from engagements[] -->
-		<section class="band band-soft">
-			<div class="band-inner">
-				<div class="section-head">
-					<h2 class="section-h">Selected client work</h2>
-					<a href="/resume" class="link-arrow">The full resume →</a>
-				</div>
-				<ClientWork clients={clients} variant="strip" />
 			</div>
 		</section>
 

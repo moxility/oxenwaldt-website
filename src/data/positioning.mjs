@@ -20,8 +20,13 @@
  * executive, frontier advisor and C-suite partner...". The first is a promise
  * to a reader, the second is a resume summary, and swapping one for the other
  * would be a voice change on his front door dressed up as plumbing. So the
- * clients, the scale figures and the three leadership facts are inherited, and
- * each page keeps its own words around them.
+ * three leadership facts are inherited, and each page keeps its own words
+ * around them.
+ *
+ * CLIENT NAMES ARE DELIBERATELY NOT INHERITED. Magnus, 30 November 2026 (LA-322):
+ * "keep customers only on resume". The named engagements and their scale stay on
+ * /resume and the downloads; scripts/check-positioning.mjs fails if one appears on
+ * the homepage, the about page or llms.txt.
  *
  * These helpers take the canonical object as an argument rather than importing
  * it, for two reasons: the module then runs unchanged under plain node, where a
@@ -87,47 +92,4 @@ export function firstPerson(sentence) {
 	const [first, second] = [sentence[0], sentence[1]];
 	const acronym = second && second === second.toUpperCase() && second !== second.toLowerCase();
 	return `I ${acronym ? first : first.toLowerCase()}${sentence.slice(1)}`;
-}
-
-/**
- * The quantified client delivery he asked to foreground, already written in the
- * canonical source as engagements[].scale and already published on the resume
- * page - so nothing becomes public here that is not public today.
- *
- * Each scale string is "<descriptor> · <figure> · <figure>", descriptor first,
- * on all eight engagements. Splitting on the separator rather than re-typing
- * the numbers keeps the front door in sync with one edit. The convention is
- * asserted, not assumed: a descriptor carrying a digit, or a scale with no
- * figures at all, throws rather than printing a half-sentence as a statistic.
- */
-export function clientEvidence(resume) {
-	const engagements = resume?.engagements ?? [];
-	return engagements.map((item) => {
-		const parts = String(item.scale ?? '')
-			.split('·')
-			.map((part) => part.trim())
-			.filter(Boolean);
-		const [descriptor, ...figures] = parts;
-		if (!descriptor || figures.length === 0) {
-			throw new Error(
-				`positioning: ${item.client} has no "<descriptor> · <figure>" scale to show ` +
-					`(scale was ${JSON.stringify(item.scale ?? null)}).`,
-			);
-		}
-		if (/\d/.test(descriptor)) {
-			throw new Error(
-				`positioning: ${item.client}'s scale leads with a figure, not a descriptor ` +
-					`(${JSON.stringify(descriptor)}). The front door prints the first part as the ` +
-					'kind of company and the rest as its scale, so that order matters.',
-			);
-		}
-		return {
-			client: item.client,
-			descriptor,
-			figures,
-			scale: figures.join(' · '),
-			role: item.role,
-			period: item.period,
-		};
-	});
 }
