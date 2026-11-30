@@ -1089,16 +1089,16 @@ function supportBody(app) {
 
 	if (SUB_APP(app)) {
 		parts.push(`<h3>I subscribed and Pro is not active</h3>
-<p>Open the App and use <em>Restore purchases</em>. If it still does not activate, check that you are signed in with the same Apple ID you bought it with, then email me with the date of purchase and I will look at it.</p>
+<p>${app.android ? `Open the App and use <em>Restore purchases</em>. If it still does not activate, check that you are signed in with the same account you bought it with, the same Apple Account for an App Store purchase or the same Google account for a Google Play purchase, then email me with the date of purchase and I will look at it.` : `Open the App and use <em>Restore purchases</em>. If it still does not activate, check that you are signed in with the same Apple ID you bought it with, then email me with the date of purchase and I will look at it.`}</p>
 <h3>How do I cancel?</h3>
-<p>iPhone Settings &rsaquo; tap your name &rsaquo; Subscriptions &rsaquo; ${esc(app.name)} &rsaquo; Cancel. Cancelling in the App is not possible — only Apple can do it.</p>
+<p>${app.android ? `Cancel where you bought it: iPhone Settings &rsaquo; Apple Account &rsaquo; Subscriptions &rsaquo; ${esc(app.name)} &rsaquo; Cancel for an App Store purchase, or the Google Play Store app, under your subscriptions, for a Google Play purchase. Cancelling in the App is not possible, because only the store you bought it from can do that.` : `iPhone Settings &rsaquo; tap your name &rsaquo; Subscriptions &rsaquo; ${esc(app.name)} &rsaquo; Cancel. Cancelling in the App is not possible — only Apple can do it.`}</p>
 <h3>How do I get a refund?</h3>
-<p>Apple handles all payments, so refunds go through <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>. I cannot issue them directly.</p>`);
+<p>${app.android ? `Purchases made on the App Store are handled by Apple, so those refunds are Apple&rsquo;s to give. Request one at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>; I cannot issue an App Store refund directly. On Google Play the seller is ${esc(PROVIDER.name)}: ask through Google Play, or email me, and I can refund an order myself. Consumers in the EU and the UK keep their statutory withdrawal rights either way.` : `Apple handles all payments, so refunds go through <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>. I cannot issue them directly.`}</p>`);
 	}
 
 	if (app.privacy === 'account-study') {
 		parts.push(`<h3>How do I delete my account?</h3>
-<p>${app.deletionRequestOnly ? `Email <a href="mailto:${OWNER.email}">${OWNER.email}</a> to request deletion of your account and associated data. Deleting your account does not cancel a subscription — only Apple can do that.` : 'Settings &rsaquo; Delete account, inside the App. It removes your history, progress and login immediately and permanently. It does not cancel a subscription — only Apple can do that.'}</p>`);
+<p>${app.deletionRequestOnly ? `Email <a href="mailto:${OWNER.email}">${OWNER.email}</a> to request deletion of your account and associated data. Deleting your account ${app.android ? `does not cancel a subscription, because only the store you bought it from can do that.` : `does not cancel a subscription — only Apple can do that.`}` : `Settings &rsaquo; Delete account, inside the App. It removes your history, progress and login immediately and permanently. It ${app.android ? `does not cancel a subscription, because only the store you bought it from can do that.` : `does not cancel a subscription — only Apple can do that.`}`}</p>`);
 	}
 
 	parts.push(`<h2>Reporting a bug</h2>
