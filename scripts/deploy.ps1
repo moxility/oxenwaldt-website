@@ -57,6 +57,15 @@ if (-not $SkipChecks) {
     Write-Host "Checking every page head..." -ForegroundColor Cyan
     npm run apps:check-head
     if ($LASTEXITCODE -ne 0) { Fail "A page head breaks the contract. Fix it or re-run with -SkipChecks." }
+    # Added 30 November 2026, once check-a11y had run green alongside a real
+    # release (12c3815, LA-326). It reads what dist serves: a skip link as the
+    # first Tab stop on every page, pointing at a <main> id that exists and
+    # styled by a stylesheet the page loads, no skipped heading levels, links
+    # with accessible names, and declared sizes on images. WCAG 2.4.1 Level A
+    # failed on 199 of 199 pages for months before anything looked.
+    Write-Host "Checking keyboard accessibility..." -ForegroundColor Cyan
+    npm run apps:check-a11y
+    if ($LASTEXITCODE -ne 0) { Fail "A page fails the accessibility contract. Fix it or re-run with -SkipChecks." }
 }
 
 if ($WhatIf) {
