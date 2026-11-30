@@ -31,6 +31,11 @@
  */
 export const PROVIDER = {
 	name: 'Moximity AB',
+	// Registered postal address, as filed with Bolagsverket (read from the public register
+	// at allabolag.se for 556772-1872 on 30 November 2026). Magnus approved putting it on the
+	// six apps' TERMS pages only (LA-327, "ok" by mail 09:39 Oslo 30 Nov 2026); the privacy
+	// pages and every other page are outside that answer.
+	address: 'Saltövägen 31 b, 452 96 Strömstad, Sweden',
 };
 
 export const OWNER = {

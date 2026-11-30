@@ -1059,7 +1059,7 @@ function termsBody(app) {
 <p>These terms are governed by the laws of Sweden, without regard to conflict-of-law rules, and the courts of Sweden have jurisdiction — except where mandatory consumer law in your country of residence gives you the right to bring proceedings locally.</p>
 
 <h2>Contact</h2>
-<p><a href="mailto:${OWNER.email}">${OWNER.email}</a></p>`);
+${app.android ? `<p>${esc(PROVIDER.name)}, ${esc(PROVIDER.address)}</p>\n` : ''}<p><a href="mailto:${OWNER.email}">${OWNER.email}</a></p>`);
 
 	return parts.join('\n');
 }
