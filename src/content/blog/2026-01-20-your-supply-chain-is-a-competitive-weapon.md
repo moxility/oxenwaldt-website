@@ -1,6 +1,6 @@
 ---
 title: 'Your supply chain is a competitive weapon.'
-description: 'Your supply chain is a competitive weapon. Or a liability. AI determines which. What AI-powered supply chains do: - See disruptions before they happen - Optimize inventory dynamically - Route around p…'
+description: 'Your supply chain is a competitive weapon. Or a liability. AI determines which.'
 pubDate: 2026-01-20
 heroImage: '/blog-images/your-supply-chain-is-a-competitive-weapon.png'
 ---

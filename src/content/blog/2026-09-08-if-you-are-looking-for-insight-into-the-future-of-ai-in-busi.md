@@ -1,6 +1,6 @@
 ---
 title: 'If you are looking for insight into the future of AI in business.'
-description: 'If you are looking for insight into the future of AI in business. Meet Ludvig Strand, who has been in the game for a long time and has practical experience to share. --- Before summer, I had the chanc…'
+description: 'If you are looking for insight into the future of AI in business.'
 pubDate: 2026-09-08
 short: true
 ---

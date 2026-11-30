@@ -1,10 +1,10 @@
 ---
 title: 'What a fantastic morning at the Finnish Embassy in Oslo'
-description: 'I had the privilege of speaking about the AI-first journey and sharing insights on how businesses can truly partner with AI, rather than just use it as a…'
+description: 'What a fantastic morning at the Finnish Embassy in Oslo!'
 pubDate: 2025-09-19
 ---
 
-𝐖𝐡𝐚𝐭 𝐚 𝐟𝐚𝐧𝐭𝐚𝐬𝐭𝐢𝐜 𝐦𝐨𝐫𝐧𝐢𝐧𝐠 𝐚𝐭 𝐭𝐡𝐞 𝐅𝐢𝐧𝐧𝐢𝐬𝐡 𝐄𝐦𝐛𝐚𝐬𝐬𝐲 𝐢𝐧 𝐎𝐬𝐥𝐨!
+**What a fantastic morning at the Finnish Embassy in Oslo**!
 
 I had the privilege of speaking about the AI-first journey and sharing insights on how businesses can truly partner with AI, rather than just use it as a tool.
 

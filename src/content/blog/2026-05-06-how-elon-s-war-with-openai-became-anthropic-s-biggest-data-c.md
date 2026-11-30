@@ -1,6 +1,6 @@
 ---
 title: 'How Elon’s war with OpenAI became Anthropic’s biggest data center.'
-description: 'How Elon’s war with OpenAI became Anthropic’s biggest data center. Your AI provider went down again this week, didn’t it? Look at the chart — Anthropic over the last 30 days, pulled directly from its…'
+description: 'How Elon’s war with OpenAI became Anthropic’s biggest data center. Your AI provider went down again this week, didn’t it?'
 pubDate: 2026-05-06
 heroImage: '/blog-images/how-elon-s-war-with-openai-became-anthropic-s-biggest-data-c.png'
 ---
@@ -19,7 +19,7 @@ retry logic, backoff strategies, circuit breakers, orchestration complexity, and
 
 Today, that changed.
 
-𝗘𝗹𝗼𝗻 𝗠𝘂𝘀𝗸 𝗷𝘂𝘀𝘁 𝗵𝗮𝗻𝗱𝗲𝗱 𝗔𝗻𝘁𝗵𝗿𝗼𝗽𝗶𝗰 𝗮𝗻 𝗲𝗻𝘁𝗶𝗿𝗲 𝗱𝗮𝘁𝗮 𝗰𝗲𝗻𝘁𝗲𝗿.
+**Elon Musk just handed Anthropic an entire data center**.
 
 Musk owns xAI — a direct competitor to Anthropic. He has spent years fighting OpenAI. And now Colossus 1 reportedly shifts into Anthropic’s orbit:
 300+ MW,
@@ -42,11 +42,11 @@ And today’s operational changes are not subtle:
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
 
-𝗜𝗳 𝘆𝗼𝘂’𝗿𝗲 𝗯𝘂𝗶𝗹𝗱𝗶𝗻𝗴 𝗼𝗻 𝗖𝗹𝗮𝘂𝗱𝗲:
+**If you’re building on Claude**:
 
 Architectures previously dismissed as too compute-heavy are back on the table. Parallel agent orchestration starts becoming the default. Retry scaffolding starts becoming deletable code.
 
-𝗜𝗳 𝘆𝗼𝘂’𝗿𝗲 𝗱𝗲𝗰𝗶𝗱𝗶𝗻𝗴 𝘄𝗵𝗲𝗿𝗲 𝘁𝗼 𝗯𝗲𝘁:
+**If you’re deciding where to bet**:
 
 Compute is the moat now.
 

@@ -1,5 +1,5 @@
 ---
-title: 'This is an important message from a business leader Technolo'
+title: 'This is an important message from a business leader'
 description: 'This is an important message from a business leader. Technologies alone won’t make a difference - people using them will.'
 pubDate: 2025-03-16
 ---

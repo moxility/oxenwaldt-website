@@ -1,6 +1,6 @@
 ---
 title: 'Dynamics 365 CE 99.9% Enterprise Support'
-description: 'As the title suggests, when dealing with D365 CE deployment projects, we expect it to fit organizational requirements to close to 99.9%. No I am not talking about the SLA from…'
+description: 'As the title suggests, when dealing with D365 CE deployment projects, we expect it to fit organizational requirements to close to 99.9%.'
 pubDate: 2022-04-28
 ---
 As the title suggests, when dealing with D365 CE deployment projects, we expect it to fit organizational requirements to close to 99.9%.
@@ -22,7 +22,7 @@ It is not unusual for large organization to deal with 100 000s of transactions d
 Usually, you’d have a requirement of ensuring 100% delivery of these transactions. Regardless if it is receiving or sending. To accomplish this, you need to make sure you always ensure transactions are routed and created correctly. There are many ways of achieving just that. But in simple terms – we want to avoid failure scenarios causing data loss. For the D365 Customer Engagement platform – apart from apparent bugs in logic, these failure scenarios are most commonly caused by high-level data mismatches. For example, if you use incorrect parameters in lookup fields, causing records to fail to be created.
 But ever so common, you also hit design limits in your technology. The most common technology used for transacting data in and out of the Dynamics 365 Customer Engagement platform is the standard API provided by Microsoft. These service protection limits are there to safeguard the Dynamics 365 CE platform from misuse – ultimately rendering the entire service unusable.
 
-[https://docs.microsoft.com/en-us/power-apps/developer/data-platform/api-limits](https://web.archive.org/web/20230724171850/https://docs.microsoft.com/en-us/power-apps/developer/data-platform/api-limits)
+[https://learn.microsoft.com/en-us/power-apps/developer/data-platform/api-limits](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/api-limits)
 
 The limits have changed over time but currently it is limited to one user performing 8000 service calls to the API within a 5 minute sliding window. If we were to misuse this – the service responds with a 429 error.
 

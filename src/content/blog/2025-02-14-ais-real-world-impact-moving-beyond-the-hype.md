@@ -1,10 +1,10 @@
 ---
 title: 'AIs Real-World Impact Moving Beyond the Hype'
-description: 'We’ve all seen the hype around generative AI—viral demos, bold claims, and endless speculation. But in 2025, the real question is: Where’s the actual…'
+description: 'AI''s Real-World Impact: Moving Beyond the Hype We’ve all seen the hype around generative AI—viral demos, bold claims, and endless speculation.'
 pubDate: 2025-02-14
 ---
 
-𝐀𝐈'𝐬 𝐑𝐞𝐚𝐥-𝐖𝐨𝐫𝐥𝐝 𝐈𝐦𝐩𝐚𝐜𝐭: 𝐌𝐨𝐯𝐢𝐧𝐠 𝐁𝐞𝐲𝐨𝐧𝐝 𝐭𝐡𝐞 𝐇𝐲𝐩𝐞
+**AI's Real-World Impact: Moving Beyond the Hype**
 
 We’ve all seen the hype around generative AI—viral demos, bold claims, and endless speculation. But in 2025, the real question is: Where’s the actual business value?
 Microsoft’s latest insights 

@@ -1,6 +1,6 @@
 ---
 title: 'In DevOps we trust'
-description: 'In DevOps we trust – to not become fools in love! Recently I was challenged as a solution architect to deliver a fairly large project with a fixed hard date for go live. The…'
+description: 'In DevOps we trust – to not become fools in love!'
 pubDate: 2022-01-18
 ---
 ## In DevOps we trust – to not become fools in love!
@@ -17,7 +17,7 @@ But all is not lost of course. There is a feature within Azure DevOps Pipeline c
 
 Please reference to Microsoft Docs here
 
-[https://docs.microsoft.com/en-us/azure/devops/pipelines/tasks/utility/manual-intervention?view=azure-devops](https://web.archive.org/web/20230328222033/https://docs.microsoft.com/en-us/azure/devops/pipelines/tasks/utility/manual-intervention?view=azure-devops)
+[https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/manual-intervention-v8](https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/manual-intervention-v8)
 
 Basically, what it does is pausing your current pipeline flow and let you continue automation after you have manually deployed or made changes outside the automation within the Pipeline. This is in my view ingenious and simple at the same time. They usually go hand in hand.
 

@@ -1,6 +1,6 @@
 ---
 title: 'A Dive into the Future: My First Experience with GPT-4'
-description: 'GPT-4 in my hands…I don’t think I will sleep much tonight! Introduction As an AI enthusiast, I was beyond excited when OpenAI announced the release of GPT-4, the newest iteration…'
+description: 'GPT-4 in my hands…I don’t think I will sleep much tonight!'
 pubDate: 2023-03-14
 ---
 GPT-4 in my hands…I don’t think I will sleep much tonight!

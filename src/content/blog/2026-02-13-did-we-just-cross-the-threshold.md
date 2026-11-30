@@ -1,6 +1,6 @@
 ---
 title: 'Did we just cross the threshold?'
-description: 'Did we just cross the threshold? With Google Deep Think, it feels less like iteration—and more like inflection. Not another step forward. A curve bending upward. Are we witnessing the moment the evolu…'
+description: 'Did we just cross the threshold? With Google Deep Think, it feels less like iteration—and more like inflection. Not another step forward.'
 pubDate: 2026-02-13
 heroImage: '/blog-images/did-we-just-cross-the-threshold.png'
 ---

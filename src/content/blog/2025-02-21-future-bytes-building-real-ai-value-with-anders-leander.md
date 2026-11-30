@@ -4,11 +4,11 @@ description: 'This podcast episode features AI expert Anders Leander sharing his
 pubDate: 2025-02-21
 ---
 
-🎙️ 𝐅𝐮𝐭𝐮𝐫𝐞 𝐁𝐲𝐭𝐞𝐬: 𝐁𝐮𝐢𝐥𝐝𝐢𝐧𝐠 𝐑𝐄𝐀𝐋 𝐀𝐈 𝐕𝐚𝐥𝐮𝐞 𝐰𝐢𝐭𝐡 𝐀𝐧𝐝𝐞𝐫𝐬 𝐋𝐞𝐚𝐧𝐝𝐞𝐫 
+🎙️ **Future Bytes: Building REAL AI Value with Anders Leander** 
 
 This podcast episode features AI expert Anders Leander sharing his experience implementing a transformative generative AI solution for Mad Engine - a major supplier of licensed apparel to retailers like Macy's, Target, and Amazon.
 
-𝐖𝐡𝐚𝐭 𝐘𝐨𝐮'𝐥𝐥 𝐃𝐢𝐬𝐜𝐨𝐯𝐞𝐫:
+**What You'll Discover**:
 - How Anders Leander and his team created an AI system that automates product tagging for licensed merchandise (Star Wars, Disney, Marvel, etc.)
 - The practical "human-in-the-loop" approach that delivers 95% accuracy while enhancing human capabilities
 - Real challenges faced and overcome in AI implementation

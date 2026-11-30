@@ -1,5 +1,5 @@
 ---
-title: 'It is Friday evening and I am vibe coding Azure Agentsvery a'
+title: 'It is Friday evening, and I am vibe coding Azure Agents'
 description: 'It is Friday evening, and I am vibe coding Azure Agents....very addictive. Do we need an AAA ...Anonymous Azure Agent club?'
 pubDate: 2025-09-12
 ---

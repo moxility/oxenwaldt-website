@@ -1,6 +1,6 @@
 ---
 title: 'It’s been great to see the excitement around today’s Copilot Cowork announcement.'
-description: 'It’s been great to see the excitement around today’s Copilot Cowork announcement. Over the past few weeks, I have been using Cowork in my own work, and it has genuinely changed how I approach work. As…'
+description: 'It’s been great to see the excitement around today’s Copilot Cowork announcement.'
 pubDate: 2026-03-09
 ---
 It’s been great to see the excitement around today’s Copilot Cowork announcement.

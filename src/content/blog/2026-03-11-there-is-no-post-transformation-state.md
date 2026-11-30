@@ -1,6 +1,6 @@
 ---
 title: 'There is no "post-transformation" state.'
-description: 'There is no "post-transformation" state. Welcome to continuous transformation. The old model: - Big bang projects - Go-live = done - Change is an event The new reality: - Continuous evolution - Value…'
+description: 'There is no "post-transformation" state. Welcome to continuous transformation.'
 pubDate: 2026-03-11
 heroImage: '/blog-images/there-is-no-post-transformation-state.png'
 ---

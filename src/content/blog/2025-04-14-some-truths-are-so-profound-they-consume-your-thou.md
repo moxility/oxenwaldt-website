@@ -1,5 +1,5 @@
 ---
-title: 'Some truths are so profound they consume your thoughts entir'
+title: 'Some truths are so profound they consume your thoughts entirely'
 description: 'Some truths are so profound they consume your thoughts entirely. This insight has been living rent-free in my mind for months now. I have spoken.'
 pubDate: 2025-04-14
 ---

@@ -1,6 +1,6 @@
 ---
 title: 'Can we trust AI?'
-description: 'Can we trust AI? Wrong question. Better question: Under what conditions SHOULD we trust AI? Trust isn''t binary. It''s a spectrum. I''d trust AI to: - Process invoices at 2am - Flag anomalies in 10M data…'
+description: 'Can we trust AI? Wrong question. Better question: Under what conditions SHOULD we trust AI? Trust isn''t binary. It''s a spectrum.'
 pubDate: 2026-03-05
 heroImage: '/blog-images/can-we-trust-ai.png'
 ---

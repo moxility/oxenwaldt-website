@@ -1,6 +1,6 @@
 ---
 title: 'Two books. Two different questions.'
-description: 'Two books. Two different questions. AI Don''t Fix Stupidity asks what your organisation has to become. AI amplifies what is already there, the good and the bad. A bad decision now arrives in nine secon…'
+description: 'Two books. Two different questions. AI Don''t Fix Stupidity asks what your organisation has to become.'
 pubDate: 2026-10-06
 heroImage: '/blog-images/two-books-two-different-questions.png'
 ---

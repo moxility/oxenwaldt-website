@@ -1,6 +1,6 @@
 ---
 title: 'AI without governance is a lawsuit waiting to happen.'
-description: 'AI without governance is a lawsuit waiting to happen. Here''s the framework: Ethics Layer: - Bias detection and mitigation - Transparency requirements - Human oversight rules Compliance Layer: - Regula…'
+description: 'AI without governance is a lawsuit waiting to happen.'
 pubDate: 2026-02-10
 heroImage: '/blog-images/ai-without-governance-is-a-lawsuit-waiting-to-happen.png'
 ---

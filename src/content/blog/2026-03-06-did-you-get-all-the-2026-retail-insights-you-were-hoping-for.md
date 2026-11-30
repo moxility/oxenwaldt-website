@@ -1,6 +1,6 @@
 ---
 title: 'Did you get all the 2026 retail insights you were hoping for at D-Congress? 💭'
-description: 'Did you get all the 2026 retail insights you were hoping for at D-Congress? 💭 If not, we’ve gathered a few of the most important ones for you. Our experts…'
+description: 'Did you get all the 2026 retail insights you were hoping for at D-Congress? 💭 If not, we’ve gathered a few of the most important ones for you.'
 pubDate: 2026-03-06
 heroImage: '/blog-images/did-you-get-all-the-2026-retail-insights-you-were-hoping-for.png'
 short: true

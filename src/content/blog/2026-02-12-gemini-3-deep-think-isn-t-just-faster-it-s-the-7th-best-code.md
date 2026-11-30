@@ -1,6 +1,6 @@
 ---
 title: 'Gemini 3 Deep Think isn’t just faster. it''s the 7th best coder in the world.'
-description: 'Gemini 3 Deep Think isn’t just faster. it''s the 7th best coder in the world. It’s smarter and far more efficient. In three months, accuracy nearly doubled while cost per task dropped by 82%. Reasoning…'
+description: 'Gemini 3 Deep Think isn’t just faster. it''s the 7th best coder in the world. It’s smarter and far more efficient.'
 pubDate: 2026-02-12
 heroImage: '/blog-images/gemini-3-deep-think-isn-t-just-faster-it-s-the-7th-best-code.png'
 ---
