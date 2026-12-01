@@ -95,20 +95,17 @@ export const SNIPPET_EXEMPT = {
 };
 
 /**
- * Indexable pages with no meta description at all. These are the seven Expo
- * shells: the bundle ships a <title> and nothing else, and the canonical they
- * do carry is injected at build time by scripts/app-canonical-integration.mjs,
- * which is where the description belongs too. Prepared, not merged.
+ * Indexable pages with no meta description at all.
+ *
+ * Empty since 29 November 2026. The seven Expo shells used to be here: the
+ * bundle ships a <title> and nothing else. They now receive the search
+ * description their own companion landing page already uses, injected at
+ * astro:build:done by scripts/app-canonical-integration.mjs beside the
+ * canonical it was already adding, from the same landingDescription() and the
+ * same clamp. Nothing is excused here any more: an indexable page with no
+ * description fails.
  */
-export const NO_DESCRIPTION_EXEMPT = {
-	'/aidfs/app/': 'Expo bundle head, description injection prepared',
-	'/aidfsgame/app/': 'Expo bundle head, description injection prepared',
-	'/archimate/app/': 'Expo bundle head, description injection prepared',
-	'/azureai/app/': 'Expo bundle head, description injection prepared',
-	'/dynamics365/app/': 'Expo bundle head, description injection prepared',
-	'/pmp/app/': 'Expo bundle head, description injection prepared',
-	'/togaf10/app/': 'Expo bundle head, description injection prepared',
-};
+export const NO_DESCRIPTION_EXEMPT = {};
 
 function walk(dir, out = []) {
 	for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
