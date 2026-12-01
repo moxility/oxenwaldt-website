@@ -1,7 +1,28 @@
 {
 	"source": "future-bytes-governance-portal data/linkedin-newsletter.json",
-	"syncedAt": "2026-11-10T17:00:21.015Z",
+	"syncedAt": "2026-12-01T04:30:34.021Z",
 	"editions": [
+		{
+			"episodeNumber": 89,
+			"headline": "Who gets to act?",
+			"url": "https://www.linkedin.com/pulse/who-gets-act-columbusglobal-w0hke",
+			"publishedOn": "November 30, 2026",
+			"spotifyEpisodeUrl": "https://open.spotify.com/episode/5n4cIoH8HXJUqHDqkQCNqL"
+		},
+		{
+			"episodeNumber": 88,
+			"headline": "What AI is worth",
+			"url": "https://www.linkedin.com/pulse/what-ai-worth-columbusglobal-qi7xe",
+			"publishedOn": "November 23, 2026",
+			"spotifyEpisodeUrl": "https://open.spotify.com/episode/01Z1s1EIKTnEYTl9bx9wdJ"
+		},
+		{
+			"episodeNumber": 86,
+			"headline": "Conquering the office",
+			"url": "https://www.linkedin.com/pulse/conquering-office-columbusglobal-topse",
+			"publishedOn": "November 16, 2026",
+			"spotifyEpisodeUrl": "https://open.spotify.com/episode/2n71HkA3vMA28WqGm8bCj4"
+		},
 		{
 			"episodeNumber": 85,
 			"headline": "The token budget",
