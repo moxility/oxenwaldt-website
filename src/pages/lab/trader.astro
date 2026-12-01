@@ -1,0 +1,330 @@
+---
+/**
+ * /lab/trader: an open ledger of the AI trading bot, for anyone to follow.
+ *
+ * Data: src/data/trader.json, written by scripts/export-trader.py from a
+ * READ-ONLY copy of the bot's ledger. Every number on this page is relative
+ * (indexed equity, % sizes, % P&L, volume as a multiple of the portfolio):
+ * no absolute account value, quantity, order id or key ever reaches the JSON,
+ * and the exporter refuses to write if one does. Charts are drawn at build
+ * time as inline SVG, so the page needs no client JavaScript.
+ *
+ * Asked for by Magnus, 1 Dec 2026 (48:notes/1796085077386), bk-20261201-b1435d86.
+ */
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import data from '../../data/trader.json';
+
+type Point = [string, number];
+type Trade = {
+	id: number; pair: string; opened: string; closed: string | null; entry: number; exit: number | null;
+	sizePct: number | null; pnlPct: number | null; closeReason: string | null; confidence: number | null;
+	model: string | null; closedBy: string | null; reasoning: string; inherited: boolean;
+};
+type Run = {
+	label: string; start: string; end: string | null; models: string[]; returnPct: number | null;
+	maxDrawdownPct: number | null; closedTrades: number; wins: number; winRatePct: number | null;
+	avgWinPct: number | null; avgLossPct: number | null; turnoverX: number; dailyVolumeX: [string, number][];
+	equity: Point[]; open: Trade[]; trades: Trade[]; tradeCount?: number; writeOffs: number; carriedOver: number;
+};
+
+const cur = data.current as Run;
+const prev = data.previous as Run;
+
+const oslo = (iso: string | null, withDate = true) =>
+	iso
+		? new Intl.DateTimeFormat('en-GB', {
+				timeZone: 'Europe/Oslo',
+				...(withDate ? { day: 'numeric', month: 'short' } : {}),
+				hour: '2-digit',
+				minute: '2-digit',
+			}).format(new Date(iso))
+		: '–';
+const day = (iso: string) =>
+	new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Oslo', day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(iso));
+const pct = (v: number | null, digits = 2) => (v === null || v === undefined ? '–' : `${v > 0 ? '+' : ''}${v.toFixed(digits)}%`);
+const price = (v: number | null) =>
+	v === null ? '–' : v >= 1000 ? v.toLocaleString('en-GB', { maximumFractionDigits: 0 }) : v >= 1 ? v.toFixed(3) : v.toPrecision(4);
+const tone = (v: number | null) => (v === null ? '' : v > 0 ? 'up' : v < 0 ? 'down' : '');
+const reasonLabel: Record<string, string> = {
+	stop_loss: 'Stop-loss',
+	take_profit: 'Take-profit',
+	ai_sell: 'Model sold',
+	signal_sell: 'Signal sell',
+	dust_auto_close: 'Carried-over write-off',
+	dust_loss: 'Dust write-off',
+	trailing_stop: 'Trailing stop',
+};
+const finishSentence = (s: string) => (s && !/[.!?)]$/.test(s) ? `${s}…` : s);
+
+/** An equity curve as an SVG path, with the 100 baseline. */
+function curve(points: Point[], w = 720, h = 220, pad = 28) {
+	if (points.length < 2) return null;
+	const t = points.map(([d]) => Date.parse(d));
+	const v = points.map(([, x]) => x);
+	const lo = Math.min(...v, 99), hi = Math.max(...v, 101); // at least ±1%, so noise does not look like a trend
+	const span = hi - lo || 1;
+	const x = (i: number) => pad + ((t[i] - t[0]) / (t[t.length - 1] - t[0] || 1)) * (w - pad * 2);
+	const y = (val: number) => h - pad - ((val - lo) / span) * (h - pad * 2);
+	const line = points.map((_, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v[i]).toFixed(1)}`).join(' ');
+	const area = `${line} L${x(points.length - 1).toFixed(1)},${(h - pad).toFixed(1)} L${x(0).toFixed(1)},${(h - pad).toFixed(1)} Z`;
+	return { w, h, pad, line, area, base: y(100), lo, hi, last: v[v.length - 1], lastX: x(points.length - 1), lastY: y(v[v.length - 1]) };
+}
+
+/** Daily volume as bars, each a multiple of the portfolio's value that day. */
+function bars(days: [string, number][], w = 720, h = 140, pad = 24) {
+	if (!days.length) return null;
+	const max = Math.max(...days.map(([, x]) => x)) || 1;
+	const slot = (w - pad * 2) / days.length;
+	const bw = Math.max(2, Math.min(36, slot * 0.7));
+	return {
+		w, h, max,
+		rects: days.map(([d, x], i) => ({
+			d, x: pad + i * slot + (slot - bw) / 2, w: bw,
+			y: h - pad - (x / max) * (h - pad * 2), hgt: (x / max) * (h - pad * 2), v: x,
+		})),
+	};
+}
+
+const curCurve = curve(cur.equity);
+const prevCurve = curve(prev.equity);
+const curBars = bars(cur.dailyVolumeX);
+const prevBars = bars(prev.dailyVolumeX);
+const live = cur.end && Date.now() - Date.parse(data.generatedAt) < 36 * 3600 * 1000;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title="AI Trader Lab: live ledger of an AI-run portfolio"
+			description="Follow a live AI trading experiment: every buy and sell, the model's own reasoning, win rate, volume and an equity curve. An experiment, not advice."
+			tags={['AI', 'Trading', 'Gemini', 'Experiment', 'Agentic AI']}
+		/>
+	</head>
+	<body>
+		<Header />
+
+		<section class="lab-hero">
+			<div class="lab-hero-inner">
+				<p class="kicker">Lab · live experiment</p>
+				<h1>Watching an AI trade</h1>
+				<p class="lede">
+					A small real-money portfolio on Binance, run end to end by an AI model. It picks the trades,
+					explains each one, and lives with the result. Everything it does is published here, losses
+					included.
+				</p>
+				<p class="status">
+					<span class={`dot ${live ? 'on' : ''}`} aria-hidden="true"></span>
+					{cur.models.join(', ') || 'Gemini 4 Neon'} · live since {day(cur.start)} · updated {oslo(data.generatedAt)} Oslo time
+				</p>
+			</div>
+		</section>
+
+		<main id="content" class="lab-main">
+			<aside class="notice" aria-label="Disclaimer">
+				<strong>An experiment, not advice.</strong> This is a deliberately small account used to see how a
+				frontier model behaves with real money and real fees. Nothing here is a recommendation to buy or sell
+				anything. Past results, good or bad, say nothing about the future. Amounts are shown as percentages
+				on purpose.
+			</aside>
+
+			<section aria-labelledby="now">
+				<h2 id="now">{cur.label}</h2>
+				<dl class="tiles">
+					<div><dt>Return since go-live</dt><dd class={tone(cur.returnPct)}>{pct(cur.returnPct)}</dd></div>
+					<div><dt>Win rate</dt><dd>{cur.winRatePct === null ? '–' : `${cur.winRatePct.toFixed(0)}%`}</dd><p>{cur.closedTrades ? `${cur.wins} of ${cur.closedTrades} closed trades` : 'no closed trades yet'}</p></div>
+					<div><dt>Volume traded</dt><dd>{cur.turnoverX.toFixed(2)}×</dd><p>the portfolio's value</p></div>
+					<div><dt>Worst drawdown</dt><dd class={tone(cur.maxDrawdownPct)}>{pct(cur.maxDrawdownPct)}</dd></div>
+					<div><dt>Open positions</dt><dd>{cur.open.length}</dd></div>
+				</dl>
+
+				<figure class="chart">
+					<figcaption>Portfolio value, indexed to 100 at go-live</figcaption>
+					{curCurve ? (
+						<svg viewBox={`0 0 ${curCurve.w} ${curCurve.h}`} role="img" aria-label={`Equity curve from 100 to ${curCurve.last.toFixed(2)}`}>
+							<line class="base" x1={curCurve.pad} x2={curCurve.w - curCurve.pad} y1={curCurve.base} y2={curCurve.base} />
+							<text class="axis" x={curCurve.w - curCurve.pad} y={curCurve.base - 6} text-anchor="end">100</text>
+							<path class="area" d={curCurve.area} />
+							<path class="line" d={curCurve.line} />
+							<circle class="end" cx={curCurve.lastX} cy={curCurve.lastY} r="4" />
+							<text class="axis" x={curCurve.pad} y={curCurve.h - 8}>{oslo(cur.start)}</text>
+							<text class="axis" x={curCurve.w - curCurve.pad} y={curCurve.h - 8} text-anchor="end">{oslo(cur.end)}</text>
+						</svg>
+					) : <p class="empty">The curve starts drawing after the first few portfolio snapshots.</p>}
+				</figure>
+
+				{curBars && (
+					<figure class="chart">
+						<figcaption>Daily volume, as a multiple of the portfolio</figcaption>
+						<svg viewBox={`0 0 ${curBars.w} ${curBars.h}`} role="img" aria-label="Daily traded volume">
+							{curBars.rects.map((r) => (
+								<rect class="bar" x={r.x} y={r.y} width={r.w} height={Math.max(1, r.hgt)} />
+							))}
+						</svg>
+					</figure>
+				)}
+
+				<h3>Trades</h3>
+				{cur.open.length + cur.trades.length === 0 ? (
+					<p class="empty">No trades yet in this run. The model is watching the market and will only buy when it sees a setup that clears its own bar and the fee guard.</p>
+				) : (
+					<ol class="ledger">
+						{[...cur.open, ...cur.trades].map((t) => (
+							<li class={tone(t.pnlPct)}>
+								<div class="row">
+									<span class="pair">{t.pair}</span>
+									<span class="when">Bought {oslo(t.opened)}{t.closed ? ` · sold ${oslo(t.closed)}` : ' · still open'}</span>
+									<span class="pnl">{t.closed ? pct(t.pnlPct) : 'open'}</span>
+								</div>
+								<div class="facts">
+									<span>Entry {price(t.entry)}</span>
+									{t.exit !== null && <span>Exit {price(t.exit)}</span>}
+									{t.sizePct !== null && <span>Size {t.sizePct.toFixed(1)}% of portfolio</span>}
+									{t.closeReason && <span>{reasonLabel[t.closeReason] ?? t.closeReason}</span>}
+									{t.model && <span>Bought by {t.model}{t.confidence !== null ? ` · confidence ${(t.confidence * 100).toFixed(0)}%` : ''}</span>}
+								</div>
+								{t.reasoning && <blockquote>“{finishSentence(t.reasoning)}”</blockquote>}
+								{t.inherited && <p class="note">Carried over from Run 1 and written off in this run. It was bought by an earlier model in March and lost its value while the bot was switched off, so it is not counted in this run's win rate.</p>}
+							</li>
+						))}
+					</ol>
+				)}
+			</section>
+
+			<section aria-labelledby="how">
+				<h2 id="how">How it works</h2>
+				<ul class="how">
+					<li><strong>Market.</strong> Binance Spot, EUR pairs only. No leverage, no margin, no futures.</li>
+					<li><strong>Brain.</strong> Each cycle a technical scan of the market is handed to {cur.models[0] ?? 'Gemini 4 Neon'} in one call. It decides buy, sell or hold for every pair and has to say why.</li>
+					<li><strong>Guard rails.</strong> Rule-based risk limits sit outside the model: a stop-loss and take-profit on every position, a fee guard that refuses sells which would only pay the exchange, and a minimum size so no position becomes unsellable dust.</li>
+					<li><strong>What is not shown.</strong> Absolute amounts, quantities and order numbers. Sizes and results are percentages of the portfolio.</li>
+				</ul>
+			</section>
+
+			<section aria-labelledby="before">
+				<h2 id="before">Before this: {prev.label}</h2>
+				<p>
+					The same bot ran from {day(prev.start)} to {prev.end ? day(prev.end) : '–'} on a mix of models
+					({prev.models.join(', ')}). The lesson was expensive and useful: it traded far too often. It
+					closed {prev.closedTrades.toLocaleString('en-GB')} trades (including {prev.writeOffs} dust write-offs: positions too small to sell), won {prev.winRatePct?.toFixed(0)}% of them, and
+					most exits landed inside the exchange fee. Those findings became the fee and dust guards above.
+				</p>
+				<dl class="tiles small">
+					<div><dt>Return</dt><dd class={tone(prev.returnPct)}>{pct(prev.returnPct, 1)}</dd></div>
+					<div><dt>Win rate</dt><dd>{prev.winRatePct?.toFixed(0)}%</dd></div>
+					<div><dt>Closed trades</dt><dd>{prev.closedTrades.toLocaleString('en-GB')}</dd></div>
+					<div><dt>Volume traded</dt><dd>{prev.turnoverX.toFixed(0)}×</dd></div>
+					<div><dt>Worst drawdown</dt><dd class={tone(prev.maxDrawdownPct)}>{pct(prev.maxDrawdownPct, 1)}</dd></div>
+				</dl>
+				{prevCurve && (
+					<figure class="chart muted">
+						<figcaption>Run 1 portfolio value, indexed to 100 (includes market moves in the coins it held)</figcaption>
+						<svg viewBox={`0 0 ${prevCurve.w} ${prevCurve.h}`} role="img" aria-label={`Run 1 equity curve from 100 to ${prevCurve.last.toFixed(1)}`}>
+							<line class="base" x1={prevCurve.pad} x2={prevCurve.w - prevCurve.pad} y1={prevCurve.base} y2={prevCurve.base} />
+							<text class="axis" x={prevCurve.w - prevCurve.pad} y={prevCurve.base - 6} text-anchor="end">100</text>
+							<path class="area" d={prevCurve.area} />
+							<path class="line" d={prevCurve.line} />
+							<text class="axis" x={prevCurve.pad} y={prevCurve.h - 8}>{day(prev.start)}</text>
+							<text class="axis" x={prevCurve.w - prevCurve.pad} y={prevCurve.h - 8} text-anchor="end">{prev.end ? day(prev.end) : ''}</text>
+						</svg>
+					</figure>
+				)}
+				{prevBars && (
+					<figure class="chart muted">
+						<figcaption>Run 1 daily volume, as a multiple of the portfolio</figcaption>
+						<svg viewBox={`0 0 ${prevBars.w} ${prevBars.h}`} role="img" aria-label="Run 1 daily traded volume">
+							{prevBars.rects.map((r) => (
+								<rect class="bar" x={r.x} y={r.y} width={r.w} height={Math.max(1, r.hgt)} />
+							))}
+						</svg>
+					</figure>
+				)}
+				<details>
+					<summary>Last {prev.trades.length} of Run 1's {prev.closedTrades.toLocaleString('en-GB')} trades</summary>
+					<table class="history">
+						<thead><tr><th scope="col">Sold</th><th scope="col">Pair</th><th scope="col">P&amp;L</th><th scope="col">Exit</th><th scope="col">Model</th></tr></thead>
+						<tbody>
+							{prev.trades.map((t) => (
+								<tr>
+									<td>{oslo(t.closed)}</td>
+									<td>{t.pair}</td>
+									<td class={tone(t.pnlPct)}>{pct(t.pnlPct)}</td>
+									<td>{t.closeReason ? reasonLabel[t.closeReason] ?? t.closeReason : '–'}</td>
+									<td>{t.model ?? '–'}</td>
+								</tr>
+							))}
+						</tbody>
+					</table>
+				</details>
+			</section>
+
+			<p class="source">
+				Source: the bot's own ledger, exported read-only. Last export {oslo(data.generatedAt)} Oslo time. Built by
+				<a href="/about/">Magnus Oxenwaldt</a> as part of his work on AI agents that act, not only answer.
+			</p>
+		</main>
+
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.lab-hero { background: var(--ink); color: #fff; padding: 4rem 1.25rem 3rem; }
+	.lab-hero-inner { max-width: 880px; margin: 0 auto; }
+	.lab-hero .kicker { color: #f0b58c; letter-spacing: .08em; text-transform: uppercase; font-size: .8rem; margin: 0 0 .5rem; }
+	.lab-hero h1 { color: #fff; margin: 0 0 1rem; font-size: clamp(2rem, 5vw, 3rem); }
+	.lab-hero .lede { color: #dfe4ee; font-size: 1.15rem; max-width: 42rem; margin: 0 0 1.25rem; }
+	.status { display: inline-flex; align-items: center; gap: .55rem; background: rgb(255 255 255 / .08); border: 1px solid rgb(255 255 255 / .15); border-radius: 999px; padding: .35rem .9rem; font-size: .9rem; color: #e8ecf3; margin: 0; }
+	.dot { width: .6rem; height: .6rem; border-radius: 50%; background: #8a93a6; }
+	.dot.on { background: #3ccf7a; box-shadow: 0 0 0 4px rgb(60 207 122 / .2); }
+
+	.lab-main { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+	.lab-main section { margin-top: 2.75rem; }
+	.notice { background: var(--cream-soft); border-left: 4px solid var(--accent); padding: 1rem 1.25rem; border-radius: 4px; color: var(--text); }
+
+	.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .75rem; margin: 1.25rem 0; }
+	.tiles > div { background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: .9rem 1rem; box-shadow: var(--box-shadow); }
+	.tiles dt { font-size: .8rem; color: var(--text-muted); margin: 0; }
+	.tiles dd { font-size: 1.7rem; font-weight: 700; color: var(--ink); margin: .2rem 0 0; font-variant-numeric: tabular-nums; }
+	.tiles p { font-size: .78rem; color: var(--text-muted); margin: .15rem 0 0; }
+	.tiles.small dd { font-size: 1.3rem; }
+	.up { color: #17734a !important; }
+	.down { color: #b3261e !important; }
+
+	.chart { margin: 1.5rem 0; background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 1rem; }
+	.chart figcaption { font-size: .85rem; color: var(--text-muted); margin-bottom: .5rem; }
+	.chart svg { width: 100%; height: auto; display: block; }
+	.chart .base { stroke: var(--rule); stroke-width: 1.5; stroke-dasharray: 4 4; }
+	.chart .line { fill: none; stroke: var(--accent); stroke-width: 2.25; stroke-linejoin: round; }
+	.chart .area { fill: var(--accent); opacity: .08; }
+	.chart .end { fill: var(--accent); }
+	.chart .bar { fill: var(--ink-soft); opacity: .8; }
+	.chart .axis { font-size: 11px; fill: var(--text-muted); }
+	.chart.muted .line { stroke: var(--ink-soft); }
+	.chart.muted .area { fill: var(--ink-soft); }
+	.empty { color: var(--text-muted); font-style: italic; }
+
+	.ledger { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: .75rem; }
+	.ledger li { background: #fff; border: 1px solid var(--rule); border-left: 4px solid var(--rule); border-radius: 6px; padding: .9rem 1.1rem; }
+	.ledger li.up { border-left-color: #17734a; color: inherit !important; }
+	.ledger li.down { border-left-color: #b3261e; color: inherit !important; }
+	.ledger .row { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: baseline; }
+	.ledger .pair { font-weight: 700; color: var(--ink); }
+	.ledger .when { color: var(--text-muted); font-size: .9rem; flex: 1; }
+	.ledger .pnl { font-weight: 700; font-variant-numeric: tabular-nums; }
+	.ledger li.up .pnl { color: #17734a; }
+	.ledger li.down .pnl { color: #b3261e; }
+	.ledger .facts { display: flex; flex-wrap: wrap; gap: .35rem .9rem; font-size: .85rem; color: var(--text); margin-top: .35rem; }
+	.ledger blockquote { margin: .6rem 0 0; padding: .1rem 0 .1rem .8rem; border-left: 2px solid var(--accent-light); color: var(--text); font-style: italic; }
+	.ledger .note { font-size: .82rem; color: var(--text-muted); margin: .5rem 0 0; }
+
+	.how { padding-left: 1.1rem; }
+	.how li { margin: .5rem 0; }
+	details { margin-top: 1rem; }
+	summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+	.history { width: 100%; border-collapse: collapse; margin-top: .75rem; font-size: .88rem; font-variant-numeric: tabular-nums; }
+	.history th, .history td { text-align: left; padding: .4rem .5rem; border-bottom: 1px solid var(--rule); }
+	.source { margin-top: 3rem; font-size: .85rem; color: var(--text-muted); }
+</style>
