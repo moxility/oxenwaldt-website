@@ -8,6 +8,7 @@ import FormattedDate from '../../components/FormattedDate.astro';
 import Header from '../../components/Header.astro';
 import { SITE_DESCRIPTION, SITE_TITLE, BLOG_META_DESCRIPTION } from '../../consts';
 import { byNewest, isEssay, isListed } from '../../data/posts.mjs';
+import { BLOG_TOPICS, TOPIC_ORDER } from '../../data/blog-topics.mjs';
 
 const posts = (await getCollection('blog')).filter(isListed).sort(byNewest);
 
@@ -94,10 +95,10 @@ const postsWithCategories = await Promise.all(posts.map(async (post) => {
 		.toLowerCase()
 		.slice(0, 1000) : '';
 	const card = cardSourcesFor(post.id);
-	return { ...post, kind: isEssay(post) ? 'essay' : 'short', category: categorizePost(post.data.title, post.data.description), generatedImage: imagePath, cardSrc: card.src, cardSrcset: card.srcset, searchableContent: bodyText };
+	return { ...post, kind: isEssay(post) ? 'essay' : 'short', category: BLOG_TOPICS[post.id] ?? categorizePost(post.data.title, post.data.description), generatedImage: imagePath, cardSrc: card.src, cardSrcset: card.srcset, searchableContent: bodyText };
 }));
 
-const categories = [...new Set(postsWithCategories.map(p => p.category))];
+const categories = [...new Set(postsWithCategories.map(p => p.category))].sort((a, b) => (TOPIC_ORDER.indexOf(a) + 1 || 99) - (TOPIC_ORDER.indexOf(b) + 1 || 99));
 ---
 
 <!doctype html>
