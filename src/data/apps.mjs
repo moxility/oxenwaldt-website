@@ -430,10 +430,12 @@ export const APPS = [
 		name: 'EU AI Act Navigator',
 		tagline: 'Assess your AI estate on your iPhone. Article 50 is already live.',
 		category: 'Governance',
-		state: 'prep',
+		state: 'live',
 		ascId: '6798673382',
+		storeLive: true, // verified 2026-12-01 via itunes lookup: released 2026-11-30, v1.0, free
 		bundleId: 'com.moxapps.aiact',
 		version: '1.0',
+		minOs: '26.0', // itunes lookup minimumOsVersion, 2026-12-01
 		/** Bespoke pages already exist (index.html + the act.html reader) — do not generate over them. */
 		generated: false,
 		accent: '#FFC81E',
