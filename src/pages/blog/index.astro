@@ -13,14 +13,33 @@ const posts = (await getCollection('blog')).filter(isListed).sort(byNewest);
 
 const years = [...new Set(posts.map(post => post.data.pubDate.getFullYear()))].sort((a, b) => b - a);
 
+// The card's category drives both the data-category attribute and the filter
+// buttons the page offers, so a term that matches the wrong post shows up twice:
+// once as a mislabelled card and once as a button leading nowhere useful.
+//
+// These tests used String.includes(), which is a SUBSTRING test. 'ai' therefore
+// matched inside fairly, renaissance, mainstream, said, available, detail,
+// training and email - and inside RETAIL. Because the 'ai' branch is tested
+// before the retail branch, every retail essay was filed under AI & LLMs and
+// that button was left pointing at a single post. Measured on the 90 listed
+// posts: 5 of the 47 in AI & LLMs contained no AI or LLM word at all.
+//
+// Matching on word boundaries instead moves 6 posts and nothing else. The
+// labels and the order of the cascade are deliberately unchanged, so the
+// difference is attributable to this bug and not to a new taxonomy. The
+// taxonomy itself is a separate question (bk-20261129-f5728fba): 42 of 90
+// essays still land in AI & LLMs, which on an AI blog is not a useful filter.
+const asWord = (term: string) => new RegExp(`(^|[^a-z0-9])${term.replace(/ /g, '[ -]')}([^a-z0-9]|$)`);
+const mentions = (text: string, ...terms: string[]) => terms.some((t) => asWord(t).test(text));
+
 const categorizePost = (title: string, description: string) => {
 	const text = `${title} ${description}`.toLowerCase();
-	if (text.includes('claude') || text.includes('anthropic')) return 'Claude & Anthropic';
-	if (text.includes('gpt') || text.includes('openai') || text.includes('chatgpt')) return 'GPT & OpenAI';
-	if (text.includes('ai') || text.includes('artificial intelligence') || text.includes('llm')) return 'AI & LLMs';
-	if (text.includes('retail') || text.includes('ecommerce') || text.includes('shop')) return 'Retail & E-commerce';
-	if (text.includes('digital transformation') || text.includes('enterprise')) return 'Digital Transformation';
-	if (text.includes('podcast') || text.includes('future bytes')) return 'Podcast';
+	if (mentions(text, 'claude', 'anthropic')) return 'Claude & Anthropic';
+	if (mentions(text, 'gpt', 'openai', 'chatgpt')) return 'GPT & OpenAI';
+	if (mentions(text, 'ai', 'artificial intelligence', 'llm', 'llms')) return 'AI & LLMs';
+	if (mentions(text, 'retail', 'ecommerce', 'shop')) return 'Retail & E-commerce';
+	if (mentions(text, 'digital transformation', 'enterprise')) return 'Digital Transformation';
+	if (mentions(text, 'podcast', 'future bytes')) return 'Podcast';
 	return 'Technology';
 };
 
