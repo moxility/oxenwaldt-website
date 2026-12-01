@@ -82,17 +82,17 @@ export const SITEMAP_EXEMPT = {
 };
 
 /**
- * Known over-length snippets, each a hand-authored file under public/ that the
- * two clamps never reach. The fix is prepared, not merged, so they are named
- * here rather than hidden: when it lands, delete the entry and the check
- * tightens by itself. Every other page is held to the clamp from today.
+ * Known over-length snippets.
+ *
+ * Empty since 29 November 2026. Four hand-authored files under public/ used to
+ * be here, past both clamps because neither BaseHead.astro nor
+ * build-app-pages.mjs reaches a file that is copied to dist verbatim. Their
+ * search copy is now cut to fit: /aiact/ 376 to 137, /aiact/act.html 347 to 155
+ * and its title 77 to 64, /boardmemo/app/ 216 to 131,
+ * /togaf10/togaf-attribution.html 169 to 154. Every cut is a shortening of
+ * sentences already on the page. Nothing is excused here any more.
  */
-export const SNIPPET_EXEMPT = {
-	'/aiact/': 'hand-authored public/aiact/index.html; description 387',
-	'/aiact/act.html': 'hand-authored public/aiact/act.html; title 76, description 347',
-	'/boardmemo/app/': 'hand-authored public/boardmemo/app/index.html; description 216',
-	'/togaf10/togaf-attribution.html': 'hand-authored public/togaf10/; description 169',
-};
+export const SNIPPET_EXEMPT = {};
 
 /**
  * Indexable pages with no meta description at all.
