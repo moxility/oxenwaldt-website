@@ -1,8 +1,140 @@
 {
- "generatedAt": "2026-12-01T06:50:17Z",
+ "generatedAt": "2026-12-01T08:50:09Z",
  "source": "trading.db (read-only), live Binance Spot ledger, EUR pairs",
  "absoluteValuesShown": false,
  "decisions": [
+  {
+   "at": "2026-12-01T07:59:40Z",
+   "model": "Gemini 4 Neon",
+   "decision": "HOLD",
+   "confidence": null,
+   "reasoning": "Risk-off macro sentiment, heavy institutional ETF outflows, and upcoming Eurozone CPI and US ISM/JOLTS releases contradict the fragile low-volume 1h bounce across all pairs.",
+   "outlook": "Extreme fear, relentless spot ETF outflows, and major macro catalysts make this thin bounce vulnerable to a pullback, so staying in cash and waiting for a high-conviction setup is the disciplined choice.",
+   "regime": "risk-off - Extreme Fear (~19) persists after record ~$5.8B November spot BTC ETF outflows and Fed rate-hike fears, leaving today's mild bounce fragile.",
+   "danger": "Relentless institutional spot ETF outflows (~$5.8B in Nov) and priced-in Dec Fed rate-hike risk make today's thin bounce vulnerable to a sharp liquidation leg lower.",
+   "sources": "FXStreet, Traders Union, XTB"
+  },
+  {
+   "at": "2026-12-01T07:55:40Z",
+   "model": "Gemini 4 Neon",
+   "decision": "HOLD",
+   "confidence": null,
+   "reasoning": "XRP/EUR shows a lower Bollinger Band touch and bullish 1h trend, but weak 0.82x volume, bearish 5m EMA, moderate RSI (52.8), today's 1B escrow unlock, and a risk-off macro regime ahead of Eurozone CPI make the setup too fragile.",
+   "outlook": "Markets are staging a fragile, low-volume relief bounce inside an Extreme Fear risk-off regime ahead of Eurozone CPI and US ISM/JOLTS releases, favoring cash and patience until high-volume confirmation emerges.",
+   "regime": "risk-off - Extreme Fear (~19) persists after record ~$5.8B November spot BTC ETF outflows and Fed rate-hike fears, leaving today's mild bounce fragile.",
+   "danger": "Relentless institutional spot ETF outflows (~$5.8B in Nov) and priced-in Dec Fed rate-hike risk make today's thin bounce vulnerable to a sharp liquidation leg lower.",
+   "sources": "FXStreet, Traders Union, XTB"
+  },
+  {
+   "at": "2026-12-01T07:49:41Z",
+   "model": "Gemini 4 Neon",
+   "decision": "HOLD",
+   "confidence": null,
+   "reasoning": "XRP/EUR has a bullish 1h trend, BB lower touch, and supportive news, but anemic 0.22x volume, bearish 5m EMA, neutral orderbook, and flat 0.0002 MACD make the setup too marginal in a risk-off regime.",
+   "outlook": "Crypto remains in a fragile risk-off environment with thin volume ahead of today's Eurozone flash CPI, US ISM PMI, JOLTS, and Fed remarks, so staying in cash until a high-conviction, high-volume setup emerges is the disciplined choice.",
+   "regime": "risk-off - Crypto is in extreme fear after a 23% November BTC drop, record spot ETF outflows, and hawkish Fed rate-hike fears.",
+   "danger": "Record institutional spot ETF redemptions (~$423M BTC outflow yesterday, mostly BlackRock IBIT) and heavy futures open interest risk cascading liquidations on hot US data.",
+   "sources": "crypto.news, fxstreet.com, forexfactory.com"
+  },
+  {
+   "at": "2026-12-01T07:45:35Z",
+   "model": "Gemini 4 Neon",
+   "decision": "HOLD",
+   "confidence": null,
+   "reasoning": "SOL/EUR and XRP/EUR fail the buy criteria due to near-zero volume, bearish 5m EMAs, sell orderbook pressure, and non-oversold RSIs.",
+   "outlook": "Risk-off sentiment, record institutional ETF outflows, and today's macro data risk contradict modest 1h technical strength, making patience in cash the right posture until a clearer high-volume setup emerges.",
+   "regime": "risk-off - Crypto is in extreme fear after a 23% November BTC drop, record spot ETF outflows, and hawkish Fed rate-hike fears.",
+   "danger": "Record institutional spot ETF redemptions (~$423M BTC outflow yesterday, mostly BlackRock IBIT) and heavy futures open interest risk cascading liquidations on hot US data.",
+   "sources": "crypto.news, fxstreet.com, forexfactory.com"
+  },
+  {
+   "at": "2026-12-01T07:39:36Z",
+   "model": "Gemini 4 Neon",
+   "decision": "HOLD",
+   "confidence": null,
+   "reasoning": "Macro risk-off conditions, active stolen-asset laundering bull-trap risks, and today's CPI and ISM releases directly contradict the 1h bullish bounce across all pairs.",
+   "outlook": "Staying 100% in EUR cash is the highest-edge move until today's macro data clears and either a deep oversold flush or confirmed breakout resolves this fragile risk-off relief bounce.",
+   "regime": "risk-off - Crypto's fragile bounce relies on equity [amount]B Nov ETF outflows, 5% US yields, and a ~98% priced Dec 9 Fed hike keep liquidity tight.",
+   "danger": "Active laundering of billions in stolen BTC/ETH from the $6.3B Binance hack amid record ETF outflows and ~5% yields makes this bounce a high liquidation-risk bull trap.",
+   "sources": "FXStreet, Investing.com, Pluang"
+  },
+  {
+   "at": "2026-12-01T07:35:36Z",
+   "model": "Gemini 4 Neon",
+   "decision": "HOLD",
+   "confidence": null,
+   "reasoning": "BTC/EUR and ETH/EUR show weak volume (0.35x-0.38x) and mid-range RSI (~53) on the 5m chart while directly contradicting the risk-off macro backdrop and bearish bull-trap warning.",
+   "outlook": "Staying in cash as the low-volume relief bounce clashes with severe risk-off headwinds, stolen-asset liquidation pressure, and major Eurozone CPI and U.S. ISM data today.",
+   "regime": "risk-off - Crypto's fragile bounce relies on equity [amount]B Nov ETF outflows, 5% US yields, and a ~98% priced Dec 9 Fed hike keep liquidity tight.",
+   "danger": "Active laundering of billions in stolen BTC/ETH from the $6.3B Binance hack amid record ETF outflows and ~5% yields makes this bounce a high liquidation-risk bull trap.",
+   "sources": "FXStreet, Investing.com, Pluang"
+  },
+  {
+   "at": "2026-12-01T07:29:36Z",
+   "model": "Gemini 4 Neon",
+   "decision": "HOLD",
+   "confidence": null,
+   "reasoning": "BTC/EUR and ETH/EUR show short-term bullish momentum, but they directly contradict the bearish risk-off macro regime, heavy spot ETF outflows, and elevated liquidation risk ahead of today's CPI, ISM, and JOLTS releases.",
+   "outlook": "Short-term 1-hour bounce momentum clashes with a strongly risk-off market facing heavy ETF outflows and high-impact EU/US macro data today, warranting strict patience on the sidelines.",
+   "regime": "risk-off - Crypto enters December in extreme fear (10-15) after a ~22% November drop, heavy spot ETF outflows, and tightening liquidity ahead of Dec 9 FOMC.",
+   "danger": "Sustained spot ETF outflows, shrinking stablecoin liquidity, and thin market depth risk cascading long liquidations if BTC breaks $58K on hot US/EU data.",
+   "sources": "CoinGlass, BeInCrypto, CMC Markets"
+  },
+  {
+   "at": "2026-12-01T07:25:32Z",
+   "model": "Gemini 4 Neon",
+   "decision": "HOLD",
+   "confidence": null,
+   "reasoning": "SOL/EUR and XRP/EUR show bearish 5m MACD, bearish EMAs, sell-side orderbook pressure, and weak volume despite bullish 1h trends, failing the minimum 3-signal BUY threshold.",
+   "outlook": "Risk-off sentiment, thin volume across all pairs, and heavy macro event risk today contradict the bullish 1h technicals, making patience and staying in cash the disciplined choice.",
+   "regime": "risk-off - Crypto enters December in extreme fear (10-15) after a ~22% November drop, heavy spot ETF outflows, and tightening liquidity ahead of Dec 9 FOMC.",
+   "danger": "Sustained spot ETF outflows, shrinking stablecoin liquidity, and thin market depth risk cascading long liquidations if BTC breaks $58K on hot US/EU data.",
+   "sources": "CoinGlass, BeInCrypto, CMC Markets"
+  },
+  {
+   "at": "2026-12-01T07:19:35Z",
+   "model": "Gemini 4 Neon",
+   "decision": "HOLD",
+   "confidence": null,
+   "reasoning": "Preferred pairs SOL/EUR and XRP/EUR show bearish 5m MACD, weak volume, and sell-side orderbook pressure that fail the 3-signal BUY threshold.",
+   "outlook": "Short-term 1h bounces conflict with a deeply risk-off macro and institutional outflow regime, making patience in cash the highest-probability play until a high-conviction oversold setup emerges.",
+   "regime": "risk-off - Extreme Fear (10-12), record November ETF outflows ($5.78B BTC), and high odds of a Dec Fed hike keep crypto defensive despite a fragile bounce.",
+   "danger": "Relentless institutional ETF outflows (9-10 straight days) colliding with 90%+ odds of a Dec Fed rate hike and today's Eurozone CPI/US ISM prints could trigger another flush.",
+   "sources": "crypto.news, bloomingbit.io, forexfactory.com"
+  },
+  {
+   "at": "2026-12-01T07:15:31Z",
+   "model": "Gemini 4 Neon",
+   "decision": "HOLD",
+   "confidence": null,
+   "reasoning": "No asset meets the minimum three buy criteria, with 5m charts showing weak volume, mostly bearish MACD/orderbook pressure, and stretched upper-band pricing on BTC, ETH, and XRP.",
+   "outlook": "Risk-off macro headwinds, persistent institutional ETF outflows, and major CPI/ISM catalysts later today make this 1h bounce fragile and favor patience in cash over chasing weak setups.",
+   "regime": "risk-off - Extreme Fear (10-12), record November ETF outflows ($5.78B BTC), and high odds of a Dec Fed hike keep crypto defensive despite a fragile bounce.",
+   "danger": "Relentless institutional ETF outflows (9-10 straight days) colliding with 90%+ odds of a Dec Fed rate hike and today's Eurozone CPI/US ISM prints could trigger another flush.",
+   "sources": "crypto.news, bloomingbit.io, forexfactory.com"
+  },
+  {
+   "at": "2026-12-01T06:59:00Z",
+   "model": "Gemini 4 Neon",
+   "decision": "HOLD",
+   "confidence": null,
+   "reasoning": "SOL/EUR and XRP/EUR fail the 3-signal buy requirement with bearish 5-minute MACD/EMA momentum, neutral RSI, and weak volume under 0.5x.",
+   "outlook": "Short-term 1-hour technical bounces conflict with a strongly risk-off macro regime, low trading volume, and upcoming US ISM PMI and JOLTS releases, favoring cash and patience until high-volume confirmation emerges.",
+   "regime": "risk-off - Record ~$5.8B November BTC ETF outflows, Extreme Fear (~10-19), and a priced-in Dec 9 Fed rate hike keep crypto under heavy institutional selling pressure.",
+   "danger": "Sustained multi-billion institutional ETF redemptions into hawkish Fed/ECB rate-hike expectations threaten a breakdown below BTC $60K support.",
+   "sources": "FXStreet, CoinMarketCap, KuCoin"
+  },
+  {
+   "at": "2026-12-01T06:54:33Z",
+   "model": "Gemini 4 Neon",
+   "decision": "HOLD",
+   "confidence": null,
+   "reasoning": "XRP/EUR shows a lower Bollinger Band touch and buy orderbook pressure within a bullish 1h trend, but dead 0.16x volume, bearish 5m MACD/EMA, risk-off macro sentiment, and today's 1B XRP escrow unlock make it too weak to trade.",
+   "outlook": "Risk-off macro conditions and heavy ETF outflows contradict the bullish 1h charts amid very weak 5m volume, so staying in cash ahead of today's US ISM and JOLTS data is the disciplined choice.",
+   "regime": "risk-off - Record ~$5.8B November BTC ETF outflows, Extreme Fear (~10-19), and a priced-in Dec 9 Fed rate hike keep crypto under heavy institutional selling pressure.",
+   "danger": "Sustained multi-billion institutional ETF redemptions into hawkish Fed/ECB rate-hike expectations threaten a breakdown below BTC $60K support.",
+   "sources": "FXStreet, CoinMarketCap, KuCoin"
+  },
   {
    "at": "2026-12-01T06:48:45Z",
    "model": "Gemini 4 Neon",
@@ -200,148 +332,16 @@
    "regime": "risk-off - Extreme Fear, record $6.2B November BTC ETF outflows, and ~98% odds of a Dec 9 Fed rate hike keep liquidity draining from crypto.",
    "danger": "Markets are pricing a near-certain Dec 9 Fed rate hike amid record spot ETF outflows, risking another leg down on hot ISM/JOLTs or CPI data.",
    "sources": "The Block, FXStreet, TradingView"
-  },
-  {
-   "at": "2026-12-01T05:21:31Z",
-   "model": "Gemini 4 Neon",
-   "decision": "HOLD",
-   "confidence": null,
-   "reasoning": "No pair meets the minimum three buy criteria, with dead 5-minute volume (0.0x–0.17x), neutral-to-elevated RSI, no lower Bollinger Band touches, and no bullish orderbook pressure.",
-   "outlook": "Markets are staging a fragile, low-volume relief bounce within a strongly risk-off macro regime, so staying in cash until a clear high-volume pullback or post-data catalyst emerges is the disciplined move.",
-   "regime": "risk-off - Extreme Fear, record $6.2B November BTC ETF outflows, and ~98% odds of a Dec 9 Fed rate hike keep liquidity draining from crypto.",
-   "danger": "Markets are pricing a near-certain Dec 9 Fed rate hike amid record spot ETF outflows, risking another leg down on hot ISM/JOLTs or CPI data.",
-   "sources": "The Block, FXStreet, TradingView"
-  },
-  {
-   "at": "2026-12-01T05:15:46Z",
-   "model": "Gemini 4 Neon",
-   "decision": "HOLD",
-   "confidence": null,
-   "reasoning": "Bullish 1h charts directly contradict the risk-off macro regime, Extreme Fear, and heavy ETF outflows, while 5m volume (0.0x-0.12x) is far too thin across all pairs.",
-   "outlook": "Short-term technical bounces conflict with a risk-off, outflow-heavy regime and thin liquidity ahead of today's Eurozone Flash CPI and US JOLTS releases, warranting strict patience in cash.",
-   "regime": "risk-off - Crypto is decoupled from rallying equities amid Extreme Fear (10-11), weak spot demand, and record November spot BTC/ETH ETF outflows.",
-   "danger": "Relentless institutional spot ETF outflows and thin spot liquidity risk sharp downside cascades if today's Eurozone CPI or US JOLTS triggers a hawkish macro shock.",
-   "sources": "FXStreet, Crypto.news, Delta Exchange"
-  },
-  {
-   "at": "2026-12-01T05:11:43Z",
-   "model": "Gemini 4 Neon",
-   "decision": "HOLD",
-   "confidence": null,
-   "reasoning": "XRP/EUR touches the lower Bollinger Band on a bullish 1h trend, but zero volume (0.0x), bearish 5m EMA, sell-side orderbook pressure, and today's 1B XRP escrow unlock make it a weak setup.",
-   "outlook": "Risk-off sentiment, thin 5m liquidity across all pairs, and upcoming Eurozone Flash CPI and US JOLTS releases contradict the bullish 1h trends, strongly favoring patience in EUR cash.",
-   "regime": "risk-off - Crypto is decoupled from rallying equities amid Extreme Fear (10-11), weak spot demand, and record November spot BTC/ETH ETF outflows.",
-   "danger": "Relentless institutional spot ETF outflows and thin spot liquidity risk sharp downside cascades if today's Eurozone CPI or US JOLTS triggers a hawkish macro shock.",
-   "sources": "FXStreet, Crypto.news, Delta Exchange"
-  },
-  {
-   "at": "2026-12-01T05:05:47Z",
-   "model": "Gemini 4 Neon",
-   "decision": "HOLD",
-   "confidence": null,
-   "reasoning": "Short-term bullish 1h trends directly contradict the severe risk-off macro backdrop and relentless ETF outflows while 5m volume is nearly nonexistent across all pairs.",
-   "outlook": "Staying in cash is warranted as low-volume relief bounces clash with extreme fear, institutional ETF redemptions, and major macro volatility catalysts today.",
-   "regime": "risk-off - Extreme Fear (~10), $5.78B in Nov BTC ETF outflows, and near-99% pricing for a Dec 9 Fed rate hike are draining crypto liquidity.",
-   "danger": "Relentless institutional ETF redemptions ahead of a priced-in Dec 9 Fed hike and today's Eurozone CPI/US ISM/JOLTS volatility triggers.",
-   "sources": "FXStreet, Investing.com, CryptoBriefing"
-  },
-  {
-   "at": "2026-12-01T05:01:46Z",
-   "model": "Gemini 4 Neon",
-   "decision": "HOLD",
-   "confidence": null,
-   "reasoning": "No pair meets the required buy confluence given dead 5-minute volume (0.0x–0.28x), neutral-to-bearish orderbooks, moderate RSI (47–58), and strong risk-off macro headwinds contradicting the 1-hour bullish trend.",
-   "outlook": "Heavy institutional ETF outflows and Extreme Fear directly contradict the low-volume 1-hour relief bounces across major pairs, strongly favoring patience in cash until high-volume trend alignment emerges.",
-   "regime": "risk-off - Extreme Fear (~10), $5.78B in Nov BTC ETF outflows, and near-99% pricing for a Dec 9 Fed rate hike are draining crypto liquidity.",
-   "danger": "Relentless institutional ETF redemptions ahead of a priced-in Dec 9 Fed hike and today's Eurozone CPI/US ISM/JOLTS volatility triggers.",
-   "sources": "FXStreet, Investing.com, CryptoBriefing"
-  },
-  {
-   "at": "2026-12-01T04:55:49Z",
-   "model": "Gemini 4 Neon",
-   "decision": "HOLD",
-   "confidence": null,
-   "reasoning": "All four pairs show 0.0x volume, negative 5m ROC, and moderate RSI (46-57) while strongly bearish risk-off macro research contradicts the 1h bullish bounce.",
-   "outlook": "Risk-off macro conditions, institutional ETF outflows, and dead-volume 5m charts favor staying in cash until volatility clears and high-conviction trend alignment emerges.",
-   "regime": "risk-off - Crypto sits in Extreme Fear after November's ~25% drawdown, driven by record spot ETF outflows and expectations of a December Fed rate hike.",
-   "danger": "Relentless institutional ETF redemptions ($5.78B BTC, >$1.1B ETH in Nov) ahead of a possible Dec 9 Fed rate hike make bounces prone to dead-cat reversals.",
-   "sources": "BeInCrypto, Bitcoin.com, Investing.com"
-  },
-  {
-   "at": "2026-12-01T04:51:38Z",
-   "model": "Gemini 4 Neon",
-   "decision": "HOLD",
-   "confidence": null,
-   "reasoning": "SOL/EUR and ETH/EUR lack conviction with near-zero volume (0.0x-0.09x), negative short-term ROC, neutral RSIs (45-53), and bearish orderbook pressure on SOL while directly contradicting the risk-off bearish macro research.",
-   "outlook": "Crypto remains in a fragile risk-off regime where low-volume 1h bounces face high dead-cat reversal risk ahead of today's macro data and December token unlocks, favoring patience until clear oversold volume-backed setups appear.",
-   "regime": "risk-off - Crypto sits in Extreme Fear after November's ~25% drawdown, driven by record spot ETF outflows and expectations of a December Fed rate hike.",
-   "danger": "Relentless institutional ETF redemptions ($5.78B BTC, >$1.1B ETH in Nov) ahead of a possible Dec 9 Fed rate hike make bounces prone to dead-cat reversals.",
-   "sources": "BeInCrypto, Bitcoin.com, Investing.com"
-  },
-  {
-   "at": "2026-12-01T04:45:50Z",
-   "model": "Gemini 4 Neon",
-   "decision": "HOLD",
-   "confidence": null,
-   "reasoning": "Risk-off macro conditions with heavy ETF outflows and major inflation/labor data today contradict the bullish 1h charts, while 5m volume is near-zero across pairs and RSI sits in the neutral 47-56 zone.",
-   "outlook": "Short-term 1h technicals remain bullish, but severe institutional ETF outflows and high-impact CPI, ISM, and JOLTS releases create asymmetric downside risk that favors patience on the sidelines.",
-   "regime": "risk-off - Record November spot ETF outflows and near-certain odds of a Dec 9 Fed 25bp hike are draining institutional crypto liquidity.",
-   "danger": "Accelerating institutional ETF redemptions ($1.6B BTC outflow last week) colliding with today's inflation/labor prints and a near-certain Dec 9 Fed rate hike.",
-   "sources": "FXStreet, Crypto Briefing, Forex Factory"
-  },
-  {
-   "at": "2026-12-01T04:41:46Z",
-   "model": "Gemini 4 Neon",
-   "decision": "HOLD",
-   "confidence": null,
-   "reasoning": "No pair offers a compelling BUY setup as all four show mid-range RSIs (51-58), negative 5m ROC, and near-zero volume (0.00x-0.08x) while bearish risk-off macro research contradicts the 1h bullish trends.",
-   "outlook": "Cautiously bearish/risk-off as near-zero volume and major Eurozone CPI, US ISM PMI, and JOLTS catalysts ahead conflict with short-term 1h bounce momentum, favoring patience in cash until clear high-volume confirmation emerges.",
-   "regime": "risk-off - Record November spot ETF outflows and near-certain odds of a Dec 9 Fed 25bp hike are draining institutional crypto liquidity.",
-   "danger": "Accelerating institutional ETF redemptions ($1.6B BTC outflow last week) colliding with today's inflation/labor prints and a near-certain Dec 9 Fed rate hike.",
-   "sources": "FXStreet, Crypto Briefing, Forex Factory"
-  },
-  {
-   "at": "2026-12-01T04:35:51Z",
-   "model": "Gemini 4 Neon",
-   "decision": "HOLD",
-   "confidence": null,
-   "reasoning": "SOL/EUR fails the 3-signal buy threshold with weak 0.44x volume, sell orderbook pressure, negative ROC, and elevated 1h RSI (68.8) inside a risk-off regime.",
-   "outlook": "The 1h bullish relief bounce is running on virtually zero volume against a risk-off macro regime, looming CPI/ISM/JOLTS releases, and elevated liquidation risk, making cash the disciplined position.",
-   "regime": "risk-off - Extreme Fear dominates after November's ~22% BTC drop, record $5.7B spot ETF outflows, and markets pricing a near-certain Dec 9 Fed rate hike.",
-   "danger": "Coin-denominated futures open interest barely fell (<1%) during November's crash, leaving heavy hidden leverage exposed to cascading long liquidations alongside ongoing ETF outflows.",
-   "sources": "Crypto.com, BeInCrypto, TradingView"
-  },
-  {
-   "at": "2026-12-01T04:31:40Z",
-   "model": "Gemini 4 Neon",
-   "decision": "HOLD",
-   "confidence": null,
-   "reasoning": "No pair meets the required buy criteria as 5m volume is extremely weak across all assets (0.02x-0.41x), RSI sits in the mid-to-high zone (55-66), and orderbooks lean sell on SOL, BTC, and ETH.",
-   "outlook": "The 1h bullish bounce lacks volume conviction and clashes with a heavily risk-off macro backdrop and high liquidation risk, so staying in cash until a clear oversold pullback or high-volume confirmation is warranted.",
-   "regime": "risk-off - Extreme Fear dominates after November's ~22% BTC drop, record $5.7B spot ETF outflows, and markets pricing a near-certain Dec 9 Fed rate hike.",
-   "danger": "Coin-denominated futures open interest barely fell (<1%) during November's crash, leaving heavy hidden leverage exposed to cascading long liquidations alongside ongoing ETF outflows.",
-   "sources": "Crypto.com, BeInCrypto, TradingView"
-  },
-  {
-   "at": "2026-12-01T04:25:48Z",
-   "model": "Gemini 4 Neon",
-   "decision": "HOLD",
-   "confidence": null,
-   "reasoning": "No pair meets the strict buy criteria as all 5m RSIs sit in the neutral 50-58 zone with near-zero volume (0.0x-0.05x) and negative short-term momentum.",
-   "outlook": "Risk-off macro conditions and institutional liquidation create high falling-knife risk against low-volume 1h relief bounces, favoring patience until oversold signals align with real buying volume.",
-   "regime": "risk-off - Extreme Fear (8-12), record $5.78B Nov BTC ETF outflows, and near-100% odds of a Dec 9 Fed rate hike are draining liquidity from crypto.",
-   "danger": "Sustained institutional liquidation (record $5.78B BTC and 9-week ETH ETF outflows) ahead of priced-in Dec Fed and ECB rate hikes leaves falling-knife risk high.",
-   "sources": "FXStreet, Bitcoin.com, Cryptopolitan"
   }
  ],
  "current": {
   "label": "Run 2: Gemini 4 Neon",
   "start": "2026-12-01T00:20:00Z",
-  "end": "2026-12-01T06:48:47Z",
+  "end": "2026-12-01T07:59:42Z",
   "models": [
    "Gemini 4 Neon"
   ],
-  "returnPct": 0.67,
+  "returnPct": 0.71,
   "maxDrawdownPct": -0.38,
   "closedTrades": 0,
   "writeOffs": 0,
@@ -705,6 +705,54 @@
    [
     "2026-12-01T06:48:47Z",
     100.67
+   ],
+   [
+    "2026-12-01T06:54:36Z",
+    100.7
+   ],
+   [
+    "2026-12-01T06:59:03Z",
+    100.76
+   ],
+   [
+    "2026-12-01T07:15:34Z",
+    100.79
+   ],
+   [
+    "2026-12-01T07:19:38Z",
+    100.74
+   ],
+   [
+    "2026-12-01T07:25:34Z",
+    100.73
+   ],
+   [
+    "2026-12-01T07:29:39Z",
+    100.76
+   ],
+   [
+    "2026-12-01T07:35:38Z",
+    100.77
+   ],
+   [
+    "2026-12-01T07:39:39Z",
+    100.77
+   ],
+   [
+    "2026-12-01T07:45:38Z",
+    100.75
+   ],
+   [
+    "2026-12-01T07:49:44Z",
+    100.73
+   ],
+   [
+    "2026-12-01T07:55:43Z",
+    100.71
+   ],
+   [
+    "2026-12-01T07:59:42Z",
+    100.71
    ]
   ],
   "open": [],

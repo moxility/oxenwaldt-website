@@ -140,6 +140,13 @@ export const BOOKS = [
 				href: 'https://www.amazon.de/dp/B0HLNQBS99',
 				market: 'Germany',
 				verifiedAt: '2026-10-06T15:05:00+00:00',
+			}, {
+				store: 'Amazon',
+				href: 'https://www.amazon.co.uk/dp/B0HLNQBS99',
+				market: 'United Kingdom',
+				edition: 'KDP edition',
+				isbn: '9798177926599',
+				verifiedAt: '2026-12-01T08:45:00+00:00',
 			}],
 			ebook: [{
 				store: 'Amazon Kindle',
