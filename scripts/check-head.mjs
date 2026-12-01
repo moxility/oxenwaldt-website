@@ -182,6 +182,12 @@ export function readHead(html) {
 		canonical: (body.match(/<link\s+rel="canonical"\s+href="([^"]*)"/i) ?? [, null])[1] ?? null,
 		lang: (body.match(/<html[^>]*\blang="([^"]*)"/i) ?? [, null])[1] ?? null,
 		h1: [...body.matchAll(/<h1\b[^>]*>/gi)].length,
+		// The level of the page's first heading, in document order, or null when it
+		// has none. A page whose first heading is not its h1 reads to a screen
+		// reader as a subsection of something that has not been announced yet.
+		firstHeading: (body.match(/<h([1-6])\b[^>]*>/i) ?? [, null])[1] === null
+			? null
+			: Number(body.match(/<h([1-6])\b[^>]*>/i)[1]),
 		// A bare `alt` is a valid empty alt; only a tag with no alt at all fails.
 		imgsWithoutAlt: imgs.filter((tag) => !/\balt(\s*=|[\s/>])/.test(tag)).length,
 		images: imgs.length,
@@ -199,6 +205,9 @@ export function pageProblems(url, head) {
 	if (head.imgsWithoutAlt) problems.push(`${head.imgsWithoutAlt} of ${head.images} <img> carry no alt attribute`);
 	if (head.h1 !== 1 && !(url in NO_H1_IN_MARKUP)) {
 		problems.push(head.h1 === 0 ? 'no <h1> in the served markup' : `${head.h1} <h1> elements`);
+	}
+	if (head.firstHeading !== null && head.firstHeading !== 1) {
+		problems.push(`the first heading is an h${head.firstHeading}, before the page's own <h1>`);
 	}
 	if (head.noindex) return problems;
 
@@ -301,6 +310,9 @@ export function positiveControls() {
 	expectReject('two description meta tags', '/x/', page('<meta name="description" content="again">'), '2 description meta');
 	expectReject('a page with no h1', '/x/', page('', '<p>none</p>'), 'no <h1>');
 	expectReject('a page with two h1', '/x/', page('', '<h1>One</h1><h1>Two</h1>'), '2 <h1>');
+	expectReject('a heading before the page\'s own h1', '/x/', page('', '<h2>Wordmark</h2><h1>One</h1>'), "before the page's own");
+	expectAccept('a heading after the h1', '/x/', page('', '<h1>One</h1><h2>A section</h2>'));
+	expectAccept('a wordmark that is a link rather than a heading', '/x/', page('', '<a href="/">Wordmark</a><h1>One</h1>'));
 	expectReject('an img with no alt', '/x/', page('', '<h1>One</h1><img src="/a.png">'), 'carry no alt');
 	expectAccept('an img with a bare empty alt', '/x/', page('', '<h1>One</h1><img src="/a.png" alt>'));
 	expectAccept('an h1 built inside an inline script', '/x/', page('', `<h1>One</h1><script>document.write('<h1>' + t + '</h1>')</script>`));
