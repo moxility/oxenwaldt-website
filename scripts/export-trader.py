@@ -54,6 +54,10 @@ MODEL_NAMES = {
 }
 RULE_REASONS = {"stop_loss", "take_profit", "dust_auto_close", "dust_loss", "trailing_stop"}
 WRITE_OFF_REASONS = {"dust_auto_close", "dust_loss"}
+# trading.db pnl/pnl_pct are GROSS: (close - entry) x qty, no fees. Binance spot
+# charges ~0.1% a side, so a trade is only a win net of fees above 0.2%
+# (trading session, 1 Dec 2026). The page leads with the net figure.
+ROUND_TRIP_FEE_PCT = 0.2
 
 FORBIDDEN_KEYS = {
     "order_id", "orderId", "quantity", "quote_amount", "total_value", "usdt_balance",
@@ -67,10 +71,17 @@ AMOUNT = re.compile(
 BALANCE_WORDS = re.compile(r"\b(balance|cash|portfolio value|account value|equity)\b[^.;]*?\d[\d.,]*", re.I)
 
 
+# A bare two-decimal number can be a restated balance ("only 15.64 of cash"), since
+# the prompt hands the model its cash. Indicator values written as 1.56x or 0.15%
+# keep their unit and stay; anything else with exactly two decimals goes.
+BARE_AMOUNT = re.compile(r"(?<![\d.$])(?<!RSI )(?<!RSI \()\d+\.\d{2}(?![\d.]|\s?[x×%BMK])")
+
+
 def redact(text: str | None) -> str:
     if not text:
         return ""
     text = AMOUNT.sub("[amount]", text)
+    text = BARE_AMOUNT.sub("[amount]", text)
     text = BALANCE_WORDS.sub(lambda m: m.group(1) + " [amount]", text)
     return re.sub(r"\s+", " ", text).strip()
 
@@ -175,7 +186,15 @@ def build_run(c, label, start, end, series, models, *, inherited_ok=False):
         t["writeOff"] = t["closeReason"] in WRITE_OFF_REASONS
     scored = [t for t in trades if t["pnlPct"] is not None and not t["inherited"]]
     closed = scored
-    wins = [t for t in closed if t["pnlPct"] > 0]
+    wins = [t for t in closed if t["pnlPct"] > ROUND_TRIP_FEE_PCT]
+    gross_wins = [t for t in closed if t["pnlPct"] > 0]
+    for t in trades:
+        if t["pnlPct"] is not None:
+            t["netPnlPct"] = round(t["pnlPct"] - ROUND_TRIP_FEE_PCT, 2)
+        # A write-off fires at a fixed exchange minimum, so its size as a % of the
+        # portfolio would let a reader divide back to the account's EUR value.
+        if t["writeOff"]:
+            t["sizePct"] = None
     write_offs = [t for t in trades if t["writeOff"]]
 
     turnover = 0.0
@@ -216,8 +235,8 @@ def build_run(c, label, start, end, series, models, *, inherited_ok=False):
         "carriedOver": len([t for t in trades if t["inherited"]]),
         "wins": len(wins),
         "winRatePct": round(len(wins) / len(closed) * 100, 1) if closed else None,
-        "avgWinPct": round(sum(t["pnlPct"] for t in wins) / len(wins), 2) if wins else None,
-        "avgLossPct": round(sum(t["pnlPct"] for t in closed if t["pnlPct"] <= 0) / max(1, len(closed) - len(wins)), 2) if closed and len(closed) > len(wins) else None,
+        "grossWinRatePct": round(len(gross_wins) / len(closed) * 100, 1) if closed else None,
+        "feePct": ROUND_TRIP_FEE_PCT,
         "turnoverX": round(turnover, 2),
         "dailyVolumeX": [[d, round(v, 3)] for d, v in sorted(daily.items())],
         "equity": equity,
@@ -241,7 +260,7 @@ def violations(obj, path="$"):
         for k, v in obj.items():
             if k in FORBIDDEN_KEYS:
                 found.append(f"{path}.{k}: forbidden key")
-            if k == "reasoning" and isinstance(v, str) and AMOUNT.search(v):
+            if k in ("reasoning", "outlook") and isinstance(v, str) and (AMOUNT.search(v) or BARE_AMOUNT.search(v)):
                 found.append(f"{path}.{k}: unredacted amount")
             found += violations(v, f"{path}.{k}")
     elif isinstance(obj, list):
@@ -256,7 +275,11 @@ def controls():
         raise SystemExit("control failed: the leak check did not reject a planted order id and total value")
     if "15.64" in redact("Cash EUR 15.64, buy 6 EUR of XRP") or "6 EUR" in redact("buy 6 EUR of XRP"):
         raise SystemExit("control failed: redact() let an amount through")
-    if redact("RSI 63 at BB upper band, XRP/EUR +0.15%") != "RSI 63 at BB upper band, XRP/EUR +0.15%":
+    if redact("RSI 54.32, $3.48B ETF outflows") != "RSI 54.32, $3.48B ETF outflows":
+        raise SystemExit("control failed: redact() removed a market figure that is not a balance")
+    if "15.64" in redact("only 15.64 of cash to work with"):
+        raise SystemExit("control failed: redact() let a bare balance through")
+    if redact("RSI 63 at BB upper band, XRP/EUR +0.15%, volume 1.56x") != "RSI 63 at BB upper band, XRP/EUR +0.15%, volume 1.56x":
         raise SystemExit("control failed: redact() mangled a pair name or indicator")
     print("  controls: leak check rejects planted ids/amounts; redaction keeps indicators and pair names")
 
@@ -273,10 +296,24 @@ def main():
     models = Models(c.execute("select timestamp, model from ai_costs order by timestamp").fetchall())
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
 
+    decisions = []
+    if c.execute("select 1 from sqlite_master where type='table' and name='ai_decisions'").fetchone():
+        for (ts, model, decision, conf, why, outlook, regime, danger, sources) in c.execute(
+            """select timestamp, model, decision, confidence, reasoning, outlook, insight_regime,
+                      insight_danger, insight_sources from ai_decisions
+               where timestamp >= ? order by timestamp desc limit 30""", (RUN2_START,)):
+            decisions.append({
+                "at": iso(ts), "model": MODEL_NAMES.get(model, model), "decision": decision,
+                "confidence": None if conf is None else round(conf, 2),
+                "reasoning": redact(why), "outlook": redact(outlook),
+                "regime": redact(regime), "danger": redact(danger), "sources": redact(sources),
+            })
+
     data = {
         "generatedAt": iso(now),
         "source": "trading.db (read-only), live Binance Spot ledger, EUR pairs",
         "absoluteValuesShown": False,
+        "decisions": decisions,
         "current": build_run(c, "Run 2: Gemini 4 Neon", RUN2_START, "9999", series, models, inherited_ok=True),
         "previous": build_run(c, "Run 1: earlier models", RUN1_START, RUN1_END, series, models),
     }

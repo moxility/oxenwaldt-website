@@ -20,15 +20,17 @@ type Point = [string, number];
 type Trade = {
 	id: number; pair: string; opened: string; closed: string | null; entry: number; exit: number | null;
 	sizePct: number | null; pnlPct: number | null; closeReason: string | null; confidence: number | null;
-	model: string | null; closedBy: string | null; reasoning: string; inherited: boolean;
+	model: string | null; closedBy: string | null; reasoning: string; inherited: boolean; netPnlPct?: number;
 };
 type Run = {
 	label: string; start: string; end: string | null; models: string[]; returnPct: number | null;
-	maxDrawdownPct: number | null; closedTrades: number; wins: number; winRatePct: number | null;
-	avgWinPct: number | null; avgLossPct: number | null; turnoverX: number; dailyVolumeX: [string, number][];
+	maxDrawdownPct: number | null; closedTrades: number; wins: number; winRatePct: number | null; grossWinRatePct: number | null; feePct: number;
+	turnoverX: number; dailyVolumeX: [string, number][];
 	equity: Point[]; open: Trade[]; trades: Trade[]; tradeCount?: number; writeOffs: number; carriedOver: number;
 };
 
+type Decision = { at: string; model: string; decision: string; confidence: number | null; reasoning: string; outlook: string; regime: string; danger: string; sources: string };
+const decisions = (data.decisions ?? []) as Decision[];
 const cur = data.current as Run;
 const prev = data.previous as Run;
 
@@ -134,7 +136,7 @@ const live = cur.end && Date.now() - Date.parse(data.generatedAt) < 36 * 3600 * 
 				<h2 id="now">{cur.label}</h2>
 				<dl class="tiles">
 					<div><dt>Return since go-live</dt><dd class={tone(cur.returnPct)}>{pct(cur.returnPct)}</dd></div>
-					<div><dt>Win rate</dt><dd>{cur.winRatePct === null ? '–' : `${cur.winRatePct.toFixed(0)}%`}</dd><p>{cur.closedTrades ? `${cur.wins} of ${cur.closedTrades} closed trades` : 'no closed trades yet'}</p></div>
+					<div><dt>Win rate, after fees</dt><dd>{cur.winRatePct === null ? '–' : `${cur.winRatePct.toFixed(0)}%`}</dd><p>{cur.closedTrades ? `${cur.wins} of ${cur.closedTrades} closed trades; ${cur.grossWinRatePct?.toFixed(0)}% before fees` : 'no closed trades yet'}</p></div>
 					<div><dt>Volume traded</dt><dd>{cur.turnoverX.toFixed(2)}×</dd><p>the portfolio's value</p></div>
 					<div><dt>Worst drawdown</dt><dd class={tone(cur.maxDrawdownPct)}>{pct(cur.maxDrawdownPct)}</dd></div>
 					<div><dt>Open positions</dt><dd>{cur.open.length}</dd></div>
@@ -145,7 +147,7 @@ const live = cur.end && Date.now() - Date.parse(data.generatedAt) < 36 * 3600 * 
 					{curCurve ? (
 						<svg viewBox={`0 0 ${curCurve.w} ${curCurve.h}`} role="img" aria-label={`Equity curve from 100 to ${curCurve.last.toFixed(2)}`}>
 							<line class="base" x1={curCurve.pad} x2={curCurve.w - curCurve.pad} y1={curCurve.base} y2={curCurve.base} />
-							<text class="axis" x={curCurve.w - curCurve.pad} y={curCurve.base - 6} text-anchor="end">100</text>
+							<text class="axis" x={curCurve.pad} y={curCurve.base - 6}>100</text>
 							<path class="area" d={curCurve.area} />
 							<path class="line" d={curCurve.line} />
 							<circle class="end" cx={curCurve.lastX} cy={curCurve.lastY} r="4" />
@@ -166,21 +168,43 @@ const live = cur.end && Date.now() - Date.parse(data.generatedAt) < 36 * 3600 * 
 					</figure>
 				)}
 
+				{decisions.length > 0 && (
+					<>
+						<h3>What the model decided, cycle by cycle</h3>
+						<p class="hint">Most cycles end in HOLD. Each one shows what the model read in the news before it decided.</p>
+						<ol class="ledger decisions">
+							{decisions.slice(0, 12).map((d) => (
+								<li>
+									<div class="row">
+										<span class="pair">{d.decision}</span>
+										<span class="when">{oslo(d.at)} · {d.model}{d.confidence !== null ? ` · confidence ${(d.confidence * 100).toFixed(0)}%` : ''}</span>
+									</div>
+									{d.reasoning && <blockquote>“{finishSentence(d.reasoning)}”</blockquote>}
+									{(d.regime || d.sources) && (
+										<p class="note">{d.regime && <>Market read: {[d.regime, d.danger].filter(Boolean).map((x) => x.replace(/[.\s]+$/, '')).join('. ')}. </>}{d.sources && <>Sources: {d.sources.replace(/[.\s]+$/, '')}.</>}</p>
+									)}
+								</li>
+							))}
+						</ol>
+					</>
+				)}
+
 				<h3>Trades</h3>
 				{cur.open.length + cur.trades.length === 0 ? (
 					<p class="empty">No trades yet in this run. The model is watching the market and will only buy when it sees a setup that clears its own bar and the fee guard.</p>
 				) : (
 					<ol class="ledger">
 						{[...cur.open, ...cur.trades].map((t) => (
-							<li class={tone(t.pnlPct)}>
+							<li class={tone(t.netPnlPct ?? t.pnlPct)}>
 								<div class="row">
 									<span class="pair">{t.pair}</span>
 									<span class="when">Bought {oslo(t.opened)}{t.closed ? ` · sold ${oslo(t.closed)}` : ' · still open'}</span>
-									<span class="pnl">{t.closed ? pct(t.pnlPct) : 'open'}</span>
+									<span class="pnl">{t.closed ? `${pct(t.netPnlPct ?? t.pnlPct)} after fees` : 'open'}</span>
 								</div>
 								<div class="facts">
 									<span>Entry {price(t.entry)}</span>
 									{t.exit !== null && <span>Exit {price(t.exit)}</span>}
+									{t.closed && t.pnlPct !== null && <span>{pct(t.pnlPct)} before fees</span>}
 									{t.sizePct !== null && <span>Size {t.sizePct.toFixed(1)}% of portfolio</span>}
 									{t.closeReason && <span>{reasonLabel[t.closeReason] ?? t.closeReason}</span>}
 									{t.model && <span>Bought by {t.model}{t.confidence !== null ? ` · confidence ${(t.confidence * 100).toFixed(0)}%` : ''}</span>}
@@ -199,6 +223,8 @@ const live = cur.end && Date.now() - Date.parse(data.generatedAt) < 36 * 3600 * 
 					<li><strong>Market.</strong> Binance Spot, EUR pairs only. No leverage, no margin, no futures.</li>
 					<li><strong>Brain.</strong> Each cycle a technical scan of the market is handed to {cur.models[0] ?? 'Gemini 4 Neon'} in one call. It decides buy, sell or hold for every pair and has to say why.</li>
 					<li><strong>Guard rails.</strong> Rule-based risk limits sit outside the model: a stop-loss and take-profit on every position, a fee guard that refuses sells which would only pay the exchange, and a minimum size so no position becomes unsellable dust.</li>
+					<li><strong>Fees.</strong> The exchange takes about {cur.feePct}% on a round trip. Every result on this page is shown after that fee, because a trade that beats the market by less than the fee still loses money.</li>
+					<li><strong>Restarts.</strong> The bot was restarted several times on its first live night to fix problems. The curve is drawn from real portfolio snapshots, so a restart does not reset it.</li>
 					<li><strong>What is not shown.</strong> Absolute amounts, quantities and order numbers. Sizes and results are percentages of the portfolio.</li>
 				</ul>
 			</section>
@@ -208,12 +234,12 @@ const live = cur.end && Date.now() - Date.parse(data.generatedAt) < 36 * 3600 * 
 				<p>
 					The same bot ran from {day(prev.start)} to {prev.end ? day(prev.end) : '–'} on a mix of models
 					({prev.models.join(', ')}). The lesson was expensive and useful: it traded far too often. It
-					closed {prev.closedTrades.toLocaleString('en-GB')} trades (including {prev.writeOffs} dust write-offs: positions too small to sell), won {prev.winRatePct?.toFixed(0)}% of them, and
-					most exits landed inside the exchange fee. Those findings became the fee and dust guards above.
+					closed {prev.closedTrades.toLocaleString('en-GB')} trades (including {prev.writeOffs} dust write-offs: positions too small to sell), and only {prev.winRatePct?.toFixed(0)}% of them made money once the exchange fee was
+					paid ({prev.grossWinRatePct?.toFixed(0)}% before fees). Most exits landed inside that fee. Those findings became the fee and dust guards above.
 				</p>
 				<dl class="tiles small">
 					<div><dt>Return</dt><dd class={tone(prev.returnPct)}>{pct(prev.returnPct, 1)}</dd></div>
-					<div><dt>Win rate</dt><dd>{prev.winRatePct?.toFixed(0)}%</dd></div>
+					<div><dt>Win rate, after fees</dt><dd>{prev.winRatePct?.toFixed(0)}%</dd><p>{prev.grossWinRatePct?.toFixed(0)}% before fees</p></div>
 					<div><dt>Closed trades</dt><dd>{prev.closedTrades.toLocaleString('en-GB')}</dd></div>
 					<div><dt>Volume traded</dt><dd>{prev.turnoverX.toFixed(0)}×</dd></div>
 					<div><dt>Worst drawdown</dt><dd class={tone(prev.maxDrawdownPct)}>{pct(prev.maxDrawdownPct, 1)}</dd></div>
@@ -244,13 +270,13 @@ const live = cur.end && Date.now() - Date.parse(data.generatedAt) < 36 * 3600 * 
 				<details>
 					<summary>Last {prev.trades.length} of Run 1's {prev.closedTrades.toLocaleString('en-GB')} trades</summary>
 					<table class="history">
-						<thead><tr><th scope="col">Sold</th><th scope="col">Pair</th><th scope="col">P&amp;L</th><th scope="col">Exit</th><th scope="col">Model</th></tr></thead>
+						<thead><tr><th scope="col">Sold</th><th scope="col">Pair</th><th scope="col">P&amp;L after fees</th><th scope="col">Exit</th><th scope="col">Model</th></tr></thead>
 						<tbody>
 							{prev.trades.map((t) => (
 								<tr>
 									<td>{oslo(t.closed)}</td>
 									<td>{t.pair}</td>
-									<td class={tone(t.pnlPct)}>{pct(t.pnlPct)}</td>
+									<td class={tone(t.netPnlPct ?? t.pnlPct)}>{pct(t.netPnlPct ?? t.pnlPct)}</td>
 									<td>{t.closeReason ? reasonLabel[t.closeReason] ?? t.closeReason : '–'}</td>
 									<td>{t.model ?? '–'}</td>
 								</tr>
@@ -320,6 +346,7 @@ const live = cur.end && Date.now() - Date.parse(data.generatedAt) < 36 * 3600 * 
 	.ledger blockquote { margin: .6rem 0 0; padding: .1rem 0 .1rem .8rem; border-left: 2px solid var(--accent-light); color: var(--text); font-style: italic; }
 	.ledger .note { font-size: .82rem; color: var(--text-muted); margin: .5rem 0 0; }
 
+	.hint { color: var(--text-muted); font-size: .9rem; }
 	.how { padding-left: 1.1rem; }
 	.how li { margin: .5rem 0; }
 	details { margin-top: 1rem; }

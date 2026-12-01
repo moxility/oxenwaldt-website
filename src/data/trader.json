@@ -1,23 +1,36 @@
 {
- "generatedAt": "2026-12-01T00:37:35Z",
+ "generatedAt": "2026-12-01T00:42:52Z",
  "source": "trading.db (read-only), live Binance Spot ledger, EUR pairs",
  "absoluteValuesShown": false,
+ "decisions": [
+  {
+   "at": "2026-12-01T00:41:53Z",
+   "model": "Gemini 4 Neon",
+   "decision": "HOLD",
+   "confidence": null,
+   "reasoning": "SOL/EUR is the only pair with a bullish 1h trend, but it only meets 2 of 6 buy criteria with dead volume (0.02x), sell orderbook pressure, neutral RSI (48.92), and bearish macro/ETF headwinds contradicting a long entry.",
+   "outlook": "Market regime remains risk-off amid extreme fear, persistent ETF outflows, and upcoming macro volatility, warranting full cash patience until clear oversold, high-volume, trend-aligned setups emerge.",
+   "regime": "risk-off - Extreme Fear (10-20), $5.78B November BTC ETF outflows, and an expected Dec 9 Fed rate hike keep crypto defensive.",
+   "danger": "Relentless spot ETF redemptions combined with high futures open interest (~681k BTC) and an expected Dec 9 Fed hike risk another liquidation cascade.",
+   "sources": "FXStreet, Bitcoin.com, CoinMarketCap"
+  }
+ ],
  "current": {
   "label": "Run 2: Gemini 4 Neon",
   "start": "2026-12-01T00:20:00Z",
-  "end": "2026-12-01T00:36:49Z",
+  "end": "2026-12-01T00:41:55Z",
   "models": [
    "Gemini 4 Neon"
   ],
-  "returnPct": 0.09,
+  "returnPct": 0.08,
   "maxDrawdownPct": -0.03,
   "closedTrades": 0,
   "writeOffs": 0,
   "carriedOver": 1,
   "wins": 0,
   "winRatePct": null,
-  "avgWinPct": null,
-  "avgLossPct": null,
+  "grossWinRatePct": null,
+  "feePct": 0.2,
   "turnoverX": 0.16,
   "dailyVolumeX": [
    [
@@ -53,6 +66,14 @@
    [
     "2026-12-01T00:36:49Z",
     100.09
+   ],
+   [
+    "2026-12-01T00:40:45Z",
+    100.08
+   ],
+   [
+    "2026-12-01T00:41:55Z",
+    100.08
    ]
   ],
   "open": [],
@@ -64,7 +85,7 @@
     "closed": "2026-12-01T00:23:40Z",
     "entry": 1.2118,
     "exit": 0.8598,
-    "sizePct": 18.2,
+    "sizePct": null,
     "pnlPct": -29.05,
     "closeReason": "dust_auto_close",
     "confidence": 0.62,
@@ -72,7 +93,8 @@
     "closedBy": "rule",
     "reasoning": "AI SOTA: Only pair not yet overbought (RSI 68.1), strongest relative volume at 0.79x with",
     "inherited": true,
-    "writeOff": true
+    "writeOff": true,
+    "netPnlPct": -29.25
    }
   ]
  },
@@ -91,10 +113,10 @@
   "closedTrades": 1064,
   "writeOffs": 38,
   "carriedOver": 0,
-  "wins": 298,
-  "winRatePct": 28.0,
-  "avgWinPct": 0.36,
-  "avgLossPct": -0.23,
+  "wins": 81,
+  "winRatePct": 7.6,
+  "grossWinRatePct": 28.0,
+  "feePct": 0.2,
   "turnoverX": 370.66,
   "dailyVolumeX": [
    [
@@ -1109,7 +1131,8 @@
     "closedBy": null,
     "reasoning": "AI SOTA: Only pair not overbought (RSI 64.5) with bullish MACD, EMA uptrend, and orderboo",
     "inherited": false,
-    "writeOff": false
+    "writeOff": false,
+    "netPnlPct": 0.9
    },
    {
     "id": 1949,
@@ -1118,7 +1141,7 @@
     "closed": "2026-03-02T14:50:49Z",
     "entry": 70.85,
     "exit": 73.28,
-    "sizePct": 18.4,
+    "sizePct": null,
     "pnlPct": 3.43,
     "closeReason": "dust_loss",
     "confidence": 0.62,
@@ -1126,7 +1149,8 @@
     "closedBy": "rule",
     "reasoning": "AI SOTA: Cleanest bullish setup: MACD bullish crossover, EMA bull, BB mid with room to up",
     "inherited": false,
-    "writeOff": true
+    "writeOff": true,
+    "netPnlPct": 3.23
    },
    {
     "id": 2086,
@@ -1143,7 +1167,8 @@
     "closedBy": null,
     "reasoning": "AI SOTA: RSI 34.92 with massive 4.82x volume spike at BB mid indicates heavy accumulation",
     "inherited": false,
-    "writeOff": false
+    "writeOff": false,
+    "netPnlPct": -0.2
    },
    {
     "id": 2085,
@@ -1160,7 +1185,8 @@
     "closedBy": "rule",
     "reasoning": "AI SOTA: RSI 33.16 near oversold with 4.16x volume surge at BB lower band suggests capitu",
     "inherited": false,
-    "writeOff": false
+    "writeOff": false,
+    "netPnlPct": -0.2
    },
    {
     "id": 2081,
@@ -1177,7 +1203,8 @@
     "closedBy": null,
     "reasoning": "AI SOTA: Only pair touching BB lower band with highest relative volume (0.44x) and orderb",
     "inherited": false,
-    "writeOff": false
+    "writeOff": false,
+    "netPnlPct": -0.81
    },
    {
     "id": 2082,
@@ -1194,7 +1221,8 @@
     "closedBy": null,
     "reasoning": "AI SOTA: Deepest 24h drawdown (-3.8%) with RSI 38.88 nearing oversold and orderbook buy w",
     "inherited": false,
-    "writeOff": false
+    "writeOff": false,
+    "netPnlPct": -0.6
    },
    {
     "id": 2077,
@@ -1211,7 +1239,8 @@
     "closedBy": null,
     "reasoning": "AI SOTA: Trading at BB lower band with 1.61x elevated volume suggesting selling exhaustio",
     "inherited": false,
-    "writeOff": false
+    "writeOff": false,
+    "netPnlPct": -0.24
    },
    {
     "id": 2078,
@@ -1226,9 +1255,10 @@
     "confidence": 0.6,
     "model": "Claude Opus 4.6",
     "closedBy": null,
-    "reasoning": "AI SOTA: Lowest RSI at 40.07 with orderbook buy pressure and slight positive ROC indicati",
+    "reasoning": "AI SOTA: Lowest RSI at [amount] with orderbook buy pressure and slight positive ROC indicati",
     "inherited": false,
-    "writeOff": false
+    "writeOff": false,
+    "netPnlPct": -0.19
    },
    {
     "id": 2074,
@@ -1245,7 +1275,8 @@
     "closedBy": null,
     "reasoning": "AI SOTA: LINK RSI 39.25 is lowest of all pairs with orderbook showing buy pressure, sugge",
     "inherited": false,
-    "writeOff": false
+    "writeOff": false,
+    "netPnlPct": -0.2
    },
    {
     "id": 2073,
@@ -1262,7 +1293,8 @@
     "closedBy": null,
     "reasoning": "AI SOTA: ADA at BB lower band with 1.54x volume surge and RSI 42.97 approaching oversold",
     "inherited": false,
-    "writeOff": false
+    "writeOff": false,
+    "netPnlPct": -0.2
    },
    {
     "id": 2069,
@@ -1279,7 +1311,8 @@
     "closedBy": null,
     "reasoning": "AI SOTA: Touching lower Bollinger Band with 1.51x elevated volume and buy-side orderbook",
     "inherited": false,
-    "writeOff": false
+    "writeOff": false,
+    "netPnlPct": -0.16
    },
    {
     "id": 2070,
@@ -1296,7 +1329,8 @@
     "closedBy": null,
     "reasoning": "AI SOTA: Relative strength leader (-0.9% vs -2.5 to -3.3% alts) with buy-side orderbook a",
     "inherited": false,
-    "writeOff": false
+    "writeOff": false,
+    "netPnlPct": -0.15
    },
    {
     "id": 2066,
@@ -1313,7 +1347,8 @@
     "closedBy": null,
     "reasoning": "AI SOTA: Touching BB lower band with lowest RSI (39.75) and 1.58x volume provides a textb",
     "inherited": false,
-    "writeOff": false
+    "writeOff": false,
+    "netPnlPct": -0.16
    },
    {
     "id": 2065,
@@ -1330,7 +1365,8 @@
     "closedBy": null,
     "reasoning": "AI SOTA: Extraordinary 5.85x volume spike with buy-side orderbook pressure at depressed l",
     "inherited": false,
-    "writeOff": false
+    "writeOff": false,
+    "netPnlPct": -0.34
    },
    {
     "id": 2061,
@@ -1347,7 +1383,8 @@
     "closedBy": null,
     "reasoning": "AI SOTA: Massive 4.66x volume spike with buy orderbook pressure and price stabilization (",
     "inherited": false,
-    "writeOff": false
+    "writeOff": false,
+    "netPnlPct": -0.06
    },
    {
     "id": 2062,
@@ -1364,7 +1401,8 @@
     "closedBy": null,
     "reasoning": "AI SOTA: Strongest positive ROC (0.35%) among oversold peers with buy orderbook pressure",
     "inherited": false,
-    "writeOff": false
+    "writeOff": false,
+    "netPnlPct": -0.07
    },
    {
     "id": 2059,
@@ -1381,7 +1419,8 @@
     "closedBy": null,
     "reasoning": "AI SOTA: Orderbook buy pressure with strongest 5m ROC (+0.87%) signals early bounce off a",
     "inherited": false,
-    "writeOff": false
+    "writeOff": false,
+    "netPnlPct": -0.2
    },
    {
     "id": 2057,
@@ -1398,7 +1437,8 @@
     "closedBy": null,
     "reasoning": "AI SOTA: BB lower band touch with orderbook buy pressure and deepest 24h drop (-3.4%) set",
     "inherited": false,
-    "writeOff": false
+    "writeOff": false,
+    "netPnlPct": -0.16
    },
    {
     "id": 2055,
@@ -1415,7 +1455,8 @@
     "closedBy": null,
     "reasoning": "AI SOTA: BB lower band touch with orderbook buy pressure sets up a mean-reversion scalp a",
     "inherited": false,
-    "writeOff": false
+    "writeOff": false,
+    "netPnlPct": -0.24
    },
    {
     "id": 2053,
@@ -1432,7 +1473,8 @@
     "closedBy": null,
     "reasoning": "AI SOTA: BB lower band touch with orderbook buy pressure on deepest 24h dip (-3.5%) offer",
     "inherited": false,
-    "writeOff": false
+    "writeOff": false,
+    "netPnlPct": -0.2
    },
    {
     "id": 2049,
@@ -1449,7 +1491,8 @@
     "closedBy": null,
     "reasoning": "AI SOTA: RSI 43 approaching oversold with orderbook buy pressure and highest relative vol",
     "inherited": false,
-    "writeOff": false
+    "writeOff": false,
+    "netPnlPct": -0.04
    },
    {
     "id": 2050,
@@ -1466,7 +1509,8 @@
     "closedBy": null,
     "reasoning": "AI SOTA: RSI 40 with orderbook buy pressure and largest 24h drawdown (-3.6%) creates mean",
     "inherited": false,
-    "writeOff": false
+    "writeOff": false,
+    "netPnlPct": -0.04
    },
    {
     "id": 2047,
@@ -1483,7 +1527,8 @@
     "closedBy": null,
     "reasoning": "AI SOTA: BB lower band touch with 2.84x volume spike and orderbook buy pressure signals m",
     "inherited": false,
-    "writeOff": false
+    "writeOff": false,
+    "netPnlPct": -0.2
    },
    {
     "id": 2045,
@@ -1500,7 +1545,8 @@
     "closedBy": null,
     "reasoning": "AI SOTA: Lowest RSI (38.45) approaching oversold with buy-side orderbook pressure and rel",
     "inherited": false,
-    "writeOff": false
+    "writeOff": false,
+    "netPnlPct": -0.17
    },
    {
     "id": 2043,
@@ -1517,7 +1563,8 @@
     "closedBy": null,
     "reasoning": "AI SOTA: Volume spike 2.68x at lower Bollinger Band with buy-side orderbook pressure sugg",
     "inherited": false,
-    "writeOff": false
+    "writeOff": false,
+    "netPnlPct": -0.24
    },
    {
     "id": 2039,
@@ -1534,7 +1581,8 @@
     "closedBy": null,
     "reasoning": "AI SOTA: RSI 31.43 nearing extreme oversold at BB lower band with highest relative volume",
     "inherited": false,
-    "writeOff": false
+    "writeOff": false,
+    "netPnlPct": 0.01
    },
    {
     "id": 2040,
@@ -1551,7 +1599,8 @@
     "closedBy": null,
     "reasoning": "AI SOTA: Deepest 24h decline (-4.2%) with orderbook buy pressure emerging despite bearish",
     "inherited": false,
-    "writeOff": false
+    "writeOff": false,
+    "netPnlPct": -0.17
    },
    {
     "id": 2032,
@@ -1568,7 +1617,8 @@
     "closedBy": null,
     "reasoning": "AI SOTA: RSI 29.21 extreme oversold at BB lower band is a textbook mean-reversion bounce",
     "inherited": false,
-    "writeOff": false
+    "writeOff": false,
+    "netPnlPct": -0.16
    },
    {
     "id": 2036,
@@ -1585,7 +1635,8 @@
     "closedBy": null,
     "reasoning": "AI SOTA: RSI 29.47 extreme oversold with orderbook buy pressure signals mean-reversion bo",
     "inherited": false,
-    "writeOff": false
+    "writeOff": false,
+    "netPnlPct": -0.24
    },
    {
     "id": 2034,
@@ -1602,7 +1653,8 @@
     "closedBy": null,
     "reasoning": "AI SOTA: RSI 29.92 breaching oversold threshold with 1.48x above-average volume and buy-s",
     "inherited": false,
-    "writeOff": false
+    "writeOff": false,
+    "netPnlPct": -0.16
    },
    {
     "id": 2031,
@@ -1619,7 +1671,8 @@
     "closedBy": null,
     "reasoning": "AI SOTA: RSI 29.73 deeply oversold on 5min with neutral orderbook and smallest 24h drawdo",
     "inherited": false,
-    "writeOff": false
+    "writeOff": false,
+    "netPnlPct": -0.17
    },
    {
     "id": 2023,
@@ -1636,7 +1689,8 @@
     "closedBy": "rule",
     "reasoning": "AI SOTA: RSI 30.6 near extreme oversold at BB lower band with 1.82x volume spike and buy-",
     "inherited": false,
-    "writeOff": false
+    "writeOff": false,
+    "netPnlPct": -0.37
    },
    {
     "id": 2028,
@@ -1653,7 +1707,8 @@
     "closedBy": null,
     "reasoning": "AI SOTA: Only pair with above-average volume (1.59x) plus OB buy pressure near oversold R",
     "inherited": false,
-    "writeOff": false
+    "writeOff": false,
+    "netPnlPct": -0.47
    },
    {
     "id": 2026,
@@ -1670,7 +1725,8 @@
     "closedBy": null,
     "reasoning": "AI SOTA: Lowest RSI (32.37) across all pairs with orderbook buy pressure signals mean-rev",
     "inherited": false,
-    "writeOff": false
+    "writeOff": false,
+    "netPnlPct": -0.47
    },
    {
     "id": 2024,
@@ -1687,7 +1743,8 @@
     "closedBy": null,
     "reasoning": "AI SOTA: RSI 30.2 touching oversold threshold with buy orderbook support and 0.9x volume,",
     "inherited": false,
-    "writeOff": false
+    "writeOff": false,
+    "netPnlPct": -0.1
    },
    {
     "id": 2020,
@@ -1704,7 +1761,8 @@
     "closedBy": null,
     "reasoning": "AI SOTA: RSI 30.06 at BB lower band with orderbook buy pressure — classic mean reversion",
     "inherited": false,
-    "writeOff": false
+    "writeOff": false,
+    "netPnlPct": -0.27
    },
    {
     "id": 2014,
@@ -1721,7 +1779,8 @@
     "closedBy": "rule",
     "reasoning": "AI SOTA: BB lower band touch with orderbook buy pressure is a textbook bounce setup; RSI",
     "inherited": false,
-    "writeOff": false
+    "writeOff": false,
+    "netPnlPct": -0.68
    },
    {
     "id": 2018,
@@ -1738,7 +1797,8 @@
     "closedBy": null,
     "reasoning": "AI SOTA: RSI 26.97 deeply oversold below 30 with orderbook buy pressure — textbook mean-r",
     "inherited": false,
-    "writeOff": false
+    "writeOff": false,
+    "netPnlPct": -0.22
    },
    {
     "id": 2016,
@@ -1755,7 +1815,8 @@
     "closedBy": null,
     "reasoning": "AI SOTA: ETH RSI 30.72 is at extreme oversold threshold with -2.3% 24h drop, mean reversi",
     "inherited": false,
-    "writeOff": false
+    "writeOff": false,
+    "netPnlPct": -0.36
    },
    {
     "id": 2013,
@@ -1772,7 +1833,8 @@
     "closedBy": null,
     "reasoning": "AI SOTA: RSI 28.93 is extreme oversold below 30 threshold on 5min, prime mean-reversion b",
     "inherited": false,
-    "writeOff": false
+    "writeOff": false,
+    "netPnlPct": -0.08
    }
   ],
   "tradeCount": 1064
