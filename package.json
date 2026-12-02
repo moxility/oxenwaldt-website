@@ -20,6 +20,7 @@
 		"apps:check-resume": "node scripts/check-resume-downloads.mjs",
 		"apps:check-head": "node scripts/check-head.mjs",
 		"apps:check-a11y": "node scripts/check-a11y.mjs",
+		"apps:check-content": "node scripts/check-content.mjs",
     "apps:check-store": "node scripts/check-store-links.mjs",
     "site:images": "node scripts/make-site-images.mjs",
     "site:share-card": "node scripts/make-main-share-card.mjs",
