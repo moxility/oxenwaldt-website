@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,400&display=block">
+<link rel="stylesheet" href="card-base.css">
+<script src="card-fonts.js" defer></script>
+<style>
+	/* Navy card with a screen-recording frame: the post is a demo. */
+	body { flex-direction: row; align-items: center; justify-content: space-between; gap: 60px; }
+	.left { width: 620px; flex: none; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+	h1 { font-size: 58px; }
+	.eyebrow { white-space: nowrap; letter-spacing: 0.08em; font-size: 22px; }
+	.win { width: 640px; height: 420px; border-radius: 14px; background: #F4F1EC; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4); position: relative; }
+	.chrome { height: 44px; background: #DDD8CE; display: flex; align-items: center; gap: 10px; padding-left: 18px; }
+	.chrome i { width: 14px; height: 14px; border-radius: 50%; background: #B9B2A5; display: block; }
+	.lines { padding: 34px 40px; }
+	.lines div { height: 18px; border-radius: 9px; background: #E3DED4; margin-bottom: 20px; }
+	.play { position: absolute; left: 50%; top: 55%; transform: translate(-50%, -50%); width: 130px; height: 130px; border-radius: 50%; background: #A25525; box-shadow: 0 10px 30px rgba(162, 85, 37, 0.45); }
+	.play::after { content: ''; position: absolute; left: 50px; top: 36px; border-left: 46px solid #FFF8F0; border-top: 29px solid transparent; border-bottom: 29px solid transparent; }
+	.rec { position: absolute; right: 20px; top: 12px; font-size: 18px; color: #A25525; font-weight: 700; letter-spacing: 0.08em; }
+	.kicker { font-size: 40px; }
+</style>
+</head><body>
+	<div class="left">
+		<div class="eyebrow">Copilot Cowork · a demo from my own day</div>
+		<h1>It has genuinely changed how I approach work.</h1>
+		<div class="kicker">This is best seen in action.</div>
+		<div class="site">oxenwaldt.com</div>
+	</div>
+	<div class="win">
+		<div class="chrome"><i></i><i></i><i></i></div>
+		<div class="rec">● DEMO</div>
+		<div class="lines"><div style="width:70%"></div><div style="width:90%"></div><div style="width:55%"></div><div style="width:80%"></div><div style="width:65%"></div><div style="width:85%"></div></div>
+		<div class="play"></div>
+	</div>
+</body></html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,400&display=block">
+<link rel="stylesheet" href="card-base.css">
+<script src="card-fonts.js" defer></script>
+<style>
+	/* Navy-to-copper card: a full stack, from data bits at the bottom to humans at the top. */
+	body { background: linear-gradient(160deg, #111E36 0%, #111E36 45%, #5A3A2E 100%); flex-direction: row; align-items: center; justify-content: space-between; gap: 70px; }
+	.left { width: 760px; flex: none; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+	h1 { font-size: 64px; }
+	.stack { width: 440px; display: flex; flex-direction: column; gap: 10px; }
+	.layer { height: 66px; border-radius: 8px; display: flex; align-items: center; padding: 0 24px; font-size: 28px; font-weight: 600; }
+	.top { background: #E3A06B; color: #111E36; font-family: 'Newsreader', Georgia, serif; font-size: 40px; }
+	.mid { background: rgba(244, 241, 236, 0.12); }
+	.bot { background: rgba(244, 241, 236, 0.06); color: #8C97AD; font-family: 'Courier New', monospace; font-weight: 400; letter-spacing: 0.08em; }
+	.kicker { font-size: 38px; }
+</style>
+</head><body>
+	<div class="left">
+		<div class="eyebrow">Podcast · with Paulina Modlitba</div>
+		<h1>When AI makes us more human, and people partner with AI.</h1>
+		<div class="kicker">A full-stack expert in AI, from data bits to humans.</div>
+		<div class="site">oxenwaldt.com</div>
+	</div>
+	<div class="stack">
+		<div class="layer top">humans</div>
+		<div class="layer mid" style="opacity:0.9"></div>
+		<div class="layer mid" style="opacity:0.7"></div>
+		<div class="layer mid" style="opacity:0.5"></div>
+		<div class="layer bot">01101001 data bits</div>
+	</div>
+</body></html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,400&display=block">
+<link rel="stylesheet" href="card-base.css">
+<script src="card-fonts.js" defer></script>
+<style>
+	/* White card: a project line that ends at go-live, against a loop that does not end. */
+	body { background: #FFFFFF; color: #111E36; }
+	.eyebrow { color: #A25525; }
+	h1 { font-size: 76px; }
+	.pair2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: 80px; align-items: end; }
+	.cap { font-size: 26px; letter-spacing: 0.06em; text-transform: uppercase; color: #6B7790; margin-top: 16px; }
+	.cap b { display: block; text-transform: none; letter-spacing: 0; font-size: 32px; color: #111E36; margin-top: 6px; }
+	.loopcap b { color: #A25525; }
+	.site { color: #6B7790; }
+	.kicker { color: #A25525; }
+</style>
+</head><body>
+	<div class="eyebrow">Welcome to continuous transformation</div>
+	<h1>There is no "post-transformation" state.</h1>
+	<div class="pair2">
+		<div>
+			<svg width="560" height="150" viewBox="0 0 560 150" aria-hidden="true">
+				<line x1="10" y1="110" x2="440" y2="110" stroke="#8C97AD" stroke-width="8" stroke-linecap="round"/>
+				<line x1="440" y1="110" x2="440" y2="30" stroke="#111E36" stroke-width="6"/>
+				<path d="M440 30 L520 48 L440 66 Z" fill="#111E36"/>
+				<line x1="470" y1="86" x2="540" y2="136" stroke="#A25525" stroke-width="7" stroke-linecap="round"/>
+				<line x1="540" y1="86" x2="470" y2="136" stroke="#A25525" stroke-width="7" stroke-linecap="round"/>
+			</svg>
+			<div class="cap">The old model<b>Go-live = done</b></div>
+		</div>
+		<div>
+			<svg width="560" height="150" viewBox="0 0 560 150" aria-hidden="true">
+				<path d="M140 75 C140 20, 260 20, 280 75 C300 130, 420 130, 420 75 C420 20, 300 20, 280 75 C260 130, 140 130, 140 75 Z" fill="none" stroke="#A25525" stroke-width="9"/>
+				<path d="M405 40 L432 70 L398 76 Z" fill="#A25525"/>
+			</svg>
+			<div class="cap loopcap">The new reality<b>Change is the constant</b></div>
+		</div>
+	</div>
+	<div class="foot">
+		<div class="kicker">Build for change, not stability.</div>
+		<div class="site">oxenwaldt.com</div>
+	</div>
+</body></html>
