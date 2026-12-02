@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,400&display=block">
+<link rel="stylesheet" href="card-base.css">
+<script src="card-fonts.js" defer></script>
+<style>
+	/* Navy card with a token receipt that charges the same for working code and for errors. */
+	body { flex-direction: row; align-items: center; justify-content: space-between; gap: 70px; }
+	.left { width: 760px; flex: none; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+	h1 { font-size: 56px; }
+	.kicker { font-size: 38px; }
+	.rcpt { width: 440px; background: #F4F1EC; color: #111E36; padding: 34px 34px 40px; font-family: 'Courier New', monospace; font-size: 24px; transform: rotate(2deg); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4); clip-path: polygon(0 0, 100% 0, 100% 96%, 95% 100%, 90% 96%, 85% 100%, 80% 96%, 75% 100%, 70% 96%, 65% 100%, 60% 96%, 55% 100%, 50% 96%, 45% 100%, 40% 96%, 35% 100%, 30% 96%, 25% 100%, 20% 96%, 15% 100%, 10% 96%, 5% 100%, 0 96%); }
+	.rcpt .h { text-align: center; font-weight: 700; letter-spacing: 0.1em; margin-bottom: 20px; }
+	.rcpt .l { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 2px dashed #C9C2B5; }
+	.rcpt .l.bad { color: #A25525; }
+	.rcpt .t { display: flex; justify-content: space-between; margin-top: 18px; font-weight: 700; }
+</style>
+</head><body>
+	<div class="left">
+		<div class="eyebrow">The ROI of a token</div>
+		<h1>What if LLM providers credited us for every buggy line of code their AI generates?</h1>
+		<div class="kicker">The current model values the attempt, not the outcome.</div>
+		<div class="site">oxenwaldt.com</div>
+	</div>
+	<div class="rcpt">
+		<div class="h">TOKEN RECEIPT</div>
+		<div class="l"><span>Working code</span><span>charged</span></div>
+		<div class="l bad"><span>Hallucinated error</span><span>charged</span></div>
+
+		<div class="t"><span>Credit</span><span>0.00</span></div>
+	</div>
+</body></html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,400&display=block">
+<link rel="stylesheet" href="card-base.css">
+<script src="card-fonts.js" defer></script>
+<style>
+	/* Copper card: a room of attendees seen as dots, rows filling up. */
+	body { background: #A25525; color: #FFF8F0; }
+	.eyebrow { color: #FFE2C7; }
+	h1 { font-size: 92px; }
+	.room { display: grid; grid-template-columns: repeat(26, 22px); gap: 14px; }
+	.room i { width: 22px; height: 22px; border-radius: 50%; background: rgba(255, 248, 240, 0.85); display: block; }
+	.room i.e { background: rgba(17, 30, 54, 0.25); }
+	.kicker { color: #111E36; font-style: normal; font-weight: 600; font-size: 36px; max-width: 1050px; }
+	.site { color: #FFE2C7; }
+</style>
+</head><body>
+	<div class="eyebrow">AI adoption event</div>
+	<h1>What an incredible AI adoption event!</h1>
+	<div class="room" id="r"></div>
+	<div class="foot">
+		<div class="kicker">AI innovation that delivers real value to companies today.</div>
+		<div class="site">oxenwaldt.com</div>
+	</div>
+	<script>
+		const r = document.getElementById('r');
+		for (let i = 0; i < 78; i++) { const d = document.createElement('i'); if ([5, 19, 33, 47, 60, 71, 76].includes(i)) d.className = 'e'; r.appendChild(d); }
+	</script>
+</body></html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,400&display=block">
+<link rel="stylesheet" href="card-base.css">
+<script src="card-fonts.js" defer></script>
+<style>
+	/* Cream card: ten projects, seven of them crossed out. */
+	body { background: #F4F1EC; color: #111E36; flex-direction: row; align-items: center; justify-content: space-between; gap: 60px; }
+	.left { width: 740px; flex: none; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+	.eyebrow { color: #A25525; }
+	h1 { font-size: 66px; }
+	.kicker { color: #A25525; font-size: 40px; }
+	.site { color: #6B7790; }
+	.proj { display: grid; grid-template-columns: repeat(5, 96px); gap: 18px; }
+	.p { width: 96px; height: 96px; border-radius: 14px; background: #111E36; position: relative; }
+	.p.f { background: #DED7CB; }
+	.p.f::before, .p.f::after { content: ''; position: absolute; left: 14px; right: 14px; top: 44px; height: 8px; border-radius: 4px; background: #A25525; }
+	.p.f::before { transform: rotate(45deg); } .p.f::after { transform: rotate(-45deg); }
+	.cap { font-size: 26px; color: #4A5468; margin-top: 22px; }
+	.cap b { color: #A25525; font-size: 40px; }
+</style>
+</head><body>
+	<div class="left">
+		<div class="eyebrow">Future Bytes · with Michael Simms</div>
+		<h1>Why more than 70% of AI projects fail. Hint: it's not the tech.</h1>
+		<div class="kicker">It's poor data readiness.</div>
+		<div class="site">oxenwaldt.com</div>
+	</div>
+	<div>
+		<div class="proj"><div class="p f"></div><div class="p"></div><div class="p f"></div><div class="p f"></div><div class="p f"></div><div class="p f"></div><div class="p"></div><div class="p f"></div><div class="p"></div><div class="p f"></div></div>
+		<div class="cap"><b>7 in 10</b> AI projects fail</div>
+	</div>
+</body></html>
