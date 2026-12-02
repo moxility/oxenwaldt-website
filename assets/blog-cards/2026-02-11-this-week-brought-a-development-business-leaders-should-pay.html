@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,400&display=block">
+<link rel="stylesheet" href="card-base.css">
+<script src="card-fonts.js" defer></script>
+<style>
+	/* Navy card: a grid of app tiles, one by one going dark. Illustrative. */
+	body { flex-direction: row; align-items: center; justify-content: space-between; gap: 70px; }
+	.left { width: 720px; flex: none; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+	h1 { font-size: 70px; }
+	.tiles { display: grid; grid-template-columns: repeat(5, 92px); gap: 16px; }
+	.tiles i { display: block; width: 92px; height: 92px; border-radius: 20px; background: #6B7790; }
+	.tiles i.gone { background: transparent; border: 3px dashed #3A4763; }
+	.tiles i.ai { background: #E3A06B; }
+</style>
+</head><body>
+	<div class="left">
+		<div class="eyebrow">This week, for business leaders</div>
+		<h1>How fast is AI replacing specialised software?</h1>
+		<div class="site">oxenwaldt.com</div>
+	</div>
+	<div class="tiles">
+		<i></i><i></i><i class="gone"></i><i></i><i class="gone"></i>
+		<i class="gone"></i><i></i><i class="gone"></i><i class="gone"></i><i></i>
+		<i></i><i class="gone"></i><i class="ai"></i><i class="gone"></i><i class="gone"></i>
+		<i class="gone"></i><i class="gone"></i><i></i><i class="gone"></i><i></i>
+	</div>
+</body></html>

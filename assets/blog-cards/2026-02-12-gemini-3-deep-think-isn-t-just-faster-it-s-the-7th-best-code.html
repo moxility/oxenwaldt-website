@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,400&display=block">
+<link rel="stylesheet" href="card-base.css">
+<script src="card-fonts.js" defer></script>
+<style>
+	/* White card: three figures from the post, each in its own cell. */
+	body { background: #FFFFFF; color: #111E36; }
+	.eyebrow { color: #A25525; }
+	h1 { font-size: 64px; }
+	.grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 28px; }
+	.cell { border-top: 6px solid #111E36; padding-top: 18px; }
+	.cell.hot { border-color: #A25525; }
+	.n { font-size: 74px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+	.cell.hot .n { color: #A25525; }
+	.n small { font-size: 40px; color: #8C97AD; font-weight: 600; }
+	.c { font-size: 24px; color: #4A5468; margin-top: 12px; line-height: 1.35; }
+	.kicker { color: #A25525; font-size: 40px; }
+	.site { color: #6B7790; }
+</style>
+</head><body>
+	<div class="eyebrow">Gemini 3 Deep Think</div>
+	<h1>Isn't just faster.<br>It's the 7th best coder in the world.</h1>
+	<div class="grid">
+		<div class="cell hot"><div class="n">138,000 <small>&rarr;</small> 96</div><div class="c">reasoning tokens per task</div></div>
+		<div class="cell"><div class="n">&minus;82%</div><div class="c">cost per task, in three months</div></div>
+		<div class="cell"><div class="n">0.01%</div><div class="c">top, in competitive coding</div></div>
+	</div>
+	<div class="foot">
+		<div class="kicker">We'll need new benchmarks soon.</div>
+		<div class="site">oxenwaldt.com</div>
+	</div>
+</body></html>

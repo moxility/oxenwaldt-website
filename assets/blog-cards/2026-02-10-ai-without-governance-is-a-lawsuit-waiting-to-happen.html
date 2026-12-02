@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,400&display=block">
+<link rel="stylesheet" href="card-base.css">
+<script src="card-fonts.js" defer></script>
+<style>
+	/* Navy card: the four governance layers stacked. */
+	body { flex-direction: row; align-items: center; justify-content: space-between; gap: 70px; }
+	.left { width: 700px; flex: none; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+	h1 { font-size: 66px; }
+	.stack { width: 520px; display: flex; flex-direction: column; gap: 12px; }
+	.l { padding: 22px 28px; border-radius: 10px; font-size: 30px; font-weight: 600; display: flex; justify-content: space-between; align-items: baseline; }
+	.l span { font-size: 21px; font-weight: 400; opacity: 0.85; }
+	.l1 { background: #E3A06B; color: #111E36; }
+	.l2 { background: #C9874F; color: #111E36; }
+	.l3 { background: #4A5875; color: #F4F1EC; }
+	.l4 { background: #2A3650; color: #F4F1EC; }
+	.kicker { font-size: 38px; }
+</style>
+</head><body>
+	<div class="left">
+		<div class="eyebrow">Responsible AI</div>
+		<h1>AI without governance is a lawsuit waiting to happen.</h1>
+		<div class="kicker">Built in, not bolted on.</div>
+		<div class="site">oxenwaldt.com</div>
+	</div>
+	<div class="stack">
+		<div class="l l1">Ethics <span>human oversight</span></div>
+		<div class="l l2">Compliance <span>EU AI Act, audit trails</span></div>
+		<div class="l l3">Operational <span>monitoring, incidents</span></div>
+		<div class="l l4">Technical <span>lineage, security</span></div>
+	</div>
+</body></html>
