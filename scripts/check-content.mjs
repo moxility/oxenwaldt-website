@@ -9,7 +9,10 @@
  * 1. A TITLE THAT LOST PUNCTUATION OR WAS CUT MID-WORD by the LinkedIn importer, measured
  *    against the post's own first line. 24 titles were repaired (LA-351, LA-393, 76f3083):
  *    "AIs Real-World Impact Moving Beyond the Hype" for "AI's Real-World Impact: Moving Beyond
- *    the Hype", and "...Lessons from Microsofts Transfor" cut at 60 characters.
+ *    the Hype", and "...Lessons from Microsofts Transfor" cut at 60 characters. The importer
+ *    also cut on a word boundary, so a title can stop mid-sentence with no broken word ("Join me
+ *    for a weekly breakdown of what truly matters in the"), and it dropped commas and decimal
+ *    points ("Claude 37 Sonnet" for 3.7). The first version of this check missed those three.
  * 2. LINKEDIN FAKE STYLING: Unicode mathematical bold/italic letters and small capitals, which a
  *    screen reader spells out and search does not match. 1484 + 190 characters removed
  *    (2fe5510, f9af124).
@@ -22,8 +25,9 @@
  *
  * Deliberately NOT rejected, each measured on the corpus: a title that is the first clause of a
  * longer opening sentence ("This is an important message from a business leader. Technologies
- * alone..."), a trailing "!" or emoji the title drops, an em dash the title turns into a comma
- * (his no-em-dash rule), and an inline "#MicrosoftBuild" inside a sentence.
+ * alone..."), a title that stops where the opening sentence has a break (a comma, a dash, a colon),
+ * a trailing "!" or emoji the title drops, an em dash the title turns into a comma (his
+ * no-em-dash rule), and an inline "#MicrosoftBuild" inside a sentence.
  *
  *   npm run apps:check-content
  */
@@ -39,14 +43,21 @@ const MATH_STYLED = /[\u{1D400}-\u{1D7FF}]/u;
 /** Small capitals. A run of three, so one IPA letter in a quoted word is not a heading. */
 const SMALL_CAPS_RUN = /[ᴀ-ᴢʀɪɴʏʜʟʙɢꜱғ]{3,}/u;
 /** The marks the importer stripped from titles. Apostrophes are folded to ' first. */
-const TITLE_MARKS = /[:?']/g;
+const TITLE_MARKS = /[:?',]/g;
+/** A decimal point inside a number, which the importer also dropped: "Claude 3.7" became "Claude 37". */
+const DECIMAL_POINT = /(?<=\d)\.(?=\d)/g;
+/** What follows a title that stopped early when the sentence goes on: a space, then another word. */
+const SENTENCE_GOES_ON = /^\s+["'“‘(\[]?[\p{L}\p{N}]/u;
 /** A line of two or more tags and nothing else. A markdown heading has a space after '#'. */
 const HASHTAG_WALL = /^\s*(?:#[\p{L}\p{N}_]+[\s,.]*){2,}$/u;
 const LINKEDIN_ACTIVITY = /linkedin\.com\/feed\/update\/(urn[^)\s*]+)/i;
 
 const fold = (s) => s.normalize('NFKC').replace(/[‘’ʼ]/g, "'");
 const letters = (s) => fold(s).toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
-const marks = (s) => (fold(s).match(TITLE_MARKS) || []).length;
+const marks = (s) => {
+	const f = fold(s);
+	return (f.match(TITLE_MARKS) || []).length + (f.match(DECIMAL_POINT) || []).length;
+};
 const isLetter = (ch) => /[\p{L}\p{N}]/u.test(ch);
 
 /** Frontmatter fields as the content collection reads them, enough for these rules. */
@@ -109,7 +120,11 @@ export function checkPost(post) {
 				for (; i < line.length && seen < tl.length; i++) seen += letters(line[i]).length;
 				const segment = line.slice(0, i);
 				if (i < line.length && isLetter(line[i])) problems.push(`title is cut mid-word: "${t}" where the post opens "${line.slice(0, i + 20)}..."`);
-				else if (marks(segment) > marks(t)) problems.push(`title lost punctuation: "${t}" where the post opens "${segment}"`);
+				else {
+					// Both can be true of one title ("Why more than 70 of AI Projects Fail Hint Its"), so both are said.
+					if (SENTENCE_GOES_ON.test(line.slice(i))) problems.push(`title stops mid-sentence: "${t}" where the post goes on "${line.slice(0, i + 25)}..."`);
+					if (marks(segment) > marks(t)) problems.push(`title lost punctuation: "${t}" where the post opens "${segment}"`);
+				}
 				break;
 			}
 		}
@@ -198,6 +213,13 @@ export function selfTest() {
 	expectAccept('a title that is the first clause of the opening', post('This is an important message from a business leader', 'This is an important message from a business leader. Technologies alone will not make a difference: people will.'));
 	expectAccept('a short title cut at a colon', post('Future Bytes podcast', 'Future Bytes podcast: Building REAL AI Value'));
 	expectAccept('a correct title', post("AI's Real-World Impact: Moving Beyond the Hype", "**AI's Real-World Impact: Moving Beyond the Hype**"));
+	// The three the first version missed, from 225bea9.
+	expectReject('a title cut on a word boundary mid-sentence', post('Join me for a weekly breakdown of what truly matters in the', 'Join me for a weekly breakdown of what truly matters in the AI for your business. Follow me.'), 'mid-sentence');
+	expectReject('a title cut before a quoted word', post('OpenAI GPT-5 coming with unlimited free access merging with', "OpenAI GPT-5 coming with unlimited free access, merging with 'o3' model, while GPT-4.5 (Orion) marks the end"), 'mid-sentence');
+	expectReject('a decimal point the title dropped', post('Anthropic Joins the AI Reasoning Club with Claude 37 Sonnet', '🧠 Anthropic Joins the AI Reasoning Club with Claude 3.7 Sonnet! 💭'), 'lost punctuation');
+	expectReject('a comma the title dropped', post('OpenAI GPT-5 coming with unlimited free access merging with o3', 'OpenAI GPT-5 coming with unlimited free access, merging with o3'), 'lost punctuation');
+	expectAccept('a title that stops at a comma in the opening sentence', post("OpenAI GPT-5 coming with unlimited free access, merging with 'o3' model", "OpenAI GPT-5 coming with unlimited free access, merging with 'o3' model, while GPT-4.5 (Orion) marks the end"));
+	expectAccept('a title that stops at a dash in the opening sentence', post('OpenAI GPT-5 news for every user', 'OpenAI GPT-5 news for every user - Plus & Pro get more'));
 
 	// Rule 2.
 	expectReject('mathematical bold in the body', post('A title long enough', 'I was accepted into \u{1D5E3}\u{1D5F2}\u{1D5FF}\u{1D5F3}.'), 'fake bold');
@@ -237,7 +259,7 @@ export function selfTest() {
 	noDup('two different posts on one date', [a, d]);
 	noDup('his reshare of his own post with new commentary on top', [a, reshare]);
 
-	if (passes.length < 25) failures.push(`only ${passes.length} controls passed; expected the full set of 25`);
+	if (passes.length < 31) failures.push(`only ${passes.length} controls passed; expected the full set of 31`);
 	return failures;
 }
 
