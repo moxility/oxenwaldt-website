@@ -347,6 +347,13 @@ export const BOOKS = [
 				verifiedAt: '2026-10-06T15:05:00+00:00',
 			}, {
 				store: 'Amazon',
+				href: 'https://www.amazon.co.uk/dp/B0HL62NQ15',
+				market: 'United Kingdom',
+				edition: 'KDP edition · 220 pages',
+				isbn: '9798176870732',
+				verifiedAt: '2026-12-02T08:20:00+00:00',
+			}, {
+				store: 'Amazon',
 				href: 'https://www.amazon.de/dp/9181501579',
 				market: 'Germany',
 				edition: 'BoD edition · 238 pages',
@@ -391,6 +398,13 @@ export const BOOKS = [
 				href: 'https://www.amazon.de/dp/B0HLKX65FX',
 				market: 'Germany',
 				verifiedAt: '2026-10-06T15:05:00+00:00',
+			}, {
+				store: 'Amazon',
+				href: 'https://www.amazon.co.uk/dp/B0HLKX65FX',
+				market: 'United Kingdom',
+				edition: 'KDP edition',
+				isbn: '9798176958027',
+				verifiedAt: '2026-12-02T08:20:00+00:00',
 			}],
 			ebook: [{
 				store: 'Amazon Kindle',
