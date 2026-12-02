@@ -19,7 +19,5 @@ Is Amazon simplifying your journey, or hijacking your customer relationships?
 
 Amazon blog in the comments!
 
-#Ecommerce #DigitalTransformation #Amazon #RetailInnovation #CustomerExperience
-
 ---
 *Originally posted on [LinkedIn](https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7316691798842650624) on Apr 12 2025*

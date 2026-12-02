@@ -16,12 +16,8 @@ This podcast episode features AI expert Anders Leander sharing his experience im
 
 This podcast cuts through the AI hype to deliver actionable insights from a successful implementation that's delivering real business value today!
 
-#AIImplementation #GenerativeAI #HumanInTheLoop #BusinessTransformation #FutureBytes
-
 You can listen here: 
 https://www.oxenwaldt.com/podcast/
-
-#AI #FutureBytes #GenAI #Azure
 
 Publisher: Columbus Julie O. Malvik
 

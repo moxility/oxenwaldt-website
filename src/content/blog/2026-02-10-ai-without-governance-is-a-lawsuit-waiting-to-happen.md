@@ -34,7 +34,5 @@ At Columbus, governance is built in, not bolted on.
 
 Responsible AI from day one.
 
-#AIGovernance #ResponsibleAI #AIEthics #Compliance
-
 ---
 *Originally posted on [LinkedIn](https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7426886402828701696) on 2026-02-10*

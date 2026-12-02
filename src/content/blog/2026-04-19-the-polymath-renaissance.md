@@ -40,7 +40,5 @@ And this time, they are augmented.
 __________
 *What’s the oddest combination of domains you’ve ever connected in your work*? 👇
 
-#TheShift #PolymathRenaissance #AgenticAI #FutureOfWork #AIStrategy
-
 ---
 *Originally posted on [LinkedIn](https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7451573744147525632) on 2026-04-19*

@@ -16,7 +16,6 @@ My question to you:
 → Taking bets: How long until Google's Gemini joins the party?
 
 Share your use cases below 👇. I'd love to hear how this feature is boosting your efficiency.
-#AI #Productivity #Claude #ChatGPT #Gemini #Innovation #TechTrends
 
 ---
 *Originally posted on [LinkedIn](https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7360916151389863946) on Aug 12 2025*

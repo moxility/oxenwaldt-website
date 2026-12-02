@@ -21,7 +21,5 @@ I've been watching the progression of "thinking models" across the industry, and
 
 What do you think? Does having another thinking model in the mix change your AI toolkit selection? Are you planning to test Claude 3.7 against your current favourites?
 
-#AIEvolution #ThinkingModels #ClaudeAI #TechTools #AICompetition
-
 ---
 *Originally posted on [LinkedIn](https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7299865447183577091) on Feb 24 2025*

@@ -27,7 +27,5 @@ When adopting AI, you face two paths:
 This isn't about replacing your tools—it's about amplifying what you already have and preparing your infrastructure for rapid change.
 Ready to move beyond the hype? Let's build real value with AI-powered automation.
 
-#Dynamics365 #M3 #AI #Automation #DigitalTransformation #BusinessApplications #MicrosoftAI #FutureOfWork #DataDriven #Columbus
-
 ---
 *Originally posted on [LinkedIn](https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7372186393411751936) on Sep 12 2025*

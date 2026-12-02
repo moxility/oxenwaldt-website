@@ -18,7 +18,6 @@ Mike emphasizes, "It's all about the data." And after this conversation, you'll 
 
 🎧 Tune in now and transform your approach to AI success: Link in comments!
 
-#AI #DataReadiness #DigitalTransformation #FutureBytes #Leadership #AIstrategy
 Publisher: Julie O. Malvik
 
 ---

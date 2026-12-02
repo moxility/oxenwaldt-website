@@ -16,7 +16,5 @@ In our captivating new Future Bites episode, I dive deep with Beatrice Silow—a
 
 Listen now to Future Bytes Episode 8 with Beatrice Silow: Link in comments
 
-#AILeadershipJourney #HumanCenteredInnovation #FutureBites #DigitalTransformers #TechWithSoul #CuriosityDriven
-
 ---
 *Originally posted on [LinkedIn](https://www.linkedin.com/feed/update/urn%3Ali%3AugcPost%3A7303361350456500226) on Mar 06 2025*

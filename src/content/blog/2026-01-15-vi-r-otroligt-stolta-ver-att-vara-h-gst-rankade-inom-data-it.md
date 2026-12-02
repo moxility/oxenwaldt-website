@@ -12,7 +12,5 @@ Stort tack till alla kollegor som varje dag bidrar till en arbetsplats där män
 🥇 Columbus
  👉 https://lnkd.in/e-Vu8S5
 
-#ColumbusPeople #EmployerBranding
-
 ---
 *Originally posted on [LinkedIn](https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7417551225832939521) on 2026-01-15*

@@ -16,8 +16,6 @@ Change feels big because it IS big.
 
 The question is: how will you/your business respond? 💡
 
-#TheShift #CollaborativeAI #FutureReady
-
  Link to episode: https://lnkd.in/dj36K_7q
 
 ---

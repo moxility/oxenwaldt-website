@@ -43,7 +43,5 @@ Choose your side, but remember: The most powerful AI builders wield BOTH innovat
 
 What's your biggest "AI promised vs. AI delivered" story? Drop it below! 👇
 
-#AIAutomation #GenerativeAI #PromptEngineering #AIStrategy #TechLeadership #LLMOps #ResponsibleAI #DigitalTransformation #AIReality #AutomationEngineering #FutureOfWork #AIImplementation
-
 ---
 *Originally posted on [LinkedIn](https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7369379626994794497) on Sep 04 2025*

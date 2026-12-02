@@ -16,8 +16,6 @@ Special thanks to the Finnish Embassy team for hosting this wonderful breakfast 
 
 Norsk-Finsk Handelsforening, Jens Petter Loe, Eivind Arntsen, Tellef Tveit, Fabian Harang, Juha Hämäläinen
 
-#AI #Innovation #NordicTech #DigitalTransformation #Norway #Finland
-
 ---
 
 ---

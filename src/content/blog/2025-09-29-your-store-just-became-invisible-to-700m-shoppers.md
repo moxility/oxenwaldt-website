@@ -81,7 +81,6 @@ Thriving retailers won’t have the prettiest sites. They’ll be discoverable t
 ***The transformation arrived today. Are you ready***? 🚀
 
 ━━━━━━━━━━━━━━━━━
-#AgenticCommerce #RetailInnovation #AITransformation #ChatGPT #FutureOfShopping #TechLeadership
 
 ---
 *Originally posted on [LinkedIn](https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7378522133930360832) on Sep 29 2025*

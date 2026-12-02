@@ -77,7 +77,5 @@ AI transformation is moving from individual productivity to work orchestration.
 
 And that is a much bigger shift.
 
-#Microsoft365Copilot #CopilotCowork #AgenticAI #AITransformation #FutureOfWork #EnterpriseAI
-
 ---
 *Originally posted on [LinkedIn](https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7472801563577765888) on 2026-06-17*

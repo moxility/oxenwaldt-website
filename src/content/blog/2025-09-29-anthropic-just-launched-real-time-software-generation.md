@@ -72,7 +72,5 @@ The result?
 
 ✨ Software that thinks alongside you. ✨
 
-#AI #SoftwareDevelopment #Claude #Anthropic #AIAgents #DeveloperTools #Innovation #TechLeadership #ProductivityTools #HumanCenteredAI
-
 ---
 *Originally posted on [LinkedIn](https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7378525823508705280) on Sep 29 2025*

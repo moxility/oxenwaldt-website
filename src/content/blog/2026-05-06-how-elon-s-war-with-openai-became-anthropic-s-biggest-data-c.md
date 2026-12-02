@@ -71,7 +71,5 @@ About time it started shipping like one.
 
 What has your status page looked like this month?
 
-#AI #Anthropic #Claude #EnterpriseAI
-
 ---
 *Originally posted on [LinkedIn](https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7457846499805163521) on 2026-05-06*

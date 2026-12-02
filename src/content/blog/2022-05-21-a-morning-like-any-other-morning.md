@@ -35,7 +35,5 @@ Don’t forget to register!
 
 [https://register.build.microsoft.com/](https://web.archive.org/web/20230328210139/https://register.build.microsoft.com/)
 
-#theartofpossible
-
 ---
 *Originally published on oxenwaldt.com on 2022-05-21. [Archived copy](https://web.archive.org/web/20230328210139/https://oxenwaldt.com/2022/05/21/a-morning-like-any-other-morning/).*

@@ -22,7 +22,5 @@ Our experts Garret Cunningham, Magnus Oxenwaldt, and Dan Andersson share their e
 
 So, don’t wait for the perfect AI strategy - stay curious, start building, and act now!
 
-#dcongress #svenskhandel #teamcolumbus
-
 ---
 *Originally posted on [LinkedIn](https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7435671944357806082) on 2026-03-06*

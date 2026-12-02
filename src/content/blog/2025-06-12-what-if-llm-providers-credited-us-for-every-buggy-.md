@@ -10,7 +10,5 @@ The current model values the attempt, not the outcome.
 
 Time to rethink the ROI of a token.
 
-#AIEconomy #LLM #DeveloperTools #ROI #FutureOfTech
-
 ---
 *Originally posted on [LinkedIn](https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7338938844760682496) on Jun 12 2025*

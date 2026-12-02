@@ -38,7 +38,5 @@ Microsoft just unveiled Model Context Protocol (MCP) servers for Dynamics 365 ER
 
 This isn't just a technology upgrade—it's the start of the autonomous enterprise where humans and AI create business value together! 
 
-#AutonomousEnterprise #DynamicsAI #BusinessTransformation
-
 ---
 *Originally posted on [LinkedIn](https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7330666124382023680) on May 20 2025*

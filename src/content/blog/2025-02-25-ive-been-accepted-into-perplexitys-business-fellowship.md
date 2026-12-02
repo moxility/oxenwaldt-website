@@ -29,7 +29,5 @@ Let's Connect! 💭
 
 Perplexity
 
-#AICollaboration #HumanPlusAI #PerplexityFellowship #FutureOfWork
-
 ---
 *Originally posted on [LinkedIn](https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7300166934048706560) on Feb 25 2025*
