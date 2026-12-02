@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,400&display=block">
+<link rel="stylesheet" href="card-base.css">
+<script src="card-fonts.js" defer></script>
+<style>
+	/* Navy card with a marked test paper: full marks, and a question mark over them. */
+	body { flex-direction: row; align-items: center; justify-content: space-between; gap: 70px; }
+	.left { width: 720px; flex: none; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+	h1 { font-size: 110px; }
+	.kicker { font-size: 40px; }
+	.paper { width: 470px; height: 560px; background: #F4F1EC; border-radius: 8px; padding: 40px 44px; position: relative; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4); transform: rotate(2deg); }
+	.paper .line { height: 14px; background: #DDD6CA; border-radius: 7px; margin: 0 0 26px 52px; }
+	.paper .tick { position: absolute; left: 44px; font-size: 34px; color: #2F7D4F; font-weight: 700; }
+	.grade { position: absolute; right: 30px; top: 24px; width: 150px; height: 150px; border-radius: 50%; border: 7px solid #A25525; color: #A25525; display: flex; align-items: center; justify-content: center; font-size: 52px; font-weight: 700; transform: rotate(-10deg); }
+	.q { position: absolute; right: 60px; bottom: 30px; font-family: 'Newsreader', Georgia, serif; font-weight: 600; font-size: 220px; color: #A25525; line-height: 1; }
+</style>
+</head><body>
+	<div class="left">
+		<div class="eyebrow">A long night of trying to break it</div>
+		<h1>GPT-5.2 is out!</h1>
+		<div class="kicker">But is it actually smarter… or just better at beating tests?</div>
+		<div class="site">oxenwaldt.com</div>
+	</div>
+	<div class="paper">
+		<div class="grade">100</div>
+		<div style="height:150px"></div>
+		<div class="tick" style="top:190px">✓</div><div class="line" style="width:240px"></div>
+		<div class="tick" style="top:230px">✓</div><div class="line" style="width:200px"></div>
+		<div class="tick" style="top:270px">✓</div><div class="line" style="width:260px"></div>
+		<div class="tick" style="top:310px">✓</div><div class="line" style="width:180px"></div>
+		<div class="q">?</div>
+	</div>
+</body></html>

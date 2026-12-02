@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,400&display=block">
+<link rel="stylesheet" href="card-base.css">
+<script src="card-fonts.js" defer></script>
+<style>
+	/* Cream card: three kinds of adviser, each with the one line they say. */
+	body { background: #F4F1EC; color: #111E36; }
+	.eyebrow { color: #A25525; }
+	h1 { font-size: 72px; }
+	h1 em { font-style: normal; color: #A25525; }
+	.cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 26px; }
+	.col { padding: 24px 26px; border-radius: 12px; background: #FFFFFF; }
+	.col b { display: block; font-size: 22px; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7790; margin-bottom: 10px; }
+	.col q { font-family: 'Newsreader', Georgia, serif; font-size: 34px; line-height: 1.2; quotes: '\201C' '\201D'; }
+	.col.win { background: #111E36; color: #F4F1EC; }
+	.col.win b { color: #E3A06B; }
+	.site { color: #6B7790; }
+	.kicker { color: #111E36; font-size: 38px; }
+</style>
+</head><body>
+	<div class="eyebrow">Here's the difference</div>
+	<h1>Most consultants will sell you AI. <em>Few will make it work.</em></h1>
+	<div class="cols">
+		<div class="col"><b>Strategy consultants</b><q>Here's what you should do</q></div>
+		<div class="col"><b>Technology vendors</b><q>Here's what the tool does</q></div>
+		<div class="col win"><b>Transformation partners</b><q>Here's the value, here's how</q></div>
+	</div>
+	<div class="foot">
+		<div class="kicker">Accountable to outcomes.</div>
+		<div class="site">oxenwaldt.com</div>
+	</div>
+</body></html>

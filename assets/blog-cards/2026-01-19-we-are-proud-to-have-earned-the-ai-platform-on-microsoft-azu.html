@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,400&display=block">
+<link rel="stylesheet" href="card-base.css">
+<script src="card-fonts.js" defer></script>
+<style>
+	/* Navy card with a plain text badge (no vendor marks): the specialization earned. */
+	body { flex-direction: row; align-items: center; justify-content: space-between; gap: 70px; }
+	.left { width: 760px; flex: none; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+	h1 { font-size: 62px; }
+	.badge { width: 440px; height: 440px; border-radius: 50%; border: 10px solid #E3A06B; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; box-shadow: 0 0 0 14px rgba(227, 160, 107, 0.15); }
+	.badge .t { font-size: 24px; letter-spacing: 0.14em; text-transform: uppercase; color: #E3A06B; }
+	.badge .m { font-family: 'Newsreader', Georgia, serif; font-weight: 600; font-size: 50px; line-height: 1.1; margin: 16px 30px; }
+	.badge .s { font-size: 24px; color: #B9C2D3; }
+	.kicker { font-size: 36px; }
+</style>
+</head><body>
+	<div class="left">
+		<div class="eyebrow">Columbus</div>
+		<h1>We are proud to have earned the AI Platform on Microsoft Azure Specialization.</h1>
+		<div class="kicker">Production-ready artificial intelligence solutions.</div>
+		<div class="site">oxenwaldt.com</div>
+	</div>
+	<div class="badge">
+		<div class="t">Specialization</div>
+		<div class="m">AI Platform on Microsoft Azure</div>
+		<div class="s">with outstanding results</div>
+	</div>
+</body></html>
