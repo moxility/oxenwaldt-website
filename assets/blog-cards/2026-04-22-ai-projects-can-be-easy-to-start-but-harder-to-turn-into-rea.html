@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,400&display=block">
+<link rel="stylesheet" href="card-base.css">
+<script src="card-fonts.js" defer></script>
+<style>
+	/* White card: one easy step, then a wall. Illustrative, no data. */
+	body { background: #FFFFFF; color: #111E36; flex-direction: row; align-items: center; justify-content: space-between; gap: 60px; }
+	.left { width: 700px; flex: none; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+	.eyebrow { color: #A25525; }
+	h1 { font-size: 60px; }
+	.kicker { color: #A25525; font-size: 48px; }
+	.site { color: #6B7790; }
+	.steps { position: relative; width: 560px; height: 520px; }
+	.blk { position: absolute; bottom: 70px; border-radius: 6px 6px 0 0; }
+	.lbl { position: absolute; bottom: 14px; font-size: 26px; color: #4A5468; white-space: nowrap; }
+	.eyebrow { white-space: nowrap; letter-spacing: 0.08em; font-size: 23px; }
+	.ground { position: absolute; left: 0; right: 0; bottom: 66px; height: 4px; background: #D5DAE3; }
+</style>
+</head><body>
+	<div class="left">
+		<div class="eyebrow">Future Bytes · Garret Kersten, Wausau Supply</div>
+		<h1>AI projects can be easy to start, but harder to turn into real business value.</h1>
+		<div class="kicker">What works in practice?</div>
+		<div class="site">oxenwaldt.com</div>
+	</div>
+	<div class="steps">
+		<div class="ground"></div>
+		<div class="blk" style="left:20px;width:180px;height:70px;background:#E3A06B"></div>
+		<div class="lbl" style="left:20px">Easy to start</div>
+		<div class="blk" style="left:300px;width:220px;height:400px;background:#111E36"></div>
+		<div class="lbl" style="left:300px">Real business value</div>
+	</div>
+</body></html>

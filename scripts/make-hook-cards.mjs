@@ -31,6 +31,7 @@ const EDGE_CANDIDATES = [
 	'C:/Program Files/Microsoft/Edge/Application/msedge.exe',
 ];
 const REQUIRED_FAMILIES = ['Inter', 'Newsreader'];
+const EDGE_TIMEOUT_MS = 90_000;
 const W = 1600;
 const H = 1000;
 
@@ -56,7 +57,16 @@ try {
 		if (!existsSync(resolve(root, 'src', 'content', 'blog', `${id}.md`))) { console.error(`${id}: no such post`); failed++; continue; }
 		const url = pathToFileURL(html).href;
 
-		const dom = execFileSync(edge, [...base, '--dump-dom', url], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+		// A hung headless Edge (seen 2 Dec 2026, one card stuck 10+ minutes) must fail the card,
+		// not block the run: each Edge call gets a hard timeout.
+		let dom;
+		try {
+			dom = execFileSync(edge, [...base, '--dump-dom', url], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], timeout: EDGE_TIMEOUT_MS, killSignal: 'SIGKILL' });
+		} catch (e) {
+			console.error(`${id}: Edge did not finish the font check within ${EDGE_TIMEOUT_MS / 1000}s (${e.code || e.signal || e.message})`);
+			failed++;
+			continue;
+		}
 		const m = dom.match(/data-fonts-loaded="([^"]*)"/);
 		const loaded = m ? m[1].split('|').filter(Boolean) : [];
 		const missing = REQUIRED_FAMILIES.filter((f) => !loaded.includes(f));
@@ -67,7 +77,13 @@ try {
 		}
 
 		const out = resolve(root, 'assets', 'blog-masters', `${id}.png`);
-		execFileSync(edge, [...base, `--screenshot=${out}`, url], { stdio: 'ignore' });
+		try {
+			execFileSync(edge, [...base, `--screenshot=${out}`, url], { stdio: 'ignore', timeout: EDGE_TIMEOUT_MS, killSignal: 'SIGKILL' });
+		} catch (e) {
+			console.error(`${id}: Edge did not finish the screenshot within ${EDGE_TIMEOUT_MS / 1000}s (${e.code || e.signal || e.message})`);
+			failed++;
+			continue;
+		}
 		if (!existsSync(out)) { console.error(`${id}: Edge wrote no screenshot`); failed++; continue; }
 		console.log(`${id}: rendered ${W}x${H} with ${loaded.join(' + ')}`);
 	}

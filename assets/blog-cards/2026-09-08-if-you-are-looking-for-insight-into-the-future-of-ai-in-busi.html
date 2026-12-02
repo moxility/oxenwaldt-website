@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,400&display=block">
+<link rel="stylesheet" href="card-base.css">
+<script src="card-fonts.js" defer></script>
+<style>
+	/* Navy podcast card: a waveform under the line the conversation is about. */
+	h1 { font-size: 74px; }
+	.wave { display: flex; align-items: center; gap: 7px; height: 150px; }
+	.wave i { display: block; width: 9px; border-radius: 5px; background: #E3A06B; opacity: 0.9; }
+	.wave i.dim { background: #4A5875; }
+	.play { display: flex; align-items: center; gap: 26px; }
+	.btn { width: 84px; height: 84px; border-radius: 50%; background: #E3A06B; flex: none; position: relative; }
+	.btn::after { content: ''; position: absolute; left: 33px; top: 24px; border-left: 30px solid #111E36; border-top: 18px solid transparent; border-bottom: 18px solid transparent; }
+	.who { font-size: 28px; color: #B9C2D3; }
+	.who b { color: #F4F1EC; }
+</style>
+</head><body>
+	<div class="eyebrow">Podcast · Ludvig Strand in conversation with Magnus Oxenwaldt</div>
+	<h1>Decomposing assumptions.<br>Pointing AI at impossibilities.</h1>
+	<div class="play">
+		<div class="btn"></div>
+		<div class="wave" id="w"></div>
+	</div>
+	<div class="foot">
+		<div class="who"><b>1 hour</b> on what we'd started to see in the frontlines of AI adoption</div>
+		<div class="site">oxenwaldt.com</div>
+	</div>
+	<script>
+		// Deterministic waveform, so every render of this card is identical.
+		const w = document.getElementById('w');
+		let s = 7;
+		for (let i = 0; i < 82; i++) {
+			s = (s * 9301 + 49297) % 233280;
+			const h = 18 + Math.round((s / 233280) * 120 * (0.45 + 0.55 * Math.abs(Math.sin(i / 6))));
+			const b = document.createElement('i');
+			b.style.height = h + 'px';
+			if (i > 30) b.className = 'dim';
+			w.appendChild(b);
+		}
+	</script>
+</body></html>

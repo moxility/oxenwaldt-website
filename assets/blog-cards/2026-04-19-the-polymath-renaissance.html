@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,400&display=block">
+<link rel="stylesheet" href="card-base.css">
+<script src="card-fonts.js" defer></script>
+<style>
+	/* Cream card: the T-shape against the comb, drawn as shapes. */
+	body { background: #F4F1EC; color: #111E36; flex-direction: row; align-items: center; justify-content: space-between; gap: 70px; }
+	.left { width: 700px; flex: none; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+	.eyebrow { color: #A25525; }
+	h1 { font-size: 60px; }
+	.kicker { color: #A25525; font-size: 54px; font-style: normal; font-weight: 600; }
+	.site { color: #6B7790; }
+	.shapes { display: flex; gap: 90px; align-items: flex-end; }
+	.shape { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+	.glyph { position: relative; width: 250px; height: 300px; }
+	.bar { position: absolute; background: #111E36; border-radius: 4px; }
+	.comb .bar { background: #A25525; }
+	.cap { font-size: 26px; color: #4A5468; text-align: center; line-height: 1.35; }
+	.cap b { color: #111E36; display: block; font-size: 30px; }
+	.comb .cap b { color: #A25525; }
+</style>
+</head><body>
+	<div class="left">
+		<div class="eyebrow">The Polymath Renaissance</div>
+		<h1>Depth used to be the moat. The model has the depth now.</h1>
+		<div class="kicker">Breadth is the job.</div>
+		<div class="site">oxenwaldt.com</div>
+	</div>
+	<div class="shapes">
+		<div class="shape">
+			<div class="glyph">
+				<div class="bar" style="left:0;top:0;width:250px;height:22px;opacity:0.35"></div>
+				<div class="bar" style="left:114px;top:0;width:22px;height:300px"></div>
+			</div>
+			<div class="cap"><b>The T-shape</b>the old game</div>
+		</div>
+		<div class="shape comb">
+			<div class="glyph">
+				<div class="bar" style="left:0;top:0;width:250px;height:22px"></div>
+				<div class="bar" style="left:0;top:0;width:22px;height:230px"></div>
+				<div class="bar" style="left:76px;top:0;width:22px;height:300px"></div>
+				<div class="bar" style="left:152px;top:0;width:22px;height:190px"></div>
+				<div class="bar" style="left:228px;top:0;width:22px;height:260px"></div>
+			</div>
+			<div class="cap"><b>The comb</b>the new game</div>
+		</div>
+	</div>
+</body></html>

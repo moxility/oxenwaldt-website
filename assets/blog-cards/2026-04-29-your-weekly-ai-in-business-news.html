@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,400&display=block">
+<link rel="stylesheet" href="card-base.css">
+<script src="card-fonts.js" defer></script>
+<style>
+	/* Near-black card: several frontier lines climbing together instead of one. Illustrative, no data. */
+	body { background: #0A0F1C; position: relative; }
+	svg { position: absolute; left: 0; top: 0; }
+	.content { position: relative; display: flex; flex-direction: column; justify-content: space-between; height: 100%; }
+	h1 { font-size: 104px; max-width: 900px; }
+	.mast { display: flex; align-items: baseline; gap: 22px; }
+	.mast .t { font-family: 'Newsreader', Georgia, serif; font-weight: 600; font-size: 40px; color: #F4F1EC; }
+	.mast .w { font-size: 24px; letter-spacing: 0.16em; text-transform: uppercase; color: #E3A06B; }
+</style>
+</head><body>
+	<svg width="1600" height="1000" viewBox="0 0 1600 1000" aria-hidden="true">
+		<g fill="none" stroke-linecap="round" stroke-width="5">
+			<polyline stroke="#E3A06B" points="700,820 860,760 1000,640 1130,560 1260,420 1400,330 1480,260"/>
+			<polyline stroke="#C9874F" stroke-opacity="0.85" points="700,840 860,790 1000,690 1130,590 1260,470 1400,360 1480,300"/>
+			<polyline stroke="#8C97AD" stroke-opacity="0.8" points="700,860 860,800 1000,720 1130,620 1260,500 1400,400 1480,330"/>
+			<polyline stroke="#6B7790" stroke-opacity="0.7" points="700,880 860,830 1000,740 1130,660 1260,540 1400,430 1480,370"/>
+		</g>
+		<g fill="#E3A06B"><circle cx="1480" cy="260" r="11"/></g>
+		<g fill="#C9874F"><circle cx="1480" cy="300" r="10"/></g>
+		<g fill="#8C97AD"><circle cx="1480" cy="330" r="10"/></g>
+		<g fill="#6B7790"><circle cx="1480" cy="370" r="10"/></g>
+	</svg>
+	<div class="content">
+		<div class="mast"><span class="t">AI in Business</span><span class="w">Weekly news</span></div>
+		<h1>The frontier just went plural.</h1>
+		<div class="foot">
+			<div></div>
+			<div class="site">oxenwaldt.com</div>
+		</div>
+	</div>
+</body></html>
