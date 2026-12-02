@@ -62,7 +62,6 @@ export const BLOG_TOPICS = {
 	'2026-02-06-this-week-the-world-s-largest-technology-companies-reported': 'AI Leadership',
 	'2026-02-10-ai-without-governance-is-a-lawsuit-waiting-to-happen': 'AI Leadership',
 	'2026-02-11-this-week-brought-a-development-business-leaders-should-pay': 'AI Leadership',
-	'2026-02-11-weekly-ai-news-for-business': 'Podcast & Talks',
 	'2026-02-12-gemini-3-deep-think-isn-t-just-faster-it-s-the-7th-best-code': 'Models & Releases',
 	'2026-02-13-did-we-just-cross-the-threshold': 'Models & Releases',
 	'2026-03-02-ai-won-t-replace-your-job': 'AI Leadership',

@@ -90,6 +90,11 @@
       "source": "/blog/2026-03-11-it-s-not-technical-skills{/}?",
       "destination": "/blog/2026-03-11-the-best-ai-leaders-i-know-share-one-trait/",
       "permanent": true
+    },
+    {
+      "source": "/blog/2026-02-11-weekly-ai-news-for-business{/}?",
+      "destination": "/blog/2026-02-11-this-week-brought-a-development-business-leaders-should-pay/",
+      "permanent": true
     }
   ],
   "rewrites": [
