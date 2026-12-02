@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,400&display=block">
+<link rel="stylesheet" href="card-base.css">
+<script src="card-fonts.js" defer></script>
+<style>
+	/* White card: three lanes, neck and neck, toward mainstream. */
+	body { background: #FFFFFF; color: #111E36; }
+	.eyebrow { color: #A25525; }
+	h1 { font-size: 92px; }
+	.race { position: relative; display: flex; flex-direction: column; gap: 16px; padding-right: 60px; }
+	.lane { position: relative; height: 62px; border-radius: 31px; background: #EEF1F5; display: flex; align-items: center; padding-left: 30px; }
+	.lane b { font-size: 28px; width: 190px; }
+	.lane span { font-size: 24px; color: #6B7790; }
+	.lane i { position: absolute; left: 1060px; top: 11px; width: 40px; height: 40px; border-radius: 50%; background: #A25525; }
+	.finish { position: absolute; right: 30px; top: -14px; bottom: -14px; width: 8px; background: repeating-linear-gradient(#111E36 0 12px, #FFFFFF 12px 24px); border: 2px solid #111E36; }
+	.kicker { color: #A25525; font-size: 42px; }
+	.site { color: #6B7790; }
+</style>
+</head><body>
+	<div class="eyebrow">AR technologies going mainstream</div>
+	<h1>Competition is paramount.</h1>
+	<div class="race">
+		<div class="lane"><b>Apple</b><span>polish and ecosystem integration</span><i></i></div>
+		<div class="lane"><b>Google</b><span>AR glasses with live translation</span><i></i></div>
+		<div class="lane"><b>Microsoft</b><span>HoloLens for the enterprise</span><i></i></div>
+		<div class="finish"></div>
+	</div>
+	<div class="foot">
+		<div class="kicker">AR has been &ldquo;almost here&rdquo; for over a decade.</div>
+		<div class="site">oxenwaldt.com</div>
+	</div>
+</body></html>

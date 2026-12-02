@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,400&display=block">
+<link rel="stylesheet" href="card-base.css">
+<script src="card-fonts.js" defer></script>
+<style>
+	/* Near-black card: the admin centre moving from LCS to PPAC. */
+	body { background: #0A0F1C; }
+	h1 { font-size: 92px; }
+	.flow { display: flex; align-items: center; gap: 40px; }
+	.box { width: 470px; padding: 30px 36px; border-radius: 14px; }
+	.box b { display: block; font-size: 64px; font-weight: 700; letter-spacing: 0.02em; }
+	.box span { display: block; font-size: 25px; margin-top: 8px; line-height: 1.35; }
+	.box.old { border: 2px dashed #4A5875; color: #6B7790; }
+	.box.old b { text-decoration: line-through; text-decoration-thickness: 5px; }
+	.box.new { background: #A25525; color: #FFF8F0; }
+	.box.new span { color: #FFE2C7; }
+	.mid { flex: 1; text-align: center; color: #B9C2D3; font-size: 26px; white-space: nowrap; }
+	.mid i { display: block; height: 4px; background: #4A5875; margin: 14px 0; position: relative; }
+	.mid i::after { content: ''; position: absolute; right: -2px; top: -10px; border: 12px solid transparent; border-left: 18px solid #4A5875; border-right: 0; }
+	.kicker { font-size: 44px; }
+</style>
+</head><body>
+	<div class="eyebrow">Dynamics 365 FastTrack TechTalks</div>
+	<h1>R.I.P LCS &ndash; long live PPAC.</h1>
+	<div class="flow">
+		<div class="box old"><b>LCS</b><span>no new Dynamics environments deployed</span></div>
+		<div class="mid">in 2-3 years<i></i></div>
+		<div class="box new"><b>PPAC</b><span>all deployment and maintenance</span></div>
+	</div>
+	<div class="foot">
+		<div class="kicker">One Dynamics &ndash; One Platform.</div>
+		<div class="site">oxenwaldt.com</div>
+	</div>
+</body></html>

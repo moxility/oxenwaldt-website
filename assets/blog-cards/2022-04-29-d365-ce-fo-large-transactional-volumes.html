@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,400&display=block">
+<link rel="stylesheet" href="card-base.css">
+<script src="card-fonts.js" defer></script>
+<style>
+	/* Cream card: synchronous dual-write hitting a wall, against a decoupled flow. */
+	body { background: #F4F1EC; color: #111E36; }
+	.eyebrow { color: #A25525; }
+	h1 { font-size: 76px; }
+	.flows { display: flex; flex-direction: column; gap: 26px; }
+	.fl { display: grid; grid-template-columns: 300px 120px 1fr 120px; column-gap: 24px; align-items: center; }
+	.fl .lab { font-size: 25px; color: #4A5468; line-height: 1.3; }
+	.fl .lab b { display: block; font-size: 28px; color: #111E36; }
+	.app { height: 64px; border-radius: 10px; background: #111E36; color: #F4F1EC; font-size: 28px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+	.mid { position: relative; height: 64px; display: flex; align-items: center; }
+	.mid .ln { position: absolute; left: 0; right: 0; top: 30px; height: 4px; background: #8C97AD; }
+	.wall { position: absolute; left: 50%; top: -6px; width: 30px; height: 76px; margin-left: -15px; background: repeating-linear-gradient(0deg, #A25525 0 14px, #C98A5E 14px 18px); border-radius: 3px; }
+	.walltag { position: absolute; left: 50%; margin-left: 32px; top: -4px; font-size: 22px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #A25525; }
+	.q { position: relative; z-index: 1; display: flex; gap: 12px; margin: 0 auto; }
+	.q i { width: 30px; height: 30px; border-radius: 6px; background: #A25525; }
+	.kicker { color: #A25525; font-size: 40px; }
+	.site { color: #6B7790; }
+</style>
+</head><body>
+	<div class="eyebrow">Dual-write, as of 29 April 2022</div>
+	<h1>D365 CE + FO + large transactional volumes.</h1>
+	<div class="flows">
+		<div class="fl"><div class="lab"><b>Synchronous</b>dual-write</div><div class="app">CE</div><div class="mid"><div class="ln"></div><div class="wall"></div><div class="walltag">a wall</div></div><div class="app">FO</div></div>
+		<div class="fl"><div class="lab"><b>Decoupled</b>for large volumes</div><div class="app">CE</div><div class="mid"><div class="ln"></div><div class="q"><i></i><i></i><i></i><i></i><i></i></div></div><div class="app">FO</div></div>
+	</div>
+	<div class="foot">
+		<div class="kicker">I&rsquo;d always try to avoid synchronous solutions for large volumes.</div>
+		<div class="site">oxenwaldt.com</div>
+	</div>
+</body></html>

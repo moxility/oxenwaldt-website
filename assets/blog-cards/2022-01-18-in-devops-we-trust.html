@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,400&display=block">
+<link rel="stylesheet" href="card-base.css">
+<script src="card-fonts.js" defer></script>
+<style>
+	/* White card: a release pipeline that pauses for a manual intervention, then carries on. */
+	body { background: #FFFFFF; color: #111E36; }
+	.eyebrow { color: #A25525; font-size: 23px; letter-spacing: 0.1em; }
+	h1 { font-size: 100px; }
+	.pipe { display: flex; align-items: center; }
+	.st { flex: none; padding: 26px 34px; border-radius: 14px; background: #111E36; color: #F4F1EC; font-size: 30px; font-weight: 600; }
+	.st small { display: block; font-size: 20px; letter-spacing: 0.12em; text-transform: uppercase; color: #8C97AD; margin-bottom: 6px; font-weight: 700; }
+	.st.pause { background: #FFFFFF; color: #A25525; border: 4px solid #A25525; }
+	.st.pause small { color: #A25525; }
+	.ar { flex: 1; height: 4px; background: #8C97AD; margin: 0 18px; }
+	.kicker { color: #A25525; font-size: 44px; }
+	.site { color: #6B7790; }
+</style>
+</head><body>
+	<div class="eyebrow">Dynamics 365 Sales + Azure DevOps + manual interventions</div>
+	<h1>In DevOps we trust.</h1>
+	<div class="pipe">
+		<div class="st"><small>Pipeline</small>Automate</div>
+		<div class="ar"></div>
+		<div class="st pause"><small>Pause</small>Manual intervention</div>
+		<div class="ar"></div>
+		<div class="st"><small>Pipeline</small>Continue automation</div>
+	</div>
+	<div class="foot">
+		<div class="kicker">= almost complete ALM.</div>
+		<div class="site">oxenwaldt.com</div>
+	</div>
+</body></html>

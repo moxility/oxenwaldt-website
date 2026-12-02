@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,400&display=block">
+<link rel="stylesheet" href="card-base.css">
+<script src="card-fonts.js" defer></script>
+<style>
+	/* Navy card: one dot for each of the 1,000 connectors Microsoft announced. */
+	body { flex-direction: row; align-items: center; justify-content: space-between; gap: 70px; }
+	.left { width: 720px; flex: none; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+	h1 { font-size: 60px; }
+	.eyebrow { font-size: 22px; letter-spacing: 0.1em; }
+	.kicker { font-size: 46px; }
+	.grid { display: grid; grid-template-columns: repeat(40, 8px); gap: 5px; }
+	.grid i { width: 8px; height: 8px; border-radius: 50%; background: #E3A06B; opacity: 0.85; }
+	.cap { margin-top: 22px; font-size: 26px; color: #B9C2D3; }
+	.cap b { color: #E3A06B; font-size: 34px; margin-right: 8px; }
+</style>
+</head><body>
+	<div class="left">
+		<div class="eyebrow">Dynamics 365 and Azure connectors</div>
+		<h1>One customer journey.<br>One solution.<br>Thousands of connectors.</h1>
+		<div class="kicker">Most connectors win!</div>
+		<div class="site">oxenwaldt.com</div>
+	</div>
+	<div>
+		<div class="grid" id="g"></div>
+		<div class="cap"><b>1,000+</b>connectors, one dot each</div>
+	</div>
+	<script>
+		const g = document.getElementById('g');
+		for (let i = 0; i < 1000; i++) g.appendChild(document.createElement('i'));
+	</script>
+</body></html>
