@@ -1,5 +1,5 @@
 ---
-title: 'The AI Express A Leadership Journey Into the Unknown'
+title: 'The AI Express: A Leadership Journey Into the Unknown'
 description: '🚆 The AI Express: A Leadership Journey Into the Unknown 🌟 Imagine stepping onto a high-speed train toward the horizon. No map. There is no clear destination.'
 pubDate: 2025-03-06
 ---

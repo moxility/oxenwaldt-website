@@ -1,5 +1,5 @@
 ---
-title: 'Is your business automation hitting a wall'
+title: 'Is your business automation hitting a wall?'
 description: 'Is your business automation hitting a wall?'
 pubDate: 2025-09-12
 ---
