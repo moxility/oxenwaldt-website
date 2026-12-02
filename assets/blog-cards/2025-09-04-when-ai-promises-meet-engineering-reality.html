@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,400&display=block">
+<link rel="stylesheet" href="card-base.css">
+<script src="card-fonts.js" defer></script>
+<style>
+	/* Split versus card: the two teams of the post, each with its battle cry. */
+	body { background: linear-gradient(90deg, #A25525 0%, #A25525 50%, #111E36 50%, #111E36 100%); color: #FFF8F0; }
+	.eyebrow { color: #FFE2C7; }
+	h1 { font-size: 66px; text-align: center; }
+	.teams { display: grid; grid-template-columns: 1fr 120px 1fr; align-items: center; }
+	.team b { display: block; font-size: 24px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; }
+	.team q { font-family: 'Newsreader', Georgia, serif; font-size: 38px; line-height: 1.2; }
+	.a { padding-right: 30px; } .a b { color: #111E36; }
+	.c { padding-left: 30px; } .c b { color: #E3A06B; }
+	.vs { width: 110px; height: 110px; border-radius: 50%; background: #F4F1EC; color: #111E36; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 38px; }
+	.foot .kicker { color: #FFF8F0; font-size: 34px; }
+	.site { color: #D8DEE9; }
+</style>
+</head><body>
+	<div class="eyebrow">When AI promises meet engineering reality</div>
+	<div class="teams">
+		<div class="team a"><b>Team "Ship It Now"</b><q>My prompt chains solve everything in minutes!</q></div>
+		<div class="vs">VS</div>
+		<div class="team c"><b>Team "But Actually..."</b><q>Your lack of error handling is your weakness!</q></div>
+	</div>
+	<div class="foot">
+		<div class="kicker">Wield both innovation and infrastructure.</div>
+		<div class="site">oxenwaldt.com</div>
+	</div>
+</body></html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,400&display=block">
+<link rel="stylesheet" href="card-base.css">
+<script src="card-fonts.js" defer></script>
+<style>
+	/* Cream card: four from-to pairs, the old word fading, the new one lit. */
+	body { background: #F4F1EC; color: #111E36; flex-direction: row; align-items: center; justify-content: space-between; gap: 60px; }
+	.left { width: 680px; flex: none; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+	.eyebrow { color: #A25525; }
+	h1 { font-size: 62px; }
+	.kicker { color: #A25525; font-size: 34px; }
+	.site { color: #6B7790; }
+	.pairs { display: flex; flex-direction: column; gap: 22px; }
+	.pr { display: grid; grid-template-columns: 220px 50px 1fr; align-items: center; font-size: 34px; }
+	.pr .from { color: #8C97AD; text-align: right; }
+	.pr .ar { color: #A25525; text-align: center; font-weight: 700; }
+	.pr .to { font-family: 'Newsreader', Georgia, serif; font-weight: 600; font-size: 40px; }
+</style>
+</head><body>
+	<div class="left">
+		<div class="eyebrow">The Shift · podcast episode</div>
+		<h1>Stop telling software what to do. Start discussing what we should do together.</h1>
+		<div class="kicker">Change feels big because it is big.</div>
+		<div class="site">oxenwaldt.com</div>
+	</div>
+	<div class="pairs">
+		<div class="pr"><span class="from">Instruction</span><span class="ar">&rarr;</span><span class="to">Partnership</span></div>
+		<div class="pr"><span class="from">Overwhelm</span><span class="ar">&rarr;</span><span class="to">Opportunity</span></div>
+		<div class="pr"><span class="from">Reacting</span><span class="ar">&rarr;</span><span class="to">Leading</span></div>
+		<div class="pr"><span class="from">Tools</span><span class="ar">&rarr;</span><span class="to">Collaborative Intelligence</span></div>
+	</div>
+</body></html>

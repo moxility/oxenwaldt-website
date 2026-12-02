@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,400&display=block">
+<link rel="stylesheet" href="card-base.css">
+<script src="card-fonts.js" defer></script>
+<style>
+	/* Copper card: a phone with a vertical video feed, under the week's question. */
+	body { background: #A25525; color: #FFF8F0; flex-direction: row; align-items: center; justify-content: space-between; gap: 60px; }
+	.left { width: 820px; flex: none; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+	.eyebrow { color: #FFE2C7; }
+	h1 { font-size: 100px; }
+	.site { color: #FFE2C7; }
+	.phone { width: 300px; height: 590px; border-radius: 44px; background: #111E36; padding: 16px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); }
+	.screen { width: 100%; height: 100%; border-radius: 30px; background: linear-gradient(180deg, #26324A 0%, #3B2A30 100%); position: relative; overflow: hidden; }
+	.play { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); width: 96px; height: 96px; border-radius: 50%; background: rgba(255, 248, 240, 0.9); }
+	.play::after { content: ''; position: absolute; left: 38px; top: 26px; border-left: 34px solid #A25525; border-top: 22px solid transparent; border-bottom: 22px solid transparent; }
+	.ai { position: absolute; left: 18px; bottom: 26px; font-size: 22px; font-weight: 700; color: #E3A06B; letter-spacing: 0.08em; }
+	.bar { position: absolute; left: 18px; right: 18px; bottom: 62px; height: 8px; border-radius: 4px; background: rgba(255, 248, 240, 0.3); }
+	.bar i { display: block; width: 45%; height: 100%; border-radius: 4px; background: #E3A06B; }
+</style>
+</head><body>
+	<div class="left">
+		<div class="eyebrow">AI news for business · week 41</div>
+		<h1>Did OpenAI just kill TikTok?</h1>
+		<div class="site">oxenwaldt.com</div>
+	</div>
+	<div class="phone"><div class="screen"><div class="play"></div><div class="bar"><i></i></div></div></div>
+</body></html>

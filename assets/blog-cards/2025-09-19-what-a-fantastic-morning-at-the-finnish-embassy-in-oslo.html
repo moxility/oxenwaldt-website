@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,400&display=block">
+<link rel="stylesheet" href="card-base.css">
+<script src="card-fonts.js" defer></script>
+<style>
+	/* Navy card styled as a speaker pass, with the talk's key takeaway as the headline. */
+	body { flex-direction: row; align-items: center; justify-content: space-between; gap: 70px; }
+	.left { width: 760px; flex: none; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+	h1 { font-size: 92px; }
+	.kicker { font-size: 34px; }
+	.pass { width: 420px; border-radius: 18px; background: #F4F1EC; color: #111E36; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); transform: rotate(-3deg); }
+	.pass .top { background: #A25525; color: #FFF8F0; padding: 22px 28px; font-size: 22px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; }
+	.pass .body { padding: 30px 28px 34px; }
+	.pass .name { font-family: 'Newsreader', Georgia, serif; font-weight: 600; font-size: 44px; line-height: 1.05; }
+	.pass .role { font-size: 24px; color: #6B7790; margin-top: 10px; }
+	.pass .where { font-size: 26px; margin-top: 26px; font-weight: 600; }
+	.pass .topic { font-size: 24px; color: #A25525; margin-top: 6px; }
+</style>
+</head><body>
+	<div class="left">
+		<div class="eyebrow">Finnish Embassy in Oslo · key takeaway</div>
+		<h1>Less is more when it comes to AI adoption.</h1>
+		<div class="kicker">Amplify your existing expertise.</div>
+		<div class="site">oxenwaldt.com</div>
+	</div>
+	<div class="pass">
+		<div class="top">Speaker</div>
+		<div class="body">
+			<div class="name">Magnus Oxenwaldt</div>
+			<div class="where">Finnish Embassy, Oslo</div>
+			<div class="topic">The AI-first journey</div>
+		</div>
+	</div>
+</body></html>

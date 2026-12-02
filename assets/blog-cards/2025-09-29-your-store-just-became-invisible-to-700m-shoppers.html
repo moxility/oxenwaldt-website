@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,400&display=block">
+<link rel="stylesheet" href="card-base.css">
+<script src="card-fonts.js" defer></script>
+<style>
+	/* Cream card: the old purchase path against the new one, step by step. */
+	body { background: #F4F1EC; color: #111E36; }
+	.eyebrow { color: #A25525; }
+	h1 { font-size: 72px; }
+	h1 b { color: #A25525; }
+	.flow { display: flex; flex-direction: column; gap: 18px; }
+	.row { display: flex; align-items: center; gap: 16px; }
+	.tag { width: 90px; font-size: 22px; letter-spacing: 0.1em; text-transform: uppercase; color: #6B7790; font-weight: 700; }
+	.s { padding: 16px 22px; border-radius: 10px; font-size: 28px; font-weight: 600; background: #FFFFFF; color: #8C97AD; }
+	.row.new .s { background: #111E36; color: #F4F1EC; }
+	.row.new .s.last { background: #A25525; }
+	.ar { font-size: 30px; color: #8C97AD; }
+	.kicker { color: #A25525; font-size: 38px; }
+	.site { color: #6B7790; }
+</style>
+</head><body>
+	<div class="eyebrow">Instant Checkout in ChatGPT · agentic commerce</div>
+	<h1>Your store just became invisible to <b>700M</b> shoppers.</h1>
+	<div class="flow">
+		<div class="row"><span class="tag">Old</span><span class="s">Customers</span><span class="ar">&rarr;</span><span class="s">Your website</span><span class="ar">&rarr;</span><span class="s">Checkout</span></div>
+		<div class="row new"><span class="tag">New</span><span class="s">AI agent</span><span class="ar">&rarr;</span><span class="s">Structured data</span><span class="ar">&rarr;</span><span class="s last">Purchase</span></div>
+	</div>
+	<div class="foot">
+		<div class="kicker">What used to be UX problems are now protocol problems.</div>
+		<div class="site">oxenwaldt.com</div>
+	</div>
+</body></html>
