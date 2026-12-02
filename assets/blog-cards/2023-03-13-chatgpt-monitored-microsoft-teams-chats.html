@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,400&display=block">
+<link rel="stylesheet" href="card-base.css">
+<script src="card-fonts.js" defer></script>
+<style>
+	/* White card: a chat message flagged for misreading, and the clearer version. Illustrative. */
+	body { background: #FFFFFF; color: #111E36; flex-direction: row; align-items: center; justify-content: space-between; gap: 60px; }
+	.left { width: 720px; flex: none; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+	.eyebrow { color: #A25525; }
+	h1 { font-size: 64px; }
+	.eyebrow { white-space: nowrap; letter-spacing: 0.08em; font-size: 21px; }
+	.kicker { color: #A25525; font-size: 34px; }
+	.site { color: #6B7790; }
+	.msgs { width: 560px; display: flex; flex-direction: column; gap: 14px; }
+	.m { padding: 22px 26px; border-radius: 16px; font-size: 28px; }
+	.m.a { background: #EEF1F5; color: #4A5468; position: relative; }
+	.flag { display: inline-block; margin-top: 10px; font-size: 20px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; color: #A25525; }
+	.arrow { text-align: center; font-size: 36px; color: #8C97AD; }
+	.m.b { background: #111E36; color: #F4F1EC; }
+	.bar { display: block; height: 14px; border-radius: 7px; background: #C9CFDA; margin: 6px 0 12px; }
+	.bar.lt { background: #4A5875; }
+	.m.b small { display: block; font-size: 20px; letter-spacing: 0.1em; text-transform: uppercase; color: #E3A06B; margin-bottom: 8px; }
+</style>
+</head><body>
+	<div class="left">
+		<div class="eyebrow">Power Automate + the ChatGPT API · 2023</div>
+		<h1>Use ChatGPT to update chat messages to boost clarity.</h1>
+		<div class="kicker">Messages can easily be misinterpreted.</div>
+		<div class="site">oxenwaldt.com</div>
+	</div>
+	<div class="msgs">
+		<div class="m a"><i class="bar" style="width:80%"></i><i class="bar" style="width:55%"></i><span class="flag">Risk of misinterpretation</span></div>
+		<div class="arrow">&darr;</div>
+		<div class="m b"><small>Clarified</small><i class="bar lt" style="width:90%"></i><i class="bar lt" style="width:70%"></i></div>
+	</div>
+</body></html>

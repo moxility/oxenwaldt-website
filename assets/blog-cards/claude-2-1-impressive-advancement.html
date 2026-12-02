@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,400&display=block">
+<link rel="stylesheet" href="card-base.css">
+<script src="card-fonts.js" defer></script>
+<style>
+	/* Navy card: the context window as a stack of pages. */
+	body { flex-direction: row; align-items: center; justify-content: space-between; gap: 60px; }
+	.left { width: 760px; flex: none; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+	h1 { font-size: 66px; }
+	.kicker { font-size: 32px; }
+	.stack { position: relative; width: 480px; height: 440px; }
+	.pg { position: absolute; width: 360px; height: 380px; border-radius: 8px; background: #F4F1EC; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3); }
+	.lab { position: absolute; left: 40px; bottom: 60px; z-index: 5; color: #111E36; }
+	.lab b { display: block; font-size: 84px; font-weight: 700; line-height: 0.9; color: #A25525; }
+	.lab span { font-size: 22px; }
+</style>
+</head><body>
+	<div class="left">
+		<div class="eyebrow">200K token context window</div>
+		<h1>Claude 2.1: an impressive advancement in AI.</h1>
+		<div class="kicker">Despite all the fuss about OpenAI, Anthropic is delivering a comparable service, on occasions a better one.</div>
+		<div class="site">oxenwaldt.com</div>
+	</div>
+	<div class="stack">
+		<div class="pg" style="left:100px;top:0;opacity:0.35"></div>
+		<div class="pg" style="left:70px;top:20px;opacity:0.55"></div>
+		<div class="pg" style="left:40px;top:40px;opacity:0.8"></div>
+		<div class="pg" style="left:10px;top:60px"></div>
+		<div class="lab"><b>500+</b><span>pages, roughly 150,000 words</span></div>
+	</div>
+</body></html>

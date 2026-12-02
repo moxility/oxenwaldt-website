@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,400&display=block">
+<link rel="stylesheet" href="card-base.css">
+<script src="card-fonts.js" defer></script>
+<style>
+	/* Night card: a crescent moon over the line, launch night for GPT-4. */
+	body { background: linear-gradient(180deg, #0A0F1C 0%, #111E36 100%); position: relative; }
+	.moon { position: absolute; right: 180px; top: 190px; width: 220px; height: 220px; border-radius: 50%; background: #E3A06B; box-shadow: 0 0 80px rgba(227, 160, 107, 0.35); }
+	.moon::after { content: ''; position: absolute; left: 60px; top: -20px; width: 220px; height: 220px; border-radius: 50%; background: #0E1628; }
+	.stars i { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #B9C2D3; display: block; }
+	.content { position: relative; display: flex; flex-direction: column; justify-content: space-between; height: 100%; }
+	h1 { font-size: 80px; max-width: 1000px; }
+	.kicker { font-size: 38px; }
+</style>
+</head><body>
+	<div class="stars"><i style="left:1000px;top:250px"></i><i style="left:1120px;top:420px"></i><i style="left:1440px;top:470px"></i><i style="left:930px;top:600px"></i><i style="left:1290px;top:640px"></i></div>
+	<div class="moon"></div>
+	<div class="content">
+		<div class="eyebrow">My first experience with GPT-4 · 14 March 2023</div>
+		<h1>GPT-4 in my hands… I don't think I will sleep much tonight!</h1>
+		<div class="foot">
+			<div class="kicker">A dive into the future.</div>
+			<div class="site">oxenwaldt.com</div>
+		</div>
+	</div>
+</body></html>

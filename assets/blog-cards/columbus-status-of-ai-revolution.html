@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,400&display=block">
+<link rel="stylesheet" href="card-base.css">
+<script src="card-fonts.js" defer></script>
+<style>
+	/* Copper card: a timeline from the 1940s to now. */
+	body { background: #A25525; color: #FFF8F0; }
+	.eyebrow { color: #FFE2C7; }
+	h1 { font-size: 110px; }
+	.tl { position: relative; height: 120px; }
+	.ln { position: absolute; left: 0; right: 0; top: 30px; height: 6px; border-radius: 3px; background: rgba(255, 248, 240, 0.4); }
+	.pt { position: absolute; top: 0; transform: translateX(-50%); text-align: center; }
+	.pt i { display: block; width: 22px; height: 22px; border-radius: 50%; background: #FFF8F0; margin: 22px auto 14px; }
+	.pt span { font-size: 26px; font-weight: 600; color: #FFE2C7; }
+	.pt.now i { width: 44px; height: 44px; margin-top: 11px; background: #111E36; }
+	.pt.now span { color: #111E36; font-weight: 700; font-size: 30px; }
+	.kicker { color: #111E36; font-style: normal; font-weight: 600; font-size: 36px; }
+	.site { color: #FFE2C7; }
+</style>
+</head><body>
+	<div class="eyebrow">AI has come a long way</div>
+	<h1>Status of the AI revolution.</h1>
+	<div class="tl"><div class="ln"></div>
+		<div class="pt" style="left:3%"><i></i><span>1940s</span></div>
+		<div class="pt" style="left:50%"><i></i><span>&nbsp;</span></div>
+		<div class="pt now" style="left:96%"><i></i><span>Now</span></div>
+	</div>
+	<div class="foot">
+		<div class="kicker">No longer a futuristic concept. A present reality.</div>
+		<div class="site">oxenwaldt.com</div>
+	</div>
+</body></html>
