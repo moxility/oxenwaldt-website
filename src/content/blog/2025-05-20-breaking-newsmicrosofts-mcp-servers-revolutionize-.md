@@ -1,6 +1,6 @@
 ---
 title: '【BREAKING NEWS】Microsoft''s MCP Servers Revolutionize Dynamics 365!'
-description: '【BREAKING NEWS】Microsoft''s MCP Servers Revolutionize Dynamics 365! ✨ Microsoft just unveiled Model Context Protocol (MCP) servers for Dynamics 365 ERP and…'
+description: 'Microsoft just unveiled Model Context Protocol (MCP) servers for Dynamics 365 ERP and CRM at Build 2025.'
 pubDate: 2025-05-20
 ---
 

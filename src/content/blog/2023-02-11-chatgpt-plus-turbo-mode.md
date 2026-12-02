@@ -1,6 +1,6 @@
 ---
 title: 'ChatGPT Plus – Turbo mode!'
-description: 'Summary of below blogpost by Turbo – The author of this text writes about their experience with ChatGPT and its premium version, Turbo. They discuss the differences between the…'
+description: 'I acquired my premium account with Chatgpt for a measly 25 USD per month. This gives me access to faster response and more uptime (hopefully).'
 pubDate: 2023-02-11
 ---
 **Summary of below blogpost by Turbo –

@@ -1,6 +1,6 @@
 ---
 title: 'Anthropic Just Launched Real-Time Software Generation'
-description: 'Here''s what actually happened today with Claude Sonnet 4.5 and "Imagine with Claude": Claude can now generate fully functional applications in real-time…'
+description: 'Claude can now generate fully functional applications in real-time with zero pre-written code. You describe what you need, and the software materializes.'
 pubDate: 2025-09-29
 ---
 
