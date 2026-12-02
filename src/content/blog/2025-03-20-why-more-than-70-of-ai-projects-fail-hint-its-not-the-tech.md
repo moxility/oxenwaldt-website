@@ -1,5 +1,5 @@
 ---
-title: 'Why more than 70 of AI Projects Fail Hint Its Not the Tech'
+title: 'Why more than 70% of AI Projects Fail (Hint: It''s Not the Tech!)'
 description: '📌 Why more than 70% of AI Projects Fail (Hint: It''s Not the Tech!) Did you know that over 70% of AI projects fail—not due to technology but because of poor data readiness?'
 pubDate: 2025-03-20
 ---

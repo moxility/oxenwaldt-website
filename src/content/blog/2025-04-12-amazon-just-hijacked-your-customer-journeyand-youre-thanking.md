@@ -1,5 +1,5 @@
 ---
-title: 'Amazon Just Hijacked Your Customer JourneyAnd Youre Thanking'
+title: 'Amazon Just Hijacked Your Customer Journey, And You’re Thanking Them'
 description: 'Amazon Just Hijacked Your Customer Journey—And You’re Thanking Them Amazon’s new ‘Buy for Me’ feature lets customers shop directly from other brands’ websites without ever leaving the Amazon app.'
 pubDate: 2025-04-12
 ---
