@@ -19,12 +19,17 @@ for (const dir of SOURCES) {
 // Only posts get a share image; blog-images also holds in-article pictures.
 const posts = new Set(readdirSync(join(process.cwd(), 'src', 'content', 'blog')).map((n) => n.replace(/\.(md|mdx)$/, '')));
 const out = join(process.cwd(), 'public', 'og', 'blog');
+// A hook card (assets/blog-cards/<id>.html, rendered by make-hook-cards.mjs) is laid out
+// with a symmetric safe band, so it is cropped from the centre. 'attention' suits a photo,
+// but on a card it follows the brightest text and can leave the eyebrow on the top edge.
+const cards = join(process.cwd(), 'assets', 'blog-cards');
 mkdirSync(out, { recursive: true });
 let made = 0, kept = 0;
 for (const f of [...masters.keys()].filter((n) => posts.has(basename(n, '.png')))) {
 	const target = join(out, `${basename(f, '.png')}.jpg`);
 	if (existsSync(target) && statSync(target).mtimeMs >= statSync(masters.get(f)).mtimeMs) { kept++; continue; }
-	await sharp(masters.get(f)).resize(1200, 630, { fit: 'cover', position: 'attention' }).jpeg({ quality: 82, mozjpeg: true }).toFile(target);
+	const position = existsSync(join(cards, `${basename(f, '.png')}.html`)) ? 'centre' : 'attention';
+	await sharp(masters.get(f)).resize(1200, 630, { fit: 'cover', position }).jpeg({ quality: 82, mozjpeg: true }).toFile(target);
 	made++;
 }
 console.log(`Share images: ${made} written, ${kept} up to date, in public/og/blog`);

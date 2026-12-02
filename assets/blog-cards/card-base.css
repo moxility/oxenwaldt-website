@@ -37,3 +37,16 @@ h1 {
 .foot { display: flex; justify-content: space-between; align-items: baseline; }
 .kicker { font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: 50px; color: #E3A06B; }
 .site { font-size: 26px; color: #8C97AD; letter-spacing: 0.04em; }
+
+/* Two quoted statements side by side, each under a small label (a book, an old and a new
+   question). Additive: cards written before this block do not use these classes. */
+.pair { display: grid; grid-template-columns: 1fr 1fr; column-gap: 70px; }
+.pair .label { grid-column: auto; margin-bottom: 14px; font-size: 26px; letter-spacing: 0.06em; text-transform: uppercase; color: #8C97AD; }
+.pair .quote { font-family: 'Newsreader', Georgia, serif; font-weight: 600; font-size: 52px; line-height: 1.12; }
+.pair .quote.hot { color: #E3A06B; }
+
+/* Big figures with a caption, for numbers that are not a comparison. */
+.stats { display: flex; gap: 90px; align-items: flex-end; }
+.stat .n { font-size: 96px; font-weight: 700; line-height: 1; color: #E3A06B; letter-spacing: -0.02em; }
+.stat .c { font-size: 27px; color: #B9C2D3; margin-top: 12px; }
+.caption { font-size: 26px; color: #8C97AD; margin-top: -8px; }

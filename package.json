@@ -11,6 +11,7 @@
     "apps:build": "node scripts/build-app-pages.mjs",
     "blog:share-images": "node scripts/make-share-images.mjs",
     "blog:card-images": "node scripts/make-card-images.mjs",
+    "blog:hook-cards": "node scripts/make-hook-cards.mjs",
     "apps:share-images": "node scripts/make-app-share-images.mjs",
     "apps:check-links": "node scripts/check-links.mjs",
     "apps:check-schema": "node scripts/check-app-schema.mjs",
