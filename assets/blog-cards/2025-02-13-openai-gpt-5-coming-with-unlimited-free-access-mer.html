@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,400&display=block">
+<link rel="stylesheet" href="card-base.css">
+<script src="card-fonts.js" defer></script>
+<style>
+	/* Navy card: two model lines merging into one. */
+	body { flex-direction: row; align-items: center; justify-content: space-between; gap: 50px; }
+	.left { width: 700px; flex: none; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+	h1 { font-size: 62px; }
+	.kicker { font-size: 32px; }
+	.m { position: relative; width: 620px; height: 420px; }
+	.n { position: absolute; padding: 18px 24px; border-radius: 10px; font-size: 30px; font-weight: 700; }
+	.n.a { left: 0; top: 40px; background: #4A5875; color: #F4F1EC; }
+	.n.b { left: 0; top: 300px; background: #4A5875; color: #F4F1EC; }
+	.n.c { right: 0; top: 160px; background: #E3A06B; color: #111E36; font-size: 44px; padding: 24px 34px; }
+	.end { position: absolute; left: 0; top: 380px; font-size: 20px; color: #8C97AD; }
+</style>
+</head><body>
+	<div class="left">
+		<div class="eyebrow">OpenAI roadmap</div>
+		<h1>GPT-5 coming with unlimited free access.</h1>
+		<div class="kicker">GPT-4.5 (Orion) marks the end of the non-thinking models.</div>
+		<div class="site">oxenwaldt.com</div>
+	</div>
+	<div class="m">
+		<svg width="620" height="420" viewBox="0 0 620 420" style="position:absolute;left:0;top:0" aria-hidden="true">
+			<path d="M200 70 C 320 70, 330 200, 430 200" fill="none" stroke="#8C97AD" stroke-width="5"/>
+			<path d="M200 330 C 320 330, 330 200, 430 200" fill="none" stroke="#8C97AD" stroke-width="5"/>
+		</svg>
+		<div class="n a">GPT</div>
+		<div class="n b">o3</div>
+		<div class="n c">GPT-5</div>
+	</div>
+</body></html>

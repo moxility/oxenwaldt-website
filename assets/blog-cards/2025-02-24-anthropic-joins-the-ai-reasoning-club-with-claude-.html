@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,400&display=block">
+<link rel="stylesheet" href="card-base.css">
+<script src="card-fonts.js" defer></script>
+<style>
+	/* Near-black card with a big settings toggle, switched on. */
+	body { background: #0A0F1C; flex-direction: row; align-items: center; justify-content: space-between; gap: 60px; }
+	.left { width: 780px; flex: none; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+	h1 { font-size: 66px; }
+	.kicker { font-size: 40px; }
+	.panel { width: 520px; border-radius: 18px; background: #141B2E; border: 2px solid #26324A; padding: 34px 36px; }
+	.row { display: flex; align-items: center; justify-content: space-between; font-size: 32px; font-weight: 600; color: #F4F1EC; }
+	.sub { font-size: 22px; color: #8C97AD; margin-top: 10px; }
+	.tog { width: 120px; height: 64px; border-radius: 32px; background: #E3A06B; position: relative; flex: none; }
+	.tog::after { content: ''; position: absolute; right: 7px; top: 7px; width: 50px; height: 50px; border-radius: 50%; background: #FFFFFF; }
+</style>
+</head><body>
+	<div class="left">
+		<div class="eyebrow">Claude 3.7 Sonnet</div>
+		<h1>Anthropic joins the AI reasoning club.</h1>
+		<div class="kicker">Finally! Anthropic has entered the chat.</div>
+		<div class="site">oxenwaldt.com</div>
+	</div>
+	<div class="panel">
+		<div class="row"><span>Extended Thinking</span><span class="tog"></span></div>
+		<div class="sub">The now-standard toggle, with visible reasoning</div>
+	</div>
+</body></html>

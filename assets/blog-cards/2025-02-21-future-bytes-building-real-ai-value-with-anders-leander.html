@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,400&display=block">
+<link rel="stylesheet" href="card-base.css">
+<script src="card-fonts.js" defer></script>
+<style>
+	/* Copper card: product hang-tags, filled in automatically. */
+	body { background: #A25525; color: #FFF8F0; flex-direction: row; align-items: center; justify-content: space-between; gap: 60px; }
+	.left { width: 760px; flex: none; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+	.eyebrow { color: #FFE2C7; }
+	h1 { font-size: 92px; }
+	.kicker { color: #111E36; font-style: normal; font-weight: 600; font-size: 34px; }
+	.site { color: #FFE2C7; }
+	.tags { display: flex; gap: 26px; align-items: flex-start; }
+	.tag { width: 150px; background: #F4F1EC; color: #111E36; border-radius: 10px 10px 14px 14px; padding: 56px 16px 20px; position: relative; font-size: 20px; line-height: 1.5; }
+	.tag::before { content: ''; position: absolute; left: 61px; top: 16px; width: 28px; height: 28px; border-radius: 50%; background: #A25525; }
+	.tag b { display: block; font-size: 18px; letter-spacing: 0.08em; text-transform: uppercase; color: #A25525; }
+	.tag i { display: block; height: 10px; border-radius: 5px; background: #DDD6CA; margin-top: 12px; }
+	.tag:nth-child(2) { margin-top: 60px; } .tag:nth-child(3) { margin-top: 20px; }
+</style>
+</head><body>
+	<div class="left">
+		<div class="eyebrow">Future Bytes · with Anders Leander</div>
+		<h1>Building REAL AI value.</h1>
+		<div class="kicker">An AI system that automates product tagging for licensed merchandise.</div>
+		<div class="site">oxenwaldt.com</div>
+	</div>
+	<div class="tags">
+		<div class="tag"><b>Auto-tagged</b><i></i><i></i><i style="width:60%"></i></div>
+		<div class="tag"><b>Auto-tagged</b><i></i><i></i><i style="width:60%"></i></div>
+		<div class="tag"><b>Auto-tagged</b><i></i><i></i><i style="width:60%"></i></div>
+	</div>
+</body></html>
