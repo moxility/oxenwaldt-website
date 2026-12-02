@@ -3,20 +3,30 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,400&display=block">
 <link rel="stylesheet" href="card-base.css">
 <script src="card-fonts.js" defer></script>
+<style>
+	/* Copper card with a time scale: how long a model can now work unsupervised. */
+	body { background: radial-gradient(ellipse at 15% 10%, rgba(255, 255, 255, 0.10), transparent 60%), #A25525; color: #FFF8F0; }
+	.eyebrow { color: #FFE2C7; }
+	h1 { font-size: 84px; }
+	.scale { position: relative; height: 150px; }
+	.axis { position: absolute; left: 0; right: 0; top: 60px; height: 6px; background: rgba(255, 248, 240, 0.35); border-radius: 3px; }
+	.tick { position: absolute; top: 0; transform: translateX(-50%); text-align: center; font-size: 28px; color: #FFE2C7; }
+	.tick .dot { width: 22px; height: 22px; border-radius: 50%; background: rgba(255, 248, 240, 0.35); margin: 0 auto 0; position: relative; top: 52px; }
+	.tick .name { position: relative; top: 70px; }
+	.tick.now .dot { width: 46px; height: 46px; top: 40px; background: #111E36; box-shadow: 0 0 0 8px rgba(17, 30, 54, 0.25); }
+	.tick.now .name { top: 56px; color: #FFFFFF; font-weight: 700; font-size: 32px; }
+	.kicker { color: #111E36; font-style: italic; }
+	.site { color: #FFE2C7; }
+</style>
 </head><body>
 	<div class="eyebrow">Claude Fable 5 · 9 June 2026</div>
-	<h1 style="font-size:76px">The models are ready to work<br>for days, not seconds.</h1>
-	<div class="bars">
-		<div class="row">
-			<div class="label">SWE-Bench Pro, Claude Fable 5</div>
-			<div class="track"><div class="fill short" style="width:80.3%"></div></div>
-			<div class="value hot">80.3%</div>
-		</div>
-		<div class="row">
-			<div class="label">SWE-Bench Pro, GPT-5.5</div>
-			<div class="track"><div class="fill long" style="width:58.6%"></div></div>
-			<div class="value">58.6%</div>
-		</div>
+	<h1>The models are ready to work<br>for days, not seconds.</h1>
+	<div class="scale">
+		<div class="axis"></div>
+		<div class="tick" style="left:3%"><div class="dot"></div><div class="name">seconds</div></div>
+		<div class="tick" style="left:35%"><div class="dot"></div><div class="name">minutes</div></div>
+		<div class="tick" style="left:67%"><div class="dot"></div><div class="name">hours</div></div>
+		<div class="tick now" style="left:96%"><div class="dot"></div><div class="name">days</div></div>
 	</div>
 	<div class="foot">
 		<div class="kicker">Are your operating model and your pricing model?</div>

@@ -3,20 +3,31 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,400&display=block">
 <link rel="stylesheet" href="card-base.css">
 <script src="card-fonts.js" defer></script>
+<style>
+	/* Navy card with a task panel: what delegation looks like, in the post's own examples. */
+	body { flex-direction: row; justify-content: space-between; align-items: center; gap: 70px; }
+	.left { width: 660px; flex: none; display: flex; flex-direction: column; justify-content: space-between; height: 100%; }
+	h1 { font-size: 62px; }
+	.eyebrow { white-space: nowrap; letter-spacing: 0.1em; font-size: 23px; }
+	.panel { width: 560px; flex: none; background: #FFFFFF; color: #111E36; border-radius: 16px; padding: 34px 38px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); }
+	.panel .head { font-size: 22px; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7790; margin-bottom: 22px; }
+	.task { display: flex; align-items: center; gap: 18px; font-size: 30px; padding: 15px 0; border-top: 1px solid #E6E2DA; }
+	.task:first-of-type { border-top: 0; }
+	.tick { width: 36px; height: 36px; border-radius: 50%; background: #2F7D4F; color: #fff; font-size: 22px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none; }
+	.panel .done { margin-top: 22px; font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: 30px; color: #A25525; }
+</style>
 </head><body>
-	<div class="eyebrow">Copilot Cowork is generally available</div>
-	<h1 style="font-size:70px">From AI-assisted work<br>to AI-delegated work.</h1>
-	<div class="pair">
-		<div>
-			<div class="label">The old question</div>
-			<div class="quote" style="font-size:40px">How do we get employees to use&nbsp;AI?</div>
-		</div>
-		<div>
-			<div class="label">The better question</div>
-			<div class="quote hot" style="font-size:40px">Which parts of our work should we now redesign for safe delegation to AI?</div>
-		</div>
-	</div>
-	<div class="foot">
+	<div class="left">
+		<div class="eyebrow">Copilot Cowork is generally available</div>
+		<h1>From AI&#8209;assisted work<br>to AI&#8209;delegated work.</h1>
 		<div class="site">oxenwaldt.com</div>
+	</div>
+	<div class="panel">
+		<div class="head">Delegated, not assisted</div>
+		<div class="task"><span class="tick">✓</span>Prepare for a meeting</div>
+		<div class="task"><span class="tick">✓</span>Analyze a pipeline</div>
+		<div class="task"><span class="tick">✓</span>Consolidate project status</div>
+		<div class="task"><span class="tick">✓</span>Draft follow-up actions</div>
+		<div class="done">Completed work, not just suggestions.</div>
 	</div>
 </body></html>

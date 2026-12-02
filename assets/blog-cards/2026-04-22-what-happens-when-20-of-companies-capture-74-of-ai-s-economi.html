@@ -3,23 +3,33 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,400&display=block">
 <link rel="stylesheet" href="card-base.css">
 <script src="card-fonts.js" defer></script>
+<style>
+	/* Light card with a waffle: 100 companies, the 20 that take 74% of the value. */
+	body { background: #FFFFFF; color: #111E36; flex-direction: row; align-items: center; justify-content: space-between; gap: 80px; }
+	.left { width: 760px; flex: none; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+	.eyebrow { color: #A25525; }
+	h1 { font-size: 62px; }
+	.kicker { color: #A25525; font-size: 44px; }
+	.site { color: #6B7790; }
+	.waffle { display: grid; grid-template-columns: repeat(10, 40px); gap: 8px; }
+	.waffle i { width: 40px; height: 40px; border-radius: 6px; background: #E3E7EE; display: block; }
+	.waffle i.top { background: #A25525; }
+	.legend { margin-top: 26px; font-size: 26px; color: #4A5468; line-height: 1.45; }
+	.legend b { color: #A25525; }
+</style>
 </head><body>
-	<div class="eyebrow">The AI divide</div>
-	<h1 style="font-size:64px">What happens when 20% of companies capture 74% of AI's economic value?</h1>
-	<div class="bars">
-		<div class="row">
-			<div class="label">Share of companies</div>
-			<div class="track"><div class="fill long" style="width:20%"></div></div>
-			<div class="value">20%</div>
-		</div>
-		<div class="row">
-			<div class="label">Share of AI's economic value they capture</div>
-			<div class="track"><div class="fill short" style="width:74%"></div></div>
-			<div class="value hot">74%</div>
-		</div>
-	</div>
-	<div class="foot">
+	<div class="left">
+		<div class="eyebrow">The AI divide</div>
+		<h1>What happens when 20% of companies capture 74% of AI's economic value?</h1>
 		<div class="kicker">The AI divide just got priced in.</div>
 		<div class="site">oxenwaldt.com</div>
 	</div>
+	<div>
+		<div class="waffle" id="w"></div>
+		<div class="legend"><b>20 in 100 companies</b> take <b>74%</b><br>of the value. The other 80 share 26%.</div>
+	</div>
+	<script>
+		const w = document.getElementById('w');
+		for (let i = 0; i < 100; i++) { const c = document.createElement('i'); if (i < 20) c.className = 'top'; w.appendChild(c); }
+	</script>
 </body></html>

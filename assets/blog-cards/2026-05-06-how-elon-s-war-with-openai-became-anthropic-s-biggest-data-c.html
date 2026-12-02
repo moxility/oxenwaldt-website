@@ -3,18 +3,38 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,400&display=block">
 <link rel="stylesheet" href="card-base.css">
 <script src="card-fonts.js" defer></script>
+<style>
+	/* Near-black card; the right half is a field of lit points, a data hall seen from above. */
+	body { background: #0A0F1C; position: relative; }
+	.field { position: absolute; top: 0; right: 0; width: 560px; height: 1000px;
+		background-image: radial-gradient(circle, #E3A06B 2.6px, transparent 3.2px);
+		background-size: 18px 18px;
+		-webkit-mask-image: linear-gradient(to left, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.55) 55%, transparent 100%);
+		mask-image: linear-gradient(to left, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.55) 55%, transparent 100%); }
+	.content { position: relative; display: flex; flex-direction: column; justify-content: space-between; height: 100%; }
+	h1 { font-size: 88px; max-width: 900px; }
+	.eyebrow { max-width: 880px; line-height: 1.4; }
+	.foot { justify-content: flex-start; gap: 60px; }
+	.big { display: flex; gap: 70px; align-items: flex-end; }
+	.big .n { font-size: 104px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; color: #FFFFFF; text-shadow: 0 0 30px #0A0F1C, 0 0 12px #0A0F1C; }
+	.big .c { font-size: 27px; color: #E3A06B; margin-top: 10px; text-shadow: 0 0 10px #0A0F1C; }
+	.note { font-size: 24px; color: #8C97AD; margin-top: 16px; }
+</style>
 </head><body>
-	<div class="eyebrow">How Elon's war with OpenAI became Anthropic's biggest data center</div>
-	<h1>Compute is the moat now.<br>Not models.</h1>
-	<div>
-		<div class="stats">
-			<div class="stat"><div class="n">300+ MW</div></div>
-			<div class="stat"><div class="n">220,000</div><div class="c">NVIDIA GPUs</div></div>
+	<div class="field"></div>
+	<div class="content">
+		<div class="eyebrow">How Elon's war with OpenAI became Anthropic's biggest data center</div>
+		<h1>Compute is the moat now. Not models.</h1>
+		<div>
+			<div class="big">
+				<div><div class="n">220,000</div><div class="c">NVIDIA GPUs</div></div>
+				<div><div class="n">300+</div><div class="c">megawatts</div></div>
+			</div>
+			<div class="note">Colossus 1, reportedly moving into Anthropic's orbit</div>
 		</div>
-		<div class="caption" style="margin-top:18px">Colossus 1, reportedly moving into Anthropic's orbit</div>
-	</div>
-	<div class="foot">
-		<div class="kicker">Reliability is a feature.</div>
-		<div class="site">oxenwaldt.com</div>
+		<div class="foot">
+			<div class="kicker">Reliability is a feature.</div>
+			<div class="site">oxenwaldt.com</div>
+		</div>
 	</div>
 </body></html>

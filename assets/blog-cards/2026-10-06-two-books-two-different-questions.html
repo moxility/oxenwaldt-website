@@ -3,20 +3,33 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;1,6..72,400&display=block">
 <link rel="stylesheet" href="card-base.css">
 <script src="card-fonts.js" defer></script>
+<style>
+	/* Light card: the two real covers, each with the question that book asks. */
+	body { background: #F4F1EC; color: #111E36; }
+	.eyebrow { color: #A25525; }
+	.books { display: grid; grid-template-columns: 1fr 1fr; column-gap: 60px; }
+	.book { display: grid; grid-template-columns: 250px 1fr; column-gap: 34px; align-items: center; }
+	.book img { width: 250px; border-radius: 4px; box-shadow: 0 18px 40px rgba(17, 30, 54, 0.28); }
+	.book .asks { font-size: 24px; letter-spacing: 0.06em; text-transform: uppercase; color: #6B7790; margin-bottom: 12px; }
+	.book .q { font-family: 'Newsreader', Georgia, serif; font-weight: 600; font-size: 46px; line-height: 1.12; }
+	.book.two .q { color: #A25525; }
+	.kicker { color: #111E36; font-size: 44px; }
+	.site { color: #6B7790; }
+</style>
 </head><body>
 	<div class="eyebrow">Two books · Two different questions</div>
-	<div class="pair">
-		<div>
-			<div class="label">AI Don't Fix Stupidity asks</div>
-			<div class="quote">what your organisation has to become.</div>
+	<div class="books">
+		<div class="book">
+			<img src="../../public/images/books/ai-dont-fix-stupidity-cover.jpg" alt="">
+			<div><div class="asks">One asks</div><div class="q">what your organisation has to become.</div></div>
 		</div>
-		<div>
-			<div class="label">AI Don't Make You Smarter asks</div>
-			<div class="quote hot">who you have to become inside it.</div>
+		<div class="book two">
+			<img src="../../public/images/books/ai-dont-make-you-smarter-cover.jpg" alt="">
+			<div><div class="asks">The other asks</div><div class="q">who you have to become inside&nbsp;it.</div></div>
 		</div>
 	</div>
 	<div class="foot">
-		<div class="kicker" style="font-size:44px">Which of the two questions is your organisation stuck on?</div>
+		<div class="kicker">Which of the two questions is your organisation stuck on?</div>
 		<div class="site">oxenwaldt.com</div>
 	</div>
 </body></html>
