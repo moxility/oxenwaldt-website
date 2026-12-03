@@ -372,8 +372,8 @@ function ctaBlock(app) {
 		// lands" for an app with no launch plan purely because it also has a browser build.
 		const promised = app.launchPlan !== false;
 		const ask = promised
-			? { subject: `${app.name} — tell me when it launches`, label: 'Tell me when the iPhone app lands' }
-			: { subject: `${app.name} — tell me if the iPhone app ships`, label: 'Tell me if the iPhone app ships' };
+			? { subject: `${app.name}: tell me when it launches`, label: 'Tell me when the iPhone app lands' }
+			: { subject: `${app.name}: tell me if the iPhone app ships`, label: 'Tell me if the iPhone app ships' };
 		const secondary =
 			state.cta === 'download' && url
 				? `<a class="btn btn-ghost" href="${url}">Download on the App Store</a>`
@@ -398,14 +398,14 @@ function ctaBlock(app) {
 		return `
       <div class="cta">
         <a class="btn btn-ghost" href="/${app.slug}/support.html">Support</a>
-        <span class="cta-note">Distributed internally through TestFlight — not on the App Store</span>
+        <span class="cta-note">Distributed internally through TestFlight, not on the App Store</span>
       </div>`;
 	}
 	// An app with launchPlan: false is in no launch plan and has no date, so "tell me when it
 	// launches" promises something nobody has decided. Ask to be told IF it ships instead, and
 	// say plainly that there is no date. The interest route stays; only the promise goes.
 	const promised = app.launchPlan !== false;
-	const subject = encodeURIComponent(`${app.name} — tell me ${promised ? 'when it launches' : 'if it ships'}`);
+	const subject = encodeURIComponent(`${app.name}: tell me ${promised ? 'when it launches' : 'if it ships'}`);
 	const askBody = promised
 		? `Hi Magnus, please let me know when ${app.name} is available.`
 		: `Hi Magnus, please let me know if ${app.name} ever ships.`;
@@ -466,13 +466,13 @@ const PRIVACY_HEADLINES = {
 	],
 	'anon-progress': [
 		['No email required', 'A session is minted anonymously on first launch.'],
-		['Progress, not identity', 'What is stored is how far you got — not who you are.'],
+		['Progress, not identity', 'What is stored is how far you got, not who you are.'],
 		['On-device AI', 'Conversations with the in-app advisor stay on your phone.'],
 		['Never sold', 'No advertising, no cross-app tracking, no sale of your data.'],
 	],
 	'anon-optional-profile': [
 		['No account to create', 'You are signed in anonymously on first launch.'],
-		['Every profile field skippable', 'Email, name, company and role are optional — all of them.'],
+		['Every profile field skippable', 'Email, name, company and role are optional. All of them.'],
 		['On-device Advisor', 'Advisor conversations never leave your phone.'],
 		['Never sold', 'No advertising, no cross-app tracking, no sale of your data.'],
 	],
@@ -534,7 +534,7 @@ function landing(app) {
 	const description = landingDescription(app);
 	const state = STATES[app.state];
 
-	return `${head(app, { title: `${app.name} — ${app.tagline}`, description, pageUrl: url, jsonld: landingJsonLd(app, url, description) })}
+	return `${head(app, { title: `${app.name}: ${app.tagline}`, description, pageUrl: url, jsonld: landingJsonLd(app, url, description) })}
 ${siteHeader(app, 'overview')}
 
 <main id="content">
@@ -600,7 +600,7 @@ ${
     <p class="kicker">No install required</p>
     <h2>${app.webAppAccount ? 'The practice runs in your browser' : 'The whole thing runs in your browser'}</h2>
     <p class="section-intro">
-      ${app.webAppAccount ? 'Same app and same content, after a free sign-up that also works in the iPhone app' : 'Same app, same content, same session'} — just on a keyboard instead of a phone.
+      ${app.webAppAccount ? 'Same app and same content, after a free sign-up that also works in the iPhone app' : 'Same app, same content, same session'}, just on a keyboard instead of a phone.
       Open it, work through a track, and decide whether it is worth having in your
       pocket. Nothing to download and nothing to uninstall if the answer is no.
     </p>
@@ -608,7 +608,7 @@ ${
       <a class="btn btn-primary" href="${app.webApp}">Open ${esc(app.name)} in your browser</a>
     </div>
     ${app.onDeviceAI === false ? '' : `<p class="sub">
-      The on-device AI tutor is the one thing that stays on the iPhone — it needs Apple
+      The on-device AI tutor is the one thing that stays on the iPhone: it needs Apple
       Intelligence, which a browser cannot provide.
     </p>`}
   </div>
@@ -802,22 +802,22 @@ function privacyBody(app) {
 <h3>Account information</h3>
 <p>The App requires an account. When you create one, we collect:</p>
 <ul>
-  <li><strong>Email address</strong> — used to identify your account, sign you in, and contact you about the service.</li>
-  <li><strong>A hashed password</strong> — managed by our authentication provider Supabase; we never see your plaintext password.</li>
+  <li><strong>Email address</strong>: used to identify your account, sign you in, and contact you about the service.</li>
+  <li><strong>A hashed password</strong>: managed by our authentication provider Supabase; we never see your plaintext password.</li>
 </ul>
 <h3>App usage</h3>
 <p>We store your interaction with the App to power its features:</p>
 <ul>
-  <li><strong>Practice attempts</strong> — which questions you answered, which answer you selected, whether it was correct, and time spent.</li>
-  <li><strong>Sessions</strong> — when you started a practice session or mock exam, what mode, and how many questions it contained.</li>
-  <li><strong>Daily quotas</strong> — how many free-tier questions you have used each day, so the free-tier limit can be enforced.</li>
-  <li><strong>Topic progress</strong> — your best score and pace per topic, so your progress survives reinstalling the App.</li>
-  <li><strong>Subscription state</strong> — whether you have an active Pro subscription, as reported by ${app.android ? 'Apple&rsquo;s StoreKit on iOS, or Google Play Billing on Android, through RevenueCat, Inc.' : 'Apple&rsquo;s StoreKit via RevenueCat.'}</li>${
+  <li><strong>Practice attempts</strong>: which questions you answered, which answer you selected, whether it was correct, and time spent.</li>
+  <li><strong>Sessions</strong>: when you started a practice session or mock exam, what mode, and how many questions it contained.</li>
+  <li><strong>Daily quotas</strong>: how many free-tier questions you have used each day, so the free-tier limit can be enforced.</li>
+  <li><strong>Topic progress</strong>: your best score and pace per topic, so your progress survives reinstalling the App.</li>
+  <li><strong>Subscription state</strong>: whether you have an active Pro subscription, as reported by ${app.android ? 'Apple&rsquo;s StoreKit on iOS, or Google Play Billing on Android, through RevenueCat, Inc.' : 'Apple&rsquo;s StoreKit via RevenueCat.'}</li>${
 			app.promoCodes
-				? `\n  <li><strong>Promotional code redemptions</strong> — if you redeem a promo code, we record which code and when.</li>`
+				? `\n  <li><strong>Promotional code redemptions</strong>: if you redeem a promo code, we record which code and when.</li>`
 				: ''
 		}
-  <li><strong>Support tickets</strong> — if you contact support from inside the App, we store what you wrote along with your app version and device model.</li>
+  <li><strong>Support tickets</strong>: if you contact support from inside the App, we store what you wrote along with your app version and device model.</li>
 </ul>
 <p>We use this to show you progress statistics, surface your weakest topics, and improve the App over time.</p>
 <h3>Diagnostics${app.sessionReplay ? ' and session recording' : ''}</h3>
@@ -844,15 +844,15 @@ function privacyBody(app) {
 <p>On first launch the App signs you in <strong>anonymously</strong> via Supabase. No email, no password and no personal details are required to use it.</p>
 <p>During onboarding the App optionally asks for:</p>
 <ul>
-  <li><strong>Email address</strong> — ${app.privacyOverrides?.optionalProfile?.email ?? 'if you provide it, we use it to identify your account across devices and to contact you about the App.'}</li>
-  <li><strong>Name, company, role, country</strong> — if you provide these, they help us understand who the App is reaching.</li>
+  <li><strong>Email address</strong>: ${app.privacyOverrides?.optionalProfile?.email ?? 'if you provide it, we use it to identify your account across devices and to contact you about the App.'}</li>
+  <li><strong>Name, company, role, country</strong>: if you provide these, they help us understand who the App is reaching.</li>
 </ul>
 <p><strong>Every one of those fields is skippable</strong>, and the App works fully without them.</p>
 <h3>App usage</h3>
 <ul>
-  <li><strong>Progress</strong> — which chapters you have opened and finished, your XP, your streak, your assessment score.</li>
-  <li><strong>Plan checkmarks</strong> — which items you have marked complete on the ninety-day plan.</li>
-  <li><strong>Runtime preferences</strong> — which Advisor tier you have chosen.</li>
+  <li><strong>Progress</strong>: which chapters you have opened and finished, your XP, your streak, your assessment score.</li>
+  <li><strong>Plan checkmarks</strong>: which items you have marked complete on the ninety-day plan.</li>
+  <li><strong>Runtime preferences</strong>: which Advisor tier you have chosen.</li>
 </ul>
 <p>${app.privacyOverrides?.optionalProfile?.progress ?? 'This lives on your device and syncs to your anonymous account row in Supabase, so your progress survives reinstalls when you have provided an email.'}</p>
 <h3>Diagnostics</h3>
@@ -871,10 +871,10 @@ function privacyBody(app) {
 <p>A run is played and stored entirely on your ${app.android ? 'device' : 'iPhone'}. The App works fully with no account, and if you never sign in we hold nothing about you at all.</p>
 <h3>Account information (optional)</h3>
 <ul>
-  <li><strong>Email address and password</strong> — only if you create an account, and only so your leaderboard entry belongs to you across devices. The password is handled by Supabase authentication; we never see it.</li>
-  <li><strong>Handle</strong> — the display name you choose for the leaderboard.</li>
+  <li><strong>Email address and password</strong>: only if you create an account, and only so your leaderboard entry belongs to you across devices. The password is handled by Supabase authentication; we never see it.</li>
+  <li><strong>Handle</strong>: the display name you choose for the leaderboard.</li>
 </ul>
-<h3>Leaderboard entries — these are public</h3>
+<h3>Leaderboard entries: these are public</h3>
 <p>When a signed-in run reaches AI-first, the App submits that run to the leaderboard. The entry holds your <strong>handle</strong>, the <strong>number of quarters</strong> you took, your <strong>score</strong> and whether you completed the <strong>rollout</strong>, against an account identifier.</p>
 <p><strong>Your handle and your result are visible to other players.</strong> Choose a handle you are comfortable being seen. Your email address is never shown on the leaderboard.</p>
 <h3>What we do not collect</h3>
@@ -889,11 +889,11 @@ function privacyBody(app) {
 <p>The App does not ask you to register. On first launch it mints an <strong>anonymous session</strong> so that your progress survives closing the App. That session identifies a device, not a person: we hold no email address, no name and no password for you.</p>
 <h3>Progress</h3>
 <ul>
-  <li><strong>Where you have got to</strong> — chapters read, assessments completed, plan items marked done, streaks and XP.</li>
-  <li><strong>Assessment answers</strong> — the scores you gave yourself, so the App can show you a result and a next step.</li>
+  <li><strong>Where you have got to</strong>: chapters read, assessments completed, plan items marked done, streaks and XP.</li>
+  <li><strong>Assessment answers</strong>: the scores you gave yourself, so the App can show you a result and a next step.</li>
 </ul>
 <h3>Diagnostics</h3>
-<p>We use <a href="https://sentry.io">Sentry</a> for crash reporting. A crash report includes the stack trace, device model and OS version — not your content.</p>
+<p>We use <a href="https://sentry.io">Sentry</a> for crash reporting. A crash report includes the stack trace, device model and OS version, not your content.</p>
 <h3>On-device AI</h3>
 <p>Anything you say to the in-app advisor is processed by Apple Foundation Models on your iPhone, which requires iPhone 15 Pro or newer with Apple Intelligence enabled. <strong>Those conversations never leave your device</strong>, and there is no server-side fallback. On unsupported hardware the advisor reports as unavailable.</p>
 <h2>Data storage</h2>
@@ -907,10 +907,10 @@ function privacyBody(app) {
 <h2>What we collect</h2>
 <p>The App itself collects <strong>nothing</strong>. It contains no analytics SDK, no crash-reporting SDK and no advertising identifier.</p>
 <ul>
-  <li><strong>Authentication</strong> — sign-in uses your ordinary Columbus Entra ID account, handled by Microsoft inside the App&rsquo;s web view. We never see your password.</li>
-  <li><strong>Session cookies</strong> — kept on the device so you are not signed out between launches. They are cleared when you sign out or delete the App.</li>
-  <li><strong>Environment preference</strong> — whether you selected production or staging, stored locally on the device.</li>
-  <li><strong>Microphone</strong> — used only while a voice agent session is active, inside the portal. No audio is recorded to a file by the App.</li>
+  <li><strong>Authentication</strong>: sign-in uses your ordinary Columbus Entra ID account, handled by Microsoft inside the App&rsquo;s web view. We never see your password.</li>
+  <li><strong>Session cookies</strong>: kept on the device so you are not signed out between launches. They are cleared when you sign out or delete the App.</li>
+  <li><strong>Environment preference</strong>: whether you selected production or staging, stored locally on the device.</li>
+  <li><strong>Microphone</strong>: used only while a voice agent session is active, inside the portal. No audio is recorded to a file by the App.</li>
 </ul>`);
 	}
 
@@ -933,7 +933,7 @@ function privacyBody(app) {
 	if (A === 'account-study') {
 		parts.push(`<h2>Your rights</h2>
 <ul>
-  <li id="delete-account">${app.deletionRequestOnly ? `<strong>Request deletion</strong> of your account and associated data by emailing <a href="mailto:${OWNER.email}">${OWNER.email}</a>.` : `<strong>Delete</strong> your account and everything attached to it from inside the App — Settings &rsaquo; Delete account. This removes your practice history, sessions, progress, support tickets and your login, immediately and permanently.${app.android ? ` You do not need the App installed to ask: email <a href="mailto:${OWNER.email}">${OWNER.email}</a> and we will action the request within 30 days.` : ''}`}</li>
+  <li id="delete-account">${app.deletionRequestOnly ? `<strong>Request deletion</strong> of your account and associated data by emailing <a href="mailto:${OWNER.email}">${OWNER.email}</a>.` : `<strong>Delete</strong> your account and everything attached to it from inside the App: Settings &rsaquo; Delete account. This removes your practice history, sessions, progress, support tickets and your login, immediately and permanently.${app.android ? ` You do not need the App installed to ask: email <a href="mailto:${OWNER.email}">${OWNER.email}</a> and we will action the request within 30 days.` : ''}`}</li>
   <li><strong>Access</strong> all data we hold about you by emailing <a href="mailto:${OWNER.email}">${OWNER.email}</a>.</li>
   <li><strong>Correct</strong> your account email by contacting support.</li>
   <li><strong>Export</strong> your practice history by emailing support; we will provide a JSON export within 30 days.</li>
@@ -943,7 +943,7 @@ function privacyBody(app) {
 <ul>
   <li><strong>Access</strong> all data we hold about you by emailing <a href="mailto:${OWNER.email}">${OWNER.email}</a>.</li>
   <li><strong>Correct</strong> any profile field by contacting us.</li>
-  <li id="delete-account"><strong>Delete</strong> ${app.privacyOverrides?.deletion ?? 'your account and all associated data by emailing us — we will action it within 30 days. Deleting the App also removes everything held on the device.'}</li>
+  <li id="delete-account"><strong>Delete</strong> ${app.privacyOverrides?.deletion ?? 'your account and all associated data by emailing us. We will action it within 30 days. Deleting the App also removes everything held on the device.'}</li>
   <li><strong>Export</strong> your progress${A === 'anon-optional-profile' ? ' and profile' : A === 'account-leaderboard' ? ' and leaderboard entries' : ''} by emailing us; we will provide a JSON export within 30 days.</li>
 </ul>`);
 	} else {
@@ -980,7 +980,7 @@ function termsBody(app) {
 <p>You are granted a personal, non-transferable, non-exclusive licence to use the App on ${app.android ? 'any device you own or control, as permitted by the terms of the store you obtained it from' : 'any Apple device that you own or control, as permitted by the App Store Terms of Service'}. You may not sell, rent, sub-licence, reverse-engineer or redistribute the App or its content.</p>
 
 <h2>The content is a study and thinking aid</h2>
-<p>The App&rsquo;s content is provided for learning and professional development. It is offered in good faith and is checked, but it is not guaranteed to be complete, current or error-free, and it is <strong>not professional advice</strong>. Decisions you take remain yours.${app.trademark ? ' The App is independent and unaffiliated with any certification body — see the notice at the foot of this page.' : ''}</p>`);
+<p>The App&rsquo;s content is provided for learning and professional development. It is offered in good faith and is checked, but it is not guaranteed to be complete, current or error-free, and it is <strong>not professional advice</strong>. Decisions you take remain yours.${app.trademark ? ' The App is independent and unaffiliated with any certification body. See the notice at the foot of this page.' : ''}</p>`);
 
 	if (app.privacy === 'on-device-only' || app.privacy === 'anon-progress' || app.privacy === 'anon-optional-profile') {
 		parts.push(`<h2>AI-generated output</h2>
@@ -1004,7 +1004,7 @@ function termsBody(app) {
 <ul>
   ${(app.pricing ?? [])
 			.filter((p) => /\$/.test(p.amount))
-			.map((p) => `<li><strong>${esc(p.name)}</strong> — ${esc(p.amount)} ${esc(p.per)}.</li>`)
+			.map((p) => `<li><strong>${esc(p.name)}</strong>: ${esc(p.amount)} ${esc(p.per)}.</li>`)
 			.join('\n  ')}
   <li>${app.android ? 'Payment is charged at confirmation of purchase to the account you bought it with: your Apple ID on the App Store, or your Google account on Google Play.' : 'Payment is charged to your Apple ID at confirmation of purchase.'}</li>
   <li>Subscriptions renew automatically unless auto-renew is turned off at least 24 hours before the end of the current period.</li>
@@ -1019,7 +1019,7 @@ function termsBody(app) {
 		parts.push(`<h2>Price and in-app purchases</h2>
 <p>${esc(app.name)} is free to download and play, and nothing in it is behind a payment. You can optionally buy ${esc(c.unit)} for extra help during a run:</p>
 <ul>
-  ${c.packs.map(([name, n]) => `<li><strong>${esc(name)}</strong> — ${n} ${esc(c.unit)}.</li>`).join('\n  ')}
+  ${c.packs.map(([name, n]) => `<li><strong>${esc(name)}</strong>: ${n} ${esc(c.unit)}.</li>`).join('\n  ')}
   <li>Prices are shown in ${app.android ? 'the App Store, or on Google Play,' : 'the App Store'} in your currency before you confirm.</li>
   <li>${app.android ? 'Payment is charged at confirmation of purchase to the account you bought it with: your Apple ID on the App Store, or your Google account on Google Play.' : 'Payment is charged to your Apple ID at confirmation of purchase.'} These are one-off purchases, not a subscription.</li>
   <li>${esc(c.unit[0].toUpperCase() + c.unit.slice(1))} are consumable: they are used up when you spend them, and they cannot be restored on another device or after you delete the App.</li>
@@ -1056,7 +1056,7 @@ function termsBody(app) {
 <p>If these terms change materially, the updated version is published here with a new date. Continuing to use the App after that constitutes acceptance.</p>
 
 <h2>Governing law</h2>
-<p>These terms are governed by the laws of Sweden, without regard to conflict-of-law rules, and the courts of Sweden have jurisdiction — except where mandatory consumer law in your country of residence gives you the right to bring proceedings locally.</p>
+<p>These terms are governed by the laws of Sweden, without regard to conflict-of-law rules, and the courts of Sweden have jurisdiction, except where mandatory consumer law in your country of residence gives you the right to bring proceedings locally.</p>
 
 <h2>Contact</h2>
 ${app.android ? `<p>${esc(PROVIDER.name)}, ${esc(PROVIDER.address)}</p>\n` : ''}<p><a href="mailto:${OWNER.email}">${OWNER.email}</a></p>`);
@@ -1092,28 +1092,28 @@ function supportBody(app) {
 
 	if (app.privacy !== 'internal-sso' && app.privacy !== 'account-leaderboard' && app.onDeviceAI !== false) {
 		parts.push(`<h3>Apple Intelligence says it is unavailable</h3>
-<p>The on-device model requires iPhone 15 Pro or newer running iOS 26, with Apple Intelligence switched on in Settings &rsaquo; Apple Intelligence &amp; Siri, and enough free storage for the model to download. On a simulator it never works — that is expected.</p>`);
+<p>The on-device model requires iPhone 15 Pro or newer running iOS 26, with Apple Intelligence switched on in Settings &rsaquo; Apple Intelligence &amp; Siri, and enough free storage for the model to download. On a simulator it never works. That is expected.</p>`);
 	}
 
 	if (SUB_APP(app)) {
 		parts.push(`<h3>I subscribed and Pro is not active</h3>
 <p>${app.android ? `Open the App and use <em>Restore purchases</em>. If it still does not activate, check that you are signed in with the same account you bought it with, the same Apple Account for an App Store purchase or the same Google account for a Google Play purchase, then email me with the date of purchase and I will look at it.` : `Open the App and use <em>Restore purchases</em>. If it still does not activate, check that you are signed in with the same Apple ID you bought it with, then email me with the date of purchase and I will look at it.`}</p>
 <h3>How do I cancel?</h3>
-<p>${app.android ? `Cancel where you bought it: iPhone Settings &rsaquo; Apple Account &rsaquo; Subscriptions &rsaquo; ${esc(app.name)} &rsaquo; Cancel for an App Store purchase, or the Google Play Store app, under your subscriptions, for a Google Play purchase. Cancelling in the App is not possible, because only the store you bought it from can do that.` : `iPhone Settings &rsaquo; tap your name &rsaquo; Subscriptions &rsaquo; ${esc(app.name)} &rsaquo; Cancel. Cancelling in the App is not possible — only Apple can do it.`}</p>
+<p>${app.android ? `Cancel where you bought it: iPhone Settings &rsaquo; Apple Account &rsaquo; Subscriptions &rsaquo; ${esc(app.name)} &rsaquo; Cancel for an App Store purchase, or the Google Play Store app, under your subscriptions, for a Google Play purchase. Cancelling in the App is not possible, because only the store you bought it from can do that.` : `iPhone Settings &rsaquo; tap your name &rsaquo; Subscriptions &rsaquo; ${esc(app.name)} &rsaquo; Cancel. Cancelling in the App is not possible. Only Apple can do it.`}</p>
 <h3>How do I get a refund?</h3>
 <p>${app.android ? `Purchases made on the App Store are handled by Apple, so those refunds are Apple&rsquo;s to give. Request one at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>; I cannot issue an App Store refund directly. On Google Play the seller is ${esc(PROVIDER.name)}: ask through Google Play, or email me, and I can refund an order myself. Consumers in the EU and the UK keep their statutory withdrawal rights either way.` : `Apple handles all payments, so refunds go through <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>. I cannot issue them directly.`}</p>`);
 	}
 
 	if (app.privacy === 'account-study') {
 		parts.push(`<h3>How do I delete my account?</h3>
-<p>${app.deletionRequestOnly ? `Email <a href="mailto:${OWNER.email}">${OWNER.email}</a> to request deletion of your account and associated data. Deleting your account ${app.android ? `does not cancel a subscription, because only the store you bought it from can do that.` : `does not cancel a subscription — only Apple can do that.`}` : `Settings &rsaquo; Delete account, inside the App. It removes your history, progress and login immediately and permanently. It ${app.android ? `does not cancel a subscription, because only the store you bought it from can do that.` : `does not cancel a subscription — only Apple can do that.`}`}</p>`);
+<p>${app.deletionRequestOnly ? `Email <a href="mailto:${OWNER.email}">${OWNER.email}</a> to request deletion of your account and associated data. Deleting your account ${app.android ? `does not cancel a subscription, because only the store you bought it from can do that.` : `does not cancel a subscription. Only Apple can do that.`}` : `Settings &rsaquo; Delete account, inside the App. It removes your history, progress and login immediately and permanently. It ${app.android ? `does not cancel a subscription, because only the store you bought it from can do that.` : `does not cancel a subscription. Only Apple can do that.`}`}</p>`);
 	}
 
 	parts.push(`<h2>Reporting a bug</h2>
-<p>Bug reports are genuinely welcome, including blunt ones. If the App crashed, say roughly when — crash reports are collected only where the privacy policy says so, and a timestamp makes them findable.</p>
+<p>Bug reports are genuinely welcome, including blunt ones. If the App crashed, say roughly when: crash reports are collected only where the privacy policy says so, and a timestamp makes them findable.</p>
 
 <h2>Requesting a feature</h2>
-<p>Also welcome. This is a small independent operation, so the honest answer is sometimes no or not soon — but you will get an answer either way.</p>
+<p>Also welcome. This is a small independent operation, so the honest answer is sometimes no or not soon, but you will get an answer either way.</p>
 
 <h2>Contact</h2>
 <p><a href="mailto:${OWNER.email}">${OWNER.email}</a> &middot; <a href="${OWNER.linkedin}">LinkedIn</a> &middot; <a href="${OWNER.site}">oxenwaldt.com</a></p>`);
@@ -1221,9 +1221,9 @@ console.log(`Building companion pages for ${targets.length} app(s)${DRY ? ' (dry
 for (const app of targets) {
 	console.log(`${app.name} → /${app.slug}/`);
 	emit(app.slug, 'index.html', landing(app));
-	emit(app.slug, 'privacy.html', docShell(app, { current: 'privacy', title: `Privacy Policy — ${app.name}`, heading: 'Privacy Policy', body: privacyBody(app) }));
-	emit(app.slug, 'terms.html', docShell(app, { current: 'terms', title: `Terms of Use — ${app.name}`, heading: 'Terms of Use', body: termsBody(app) }));
-	emit(app.slug, 'support.html', docShell(app, { current: 'support', title: `Support — ${app.name}`, heading: 'Support', body: supportBody(app) }));
+	emit(app.slug, 'privacy.html', docShell(app, { current: 'privacy', title: `Privacy Policy | ${app.name}`, heading: 'Privacy Policy', body: privacyBody(app) }));
+	emit(app.slug, 'terms.html', docShell(app, { current: 'terms', title: `Terms of Use | ${app.name}`, heading: 'Terms of Use', body: termsBody(app) }));
+	emit(app.slug, 'support.html', docShell(app, { current: 'support', title: `Support | ${app.name}`, heading: 'Support', body: supportBody(app) }));
 	if (GUIDES[app.slug]) {
 		emit(app.slug, GUIDE_FILE, guidePage({ app, guide: GUIDES[app.slug], OWNER, shell: { head, siteHeader, siteFooter, ctaBlock, esc, shareImageUrl } }));
 		console.log(`  guide: ${guideWords(GUIDES[app.slug])} words, ${GUIDES[app.slug].sources.length} sources`);

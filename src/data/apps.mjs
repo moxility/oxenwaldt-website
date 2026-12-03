@@ -458,7 +458,7 @@ export const APPS = [
 		// deep links rely on the vercel.json rewrite, as for azureai.
 		webApp: '/aidfsgame/app/',
 		extraLinks: [['Open the web app', '/aidfsgame/app/']],
-		name: "AI Don't Fix Stupidity — the Game",
+		name: "AI Don't Fix Stupidity: the Game",
 		tagline: 'Twelve weeks to make Norvik AI-first. A competitor has already started.',
 		category: 'The book',
 		state: 'live',

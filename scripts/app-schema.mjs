@@ -51,7 +51,7 @@ export function landingJsonLd(app, url, description) {
 	const author = personAuthor();
 	const store = appStoreUrl(app);
 	const graph = [
-		{ '@type': 'WebPage', '@id': `${pageUrl}#page`, url: pageUrl, name: `${app.name} — ${app.tagline}`, description, author },
+		{ '@type': 'WebPage', '@id': `${pageUrl}#page`, url: pageUrl, name: `${app.name}: ${app.tagline}`, description, author },
 		{
 			'@type': 'SoftwareApplication',
 			name: app.name,
