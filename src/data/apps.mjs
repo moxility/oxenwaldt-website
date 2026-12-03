@@ -46,7 +46,7 @@ export const OWNER = {
 	podcast: 'https://www.oxenwaldt.com/podcast',
 	bio:
 		'Magnus Oxenwaldt is VP Group AI at Columbus Global. Two decades in enterprise ' +
-		'architecture — ERP, integration, customer engagement, and now AI. He hosts the ' +
+		'architecture: ERP, integration, customer engagement, and now AI. He hosts the ' +
 		'Future Bytes podcast, speaks at executive forums and board off-sites, and writes ' +
 		'at oxenwaldt.com.',
 };
@@ -57,7 +57,7 @@ export const STATES = {
 	review: { label: 'In review with Apple', tone: 'wait', cta: 'notify' },
 	prep: { label: 'Preparing for submission', tone: 'wait', cta: 'notify' },
 	building: { label: 'In development', tone: 'idle', cta: 'notify' },
-	internal: { label: 'Internal — TestFlight only', tone: 'idle', cta: 'none' },
+	internal: { label: 'Internal: TestFlight only', tone: 'idle', cta: 'none' },
 };
 
 /**
@@ -95,7 +95,7 @@ const PRO_PRICING = {
 	pro: {
 		name: 'Pro',
 		amount: '$19.99',
-		per: 'per month, or $99.99/year — auto-renewing via the App Store',
+		per: 'per month, or $99.99/year, auto-renewing via the App Store',
 		points: [],
 	},
 };
@@ -128,23 +128,23 @@ export const APPS = [
 		glyph: 'M28,30 H72 V44 H28 Z M28,52 H72 V58 H28 Z M28,64 H58 V70 H28 Z',
 		lede:
 			'Paste or dictate rough meeting notes and get a polished one-page memo in board ' +
-			'tone — decision memo, status update, proposal, or briefing note. Inference runs ' +
+			'tone: decision memo, status update, proposal, or briefing note. Inference runs ' +
 			"on Apple's Foundation Models, so nothing you write ever leaves the phone.",
 		sub:
 			'No server. No account. Works in airplane mode. Requires iPhone 15 Pro or newer ' +
 			'on iOS 26 with Apple Intelligence enabled.',
 		stats: [
 			['6', 'memo templates, board to 1:1'],
-			['4', 'audiences — Board, ExCo, Steering, manager'],
+			['4', 'audiences: Board, ExCo, Steering, manager'],
 			['0', 'bytes of your notes leave the device'],
 			['✈', 'writes with no network at all'],
 		],
 		features: [
-			['Compose', 'Pick a template — Board update, Exec weekly, Investor memo, War-room brief, 1:1 prep, Decision brief — choose the audience, paste or dictate your notes, tap Draft board memo.'],
+			['Compose', 'Pick a template (Board update, Exec weekly, Investor memo, War-room brief, 1:1 prep, Decision brief), choose the audience, paste or dictate your notes, tap Draft board memo.'],
 			['Board paper, not chat output', 'The memo renders as a fixed-section board paper in serif, with the section skeleton the audience expects rather than whatever the model felt like producing.'],
-			['One-tap refinement', 'Tighten. More formal. Sharpen risks. Halve length. Regenerate. Each pass rewrites in place — no prompt engineering.'],
+			['One-tap refinement', 'Tighten. More formal. Sharpen risks. Halve length. Regenerate. Each pass rewrites in place. No prompt engineering.'],
 			['It never invents facts', 'Ambiguities come back as explicit [TO CONFIRM: …] markers instead of confident guesses. Declarative, no hedging, numbers over adjectives.'],
-			['Library', 'Every memo stored locally on the phone. Long-press to delete. Deleting the app deletes them permanently — there is no copy anywhere else.'],
+			['Library', 'Every memo stored locally on the phone. Long-press to delete. Deleting the app deletes them permanently. There is no copy anywhere else.'],
 			['Dictation on device', "Apple's on-device speech recognition. The audio and the transcript both stay on the phone; nothing is written to a file or uploaded."],
 		],
 		privacy: 'on-device-only',
@@ -167,7 +167,7 @@ export const APPS = [
 		],
 		faq: [
 			['Where are my memos stored?', 'Only on your iPhone, in the standard app storage. There is no account and no server, so memos cannot be recovered if you delete the app or lose the device.'],
-			['Does it work offline?', 'Yes. BoardMemo writes in airplane mode — the model runs on the phone.'],
+			['Does it work offline?', 'Yes. BoardMemo writes in airplane mode: the model runs on the phone.'],
 			['Which devices?', 'iPhone 15 Pro or newer running iOS 26 with Apple Intelligence enabled. Apple Foundation Models does not exist on older hardware.'],
 			['Do you train on my notes?', 'No. We never receive them, so there is nothing to train on.'],
 		],
@@ -206,16 +206,16 @@ export const APPS = [
 			'in someone else\u2019s data centre.',
 		sub: 'Free tier gives you 30 practice questions a day. Pro unlocks Practitioner, mock exams and unlimited practice.',
 		stats: [
-			['2', 'levels — Foundation and Practitioner'],
+			['2', 'levels: Foundation and Practitioner'],
 			['30', 'free practice questions a day'],
 			['∞', 'Pro practice, timed mocks, full explanations'],
 			['0', 'tutor questions leave your device'],
 		],
 		features: [
-			['Every exam domain', 'The ADM cycle, architecture governance, content framework, capability framework, and the Practitioner-level scenario questions — with an explanation on every answer, not just a right/wrong mark.'],
+			['Every exam domain', 'The ADM cycle, architecture governance, content framework, capability framework, and the Practitioner-level scenario questions, with an explanation on every answer, not just a right/wrong mark.'],
 			['Timed mock exams', 'The real format, the real clock. Find out whether you are ready before Open Group tells you.'],
 			['Weakest-topic surfacing', 'The app tracks accuracy and pace per topic and puts your worst one in front of you first. Progress per topic survives reinstalling.'],
-			['On-device AI tutor', 'Ask why an answer is right. The tutor runs on your iPhone via Apple Intelligence — your questions never leave the device, and there is no server-side fallback.'],
+			['On-device AI tutor', 'Ask why an answer is right. The tutor runs on your iPhone via Apple Intelligence: your questions never leave the device, and there is no server-side fallback.'],
 			['Daily streak reminder', 'Scheduled locally on the phone. No push token is collected; we could not push you a notification if we wanted to.'],
 			['Study in the gaps', 'Built for the ten minutes before a meeting, not for a desk. Every session is resumable.'],
 		],
@@ -226,11 +226,11 @@ export const APPS = [
 		sessionReplay: true,
 		pricing: [
 			{ name: 'Free', amount: 'Free', per: '30 practice questions a day', points: ['Foundation question bank', 'Explanations on every answer', 'Progress tracking', 'Streak reminder'] },
-			{ name: 'Pro', amount: '$19.99', per: 'per month, or $99.99/year — auto-renewing', pro: true, points: ['Unlimited practice', 'Practitioner level', 'Timed mock exams', 'Full explanations and AI tutor', 'Offline mode'] },
+			{ name: 'Pro', amount: '$19.99', per: 'per month, or $99.99/year, auto-renewing', pro: true, points: ['Unlimited practice', 'Practitioner level', 'Timed mock exams', 'Full explanations and AI tutor', 'Offline mode'] },
 		],
 		faq: [
 			['Is this an official Open Group product?', 'No. TOGAF Practice is an independent study aid. It is not affiliated with, endorsed by, or sponsored by The Open Group.'],
-			['Do I need an account?', 'Yes — so your progress and stars survive reinstalling the app. You can delete the account and everything attached to it from Settings at any time.'],
+			['Do I need an account?', 'Yes, so your progress and stars survive reinstalling the app. You can delete the account and everything attached to it from Settings at any time.'],
 			['Does the AI tutor need a network?', 'No. It runs on the device via Apple Intelligence, on iPhone 15 Pro and newer. On older hardware it reports as unavailable rather than sending your question to a server.'],
 		],
 		trademark:
@@ -275,9 +275,9 @@ export const APPS = [
 		],
 		features: [
 			['The 2026 Microsoft AI exams', 'AI-103 Azure AI Apps and Agents Developer, which replaced AI-102 when Microsoft retired it on 30 June 2026. Also AI-901 Azure AI Fundamentals, AI-300 for running machine learning and generative AI in production, and the Fabric exams DP-600 and DP-700.'],
-			['Explanations, not just answers', 'Every question carries the reasoning — which service, why that one, and what the distractors get wrong.'],
+			['Explanations, not just answers', 'Every question carries the reasoning: which service, why that one, and what the distractors get wrong.'],
 			['Timed mock exams', 'One for each exam track, so the first timed exam you sit is not the one that counts.'],
-			['On-device AI tutor', 'Ask anything about the material. Runs on your iPhone via Apple Intelligence — your questions never leave the device.'],
+			['On-device AI tutor', 'Ask anything about the material. Runs on your iPhone via Apple Intelligence: your questions never leave the device.'],
 			['Weakest-topic surfacing', 'Accuracy and pace tracked per topic, so revision goes where it is actually needed.'],
 			['Offline mode', 'Pro downloads the bank for practice with no network at all.'],
 		],
@@ -288,7 +288,7 @@ export const APPS = [
 		sessionReplay: true,
 		pricing: [
 			{ name: 'Free', amount: 'Free', per: '10 questions a day', points: ['Daily practice', 'Explanations on every answer', 'Progress tracking'] },
-			{ name: 'Pro', amount: '$19.99', per: 'per month, or $99.99/year — auto-renewing', pro: true, points: ['Every exam track and every question', 'Unlimited questions', 'Timed mock exams', 'Full explanations and AI tutor', 'Offline mode', '7-day free trial'] },
+			{ name: 'Pro', amount: '$19.99', per: 'per month, or $99.99/year, auto-renewing', pro: true, points: ['Every exam track and every question', 'Unlimited questions', 'Timed mock exams', 'Full explanations and AI tutor', 'Offline mode', '7-day free trial'] },
 		],
 		faq: [
 			['Is this a Microsoft product?', 'No. It is an independent study aid, not affiliated with or endorsed by Microsoft.'],
@@ -323,7 +323,7 @@ export const APPS = [
 		accent2: '#7EC8E3',
 		glyph: 'M24,30 H46 V48 H24 Z M54,30 H76 V48 H54 Z M39,58 H61 V76 H39 Z M35,48 V54 H65 V48',
 		lede:
-			'The ArchiMate 3.2 layers, elements and relationships — practised until the notation ' +
+			'The ArchiMate 3.2 layers, elements and relationships, practised until the notation ' +
 			'is second nature, with an explanation behind every answer.',
 		sub: 'Business, application, technology, motivation and strategy layers, plus the relationship rules people actually get wrong.',
 		stats: [
@@ -333,11 +333,11 @@ export const APPS = [
 			['0', 'tutor questions leave your device'],
 		],
 		features: [
-			['All the layers', 'Business, application, technology, physical, motivation, strategy and implementation — with the viewpoints that connect them.'],
+			['All the layers', 'Business, application, technology, physical, motivation, strategy and implementation, with the viewpoints that connect them.'],
 			['Relationship rules', 'The part that fails people: which relationships are legal between which elements, and why derived relationships behave the way they do.'],
 			['Explanations on every answer', 'Not a right/wrong mark. What the element actually means, and what the distractor confuses it with.'],
 			['Timed mock exams', 'Exam format, exam clock.'],
-			['On-device AI tutor', 'Ask why. Runs on your iPhone via Apple Intelligence — your questions never leave the device.'],
+			['On-device AI tutor', 'Ask why. Runs on your iPhone via Apple Intelligence: your questions never leave the device.'],
 			['Weakest-topic surfacing', 'Per-topic accuracy and pace, so revision goes where it is needed.'],
 		],
 		privacy: 'account-study',
@@ -347,7 +347,7 @@ export const APPS = [
 		promoCodes: true,
 		pricing: [
 			{ name: 'Free', amount: 'Free', per: 'daily practice allowance', points: ['Core notation bank', 'Explanations on every answer', 'Progress tracking'] },
-			{ name: 'Pro', amount: '$19.99', per: 'per month, or $99.99/year — auto-renewing', pro: true, points: ['Unlimited practice', 'Timed mock exams', 'Full explanations and AI tutor', 'Offline mode'] },
+			{ name: 'Pro', amount: '$19.99', per: 'per month, or $99.99/year, auto-renewing', pro: true, points: ['Unlimited practice', 'Timed mock exams', 'Full explanations and AI tutor', 'Offline mode'] },
 		],
 		faq: [
 			['Is this an official Open Group product?', 'No. It is an independent study aid, not affiliated with or endorsed by The Open Group.'],
@@ -383,7 +383,7 @@ export const APPS = [
 		glyph: 'M50,20 L57.6,43.5 H82.3 L62.4,58 L70,81.5 L50,67 L30,81.5 L37.7,58 L17.7,43.5 H42.4 Z',
 		lede:
 			'Elena\u2019s twelve months at Norvik, rendered as ten chapters you can read or listen ' +
-			'to — with every framework from the book one tap away, and a plan for your own first ' +
+			'to, with every framework from the book one tap away, and a plan for your own first ' +
 			'ninety days.',
 		sub: 'Free. Zero ads, zero upsell, zero leaderboards.',
 		stats: [
@@ -395,8 +395,8 @@ export const APPS = [
 		features: [
 			['The book, made walkable', "Elena's twelve months at Norvik as ten chapters you can read or listen to. Every framework in the book, one tap away."],
 			['The Six Shifts, mapped to you', 'Commands to conversations. Fixed projects to iterative value. Automation to autonomous action. Score your organisation across eight dimensions and get a specific next step.'],
-			['On-device Advisor', 'An AI mentor grounded in the book and the field. Runs on your iPhone via Apple Intelligence — your conversations never leave your device.'],
-			['The first ninety days', 'A concrete plan — Week 1, Month 1, Month 3. Mark what you have done. Streaks, XP, honest progress from Curious to AI-first.'],
+			['On-device Advisor', 'An AI mentor grounded in the book and the field. Runs on your iPhone via Apple Intelligence: your conversations never leave your device.'],
+			['The first ninety days', 'A concrete plan: Week 1, Month 1, Month 3. Mark what you have done. Streaks, XP, honest progress from Curious to AI-first.'],
 			['No account to create', 'A session is minted anonymously on first launch. There is no email to hand over and no password to forget.'],
 			['Free', 'Zero ads, zero upsell, zero leaderboards. Just the book, the framework, and ninety days.'],
 		],
@@ -414,7 +414,7 @@ export const APPS = [
 		},
 		pricing: [{ name: 'Free', amount: 'Free', per: 'the whole app', pro: true, points: ['All ten chapters', 'The assessment and the ninety-day plan', 'On-device Advisor', 'No ads, no upsell, no leaderboards'] }],
 		faq: [
-			['Do I need the book?', 'No. The app stands on its own — but it is the same material, and they reinforce each other.'],
+			['Do I need the book?', 'No. The app stands on its own, but it is the same material, and they reinforce each other.'],
 			['Is there an account?', 'Not one you create. The app mints an anonymous session on first launch so progress survives, with no email and no password.'],
 			['Is it really free?', 'Yes. No ads, no subscription, no upsell.'],
 		],
@@ -444,7 +444,7 @@ export const APPS = [
 		glyph: 'M50,22 V78 M28,34 H72 M28,34 L18,54 H38 Z M72,34 L62,54 H82 Z M34,78 H66',
 		lede:
 			'Find the AI in your organisation, classify it, map the obligations on the ' +
-			'post-Omnibus timeline, and export the registry — entirely on your iPhone. ' +
+			'post-Omnibus timeline, and export the registry, entirely on your iPhone. ' +
 			'No account, no server.',
 		sub: 'Includes a full, searchable reader for the Act itself.',
 		privacy: 'on-device-only',
@@ -473,7 +473,7 @@ export const APPS = [
 		accent2: '#FFC81E',
 		glyph: 'M30,34 H70 V44 H30 Z M30,50 H70 V60 H30 Z M38,66 H62 V76 H38 Z M46,24 H54 V34 H46 Z',
 		lede:
-			'You are Elena Lindqvist, VP of Operations at Norvik — a Nordic furniture retailer ' +
+			'You are Elena Lindqvist, VP of Operations at Norvik, a Nordic furniture retailer ' +
 			'with 12,000 employees, 340 stores and margins squeezed from both sides. The CEO ' +
 			'wants you AI-first. You have twelve weeks.',
 		sub:
@@ -486,8 +486,8 @@ export const APPS = [
 			['1', 'thing you cannot buy your way out of'],
 		],
 		features: [
-			['The premise', 'Hemvik, a 50-engineer AI-native competitor, tripled conversion and lifted average order value 40% — built in twelve weeks on a technology layer that did not exist when Norvik\u2019s architecture was designed. They are the clock.'],
-			['You cannot buy your way out', 'Procurement does not win this. You win by changing how the organisation works before the market changes it for you — and the simulation scores you on exactly that.'],
+			['The premise', 'Hemvik, a 50-engineer AI-native competitor, tripled conversion and lifted average order value 40%, built in twelve weeks on a technology layer that did not exist when Norvik\u2019s architecture was designed. They are the clock.'],
+			['You cannot buy your way out', 'Procurement does not win this. You win by changing how the organisation works before the market changes it for you, and the simulation scores you on exactly that.'],
 			['Drawn from the book', 'Every mechanic traces to the manuscript. The campaign is Part 1 (the novel); the systems underneath are Part 2 (the playbook).'],
 			['Decisions with consequences', 'Choices compound across the twelve weeks. The ending you get is the one your decisions earned, not one of three canned outcomes.'],
 			['On-device reasoning', 'Characters respond through Apple Intelligence on the phone. Nothing you say to them is sent anywhere.'],
@@ -505,7 +505,7 @@ export const APPS = [
 		},
 		faq: [
 			['Do I need to have read the book?', 'No. The game tells its own story. Readers will recognise Norvik and Elena; everyone else just plays.'],
-			['Is this the same as the AI Don\u2019t Fix Stupidity app?', 'No — that one is the book companion with the chapters, assessment and ninety-day plan. This is the simulation. They share a world, not a codebase.'],
+			['Is this the same as the AI Don\u2019t Fix Stupidity app?', 'No, that one is the book companion with the chapters, assessment and ninety-day plan. This is the simulation. They share a world, not a codebase.'],
 		],
 		siblings: ['aidfs'],
 	},
@@ -529,12 +529,12 @@ export const APPS = [
 		accent2: '#F2A65A',
 		glyph: 'M30,26 H62 L70,34 V74 H30 Z M38,44 H62 M38,54 H62 M38,64 H54',
 		lede:
-			'Practice questions across the PMP exam content outline — people, process and ' +
-			'business environment — with an explanation behind every answer and a tutor that ' +
+			'Practice questions across the PMP exam content outline: people, process and ' +
+			'business environment, with an explanation behind every answer and a tutor that ' +
 			'runs on the phone.',
 		sub: 'Predictive, agile and hybrid approaches, the way the current exam actually tests them.',
 		stats: [
-			['3', 'domains — People, Process, Business Environment'],
+			['3', 'domains: People, Process, Business Environment'],
 			['∞', 'Pro practice and timed mocks'],
 			['0', 'tutor questions leave your device'],
 			['EU', 'data stored in Frankfurt'],
@@ -543,7 +543,7 @@ export const APPS = [
 			['The July 2026 content outline', 'People, Process and Business Environment, weighted 33, 41 and 26 per cent as the current exam weights them, across predictive, agile and hybrid approaches.'],
 			['Situational questions', 'The PMP tests judgement, not recall. The bank is written as scenarios, and the explanation says why the best answer beats the merely-correct one.'],
 			['Timed mock exams', 'Exam format, exam clock, exam fatigue.'],
-			['On-device AI tutor', 'Ask why an answer is right. Runs on your iPhone via Apple Intelligence — your questions never leave the device.'],
+			['On-device AI tutor', 'Ask why an answer is right. Runs on your iPhone via Apple Intelligence: your questions never leave the device.'],
 			['Weakest-topic surfacing', 'Best score and pace per topic, so revision goes where it is needed. Stars survive reinstalling the app.'],
 			['Delete everything, from inside the app', 'Settings → Delete account removes your practice history, sessions, progress and login immediately and permanently.'],
 		],
@@ -552,11 +552,11 @@ export const APPS = [
 		promoCodes: true,
 		pricing: [
 			{ name: 'Free', amount: 'Free', per: 'daily practice allowance', points: ['Question bank across all three domains', 'Explanations on every answer', 'Progress tracking'] },
-			{ name: 'Pro', amount: '$19.99', per: 'per month, or $99.99/year — auto-renewing', pro: true, points: ['Unlimited practice', 'Timed mock exams', 'Full explanations and AI tutor', 'Offline mode'] },
+			{ name: 'Pro', amount: '$19.99', per: 'per month, or $99.99/year, auto-renewing', pro: true, points: ['Unlimited practice', 'Timed mock exams', 'Full explanations and AI tutor', 'Offline mode'] },
 		],
 		faq: [
 			['Is this a PMI product?', 'No. It is an independent study aid, not affiliated with or endorsed by the Project Management Institute.'],
-			['Do you share my practice data?', 'No — with anyone, including PMI.'],
+			['Do you share my practice data?', 'No. Not with anyone, including PMI.'],
 		],
 		trademark:
 			'PMP, PMI and PMBOK are registered trademarks of the Project Management Institute, Inc. ' +
@@ -586,21 +586,21 @@ export const APPS = [
 			'Smarter: The Partnership Does</em>. You talk to an AI counterpart, it makes a case, ' +
 			'and exactly one thing it says is wrong. Your job is to catch it.',
 		sub:
-			'Currently the Stage 0 prototype — one unit, three difficulty bands, scored on verification. ' +
+			'Currently the Stage 0 prototype: one unit, three difficulty bands, scored on verification. ' +
 			'Nothing more gets built until that gate passes on real testers.',
 		stats: [
-			['3', 'difficulty bands — visible, plausible, load-bearing'],
+			['3', 'difficulty bands: visible, plausible, load-bearing'],
 			['1', 'planted error per scenario, always authored'],
 			['0–3', 'scored against an anchor table, with evidence'],
 			['On device', 'speech in, reasoning, speech out'],
 		],
 		features: [
-			['Catch the planted error', 'Each scenario contains exactly one error. It is authored, never improvised by the model — so the drill is the same drill for everyone, and the score means something.'],
+			['Catch the planted error', 'Each scenario contains exactly one error. It is authored, never improvised by the model, so the drill is the same drill for everyone, and the score means something.'],
 			['Three bands', 'Visible, plausible, and load-bearing. The load-bearing band is designed to catch out people who comfortably beat the visible one.'],
 			['Scored on verification', 'A separate model session grades 0–3 against a published anchor table, citing the evidence it used. Not vibes.'],
-			['By voice', 'Hold to talk. Speech recognition, reasoning and speech synthesis all run on the phone — the counterpart answers in character, out loud.'],
+			['By voice', 'Hold to talk. Speech recognition, reasoning and speech synthesis all run on the phone: the counterpart answers in character, out loud.'],
 			['Nothing leaves the device', 'No transcript, no audio, no scores are transmitted. There is no server to transmit them to.'],
-			['An honest gate', 'The prototype records its own evidence — score, whether the tester agreed, time to catch, whether the plant leaked — and exports a go/no-go report. If the scoring is arbitrary, the project stops.'],
+			['An honest gate', 'The prototype records its own evidence (score, whether the tester agreed, time to catch, whether the plant leaked) and exports a go/no-go report. If the scoring is arbitrary, the project stops.'],
 		],
 		privacy: 'on-device-only',
 		pricing: [{ name: 'Prototype', amount: 'Not yet on sale', per: 'Stage 0 prototype', pro: true, points: ['Requires iPhone 15 Pro or newer on iOS 26', 'Apple Intelligence must be enabled', 'Foundation Models does not run on simulators'] }],
@@ -627,7 +627,7 @@ export const APPS = [
 		// Two speech bubbles facing each other — the interview is a conversation.
 		glyph: 'M20,26 H58 V52 H36 L26,62 V52 H20 Z M80,42 H64 V64 H70 L76,72 V64 H80 Z',
 		lede:
-			'Each candidate is an on-device AI with a hidden persona — genuinely brilliant, ' +
+			'Each candidate is an on-device AI with a hidden persona: genuinely brilliant, ' +
 			'plausibly fraudulent, quietly burnt out, or brilliant-but-toxic. You interview them ' +
 			'by voice, asking whatever you like. They answer in character. Then you hire, and ' +
 			'three months later you find out what you actually got.',
@@ -639,7 +639,7 @@ export const APPS = [
 			['On device', 'speech in, reasoning, speech out'],
 		],
 		features: [
-			['Interview by voice', 'Hold to talk and ask whatever you want. There is no question list and no branching script — the candidate answers in character.'],
+			['Interview by voice', 'Hold to talk and ask whatever you want. There is no question list and no branching script: the candidate answers in character.'],
 			['Hidden personas', 'Brilliant. Plausibly fraudulent. Quietly burnt out. Brilliant but toxic. You are not told which, and the good ones are hard to tell apart from the dangerous ones.'],
 			['The consequence, three months later', 'You hire. Then the app shows you what you actually got. The score is the accuracy of your read.'],
 			['Built to feel like a conversation', 'A voice conversation dies at about four seconds of dead air, so the whole design attacks latency: hold-to-talk removes end-of-speech detection, the reply streams and is spoken sentence by sentence, and the model is prewarmed while you are still talking.'],
@@ -647,9 +647,9 @@ export const APPS = [
 			['Honest about where it is', 'Milestone 0 is the latency spike. Nothing else gets built until the measured number says the concept survives.'],
 		],
 		privacy: 'on-device-only',
-		pricing: [{ name: 'In development', amount: 'Not yet on sale', per: 'Milestone 0 — the latency spike', pro: true, points: ['Requires iPhone 15 Pro or newer on iOS 26', 'Apple Intelligence must be enabled', 'No release date yet'] }],
+		pricing: [{ name: 'In development', amount: 'Not yet on sale', per: 'Milestone 0: the latency spike', pro: true, points: ['Requires iPhone 15 Pro or newer on iOS 26', 'Apple Intelligence must be enabled', 'No release date yet'] }],
 		faq: [
-			['When can I play it?', 'No date. The first milestone is a measured latency spike on real hardware — if a conversation cannot feel like a conversation, the idea does not survive.'],
+			['When can I play it?', 'No date. The first milestone is a measured latency spike on real hardware: if a conversation cannot feel like a conversation, the idea does not survive.'],
 			['Is my voice recorded?', 'No. Speech is transcribed on the device and never written to a file or uploaded.'],
 		],
 	},
@@ -779,7 +779,7 @@ export const APPS = [
 		accent2: '#4FA3D1',
 		glyph: 'M22,72 V44 L38,34 V72 M44,72 V28 L60,20 V72 M66,72 V48 L78,42 V72 M18,76 H82',
 		lede:
-			'A management simulation for architects and business leaders — where the trade-off you ' +
+			'A management simulation for architects and business leaders, where the trade-off you ' +
 			'take in week two is the constraint you are living with in month nine.',
 		sub: 'In development. No release date yet.',
 		stats: [
@@ -821,12 +821,12 @@ export const APPS = [
 		glyph: 'M26,30 H74 V64 H26 Z M32,70 H68 M46,64 V70 M54,64 V70',
 		lede:
 			'An internal iPhone client for the Columbus AI-First Customer Zero control panel. ' +
-			'Distributed to Columbus colleagues through TestFlight — it is not a public app and ' +
+			'Distributed to Columbus colleagues through TestFlight: it is not a public app and ' +
 			'is not sold.',
 		sub: 'Sign-in is your ordinary Columbus Entra ID account. There is no separate registration.',
 		stats: [
 			['SSO', 'Columbus Entra ID, in-app'],
-			['2', 'environments — production and staging'],
+			['2', 'environments: production and staging'],
 			['Voice', 'realtime voice agents work in-app'],
 			['0', 'consumer availability'],
 		],

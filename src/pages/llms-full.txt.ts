@@ -10,11 +10,11 @@ export const GET: APIRoute = async () => {
 	const posts = (await getCollection('blog')).filter((p) => !p.data.hidden).sort(byNewest);
 
 	const out: string[] = [];
-	out.push(`# ${PERSON.name} — Complete Essays`);
+	out.push(`# ${PERSON.name}: Complete Essays`);
 	out.push('');
 	out.push(`Author: ${PERSON.name} (${PERSON.jobTitle} at ${PERSON.worksFor})`);
 	out.push(`Site: ${SITE_URL}`);
-	out.push(`Podcast: ${PODCAST.name} — ${PODCAST.spotifyUrl}`);
+	out.push(`Podcast: ${PODCAST.name}, ${PODCAST.spotifyUrl}`);
 	out.push(`Generated: ${new Date().toISOString().slice(0, 10)}`);
 	out.push('');
 	out.push('---');

@@ -40,10 +40,10 @@ export const GET: APIRoute = async () => {
 	const speaking = (await getCollection('speaking')).sort(byNewestEvent);
 
 	const lines: string[] = [];
-	lines.push(`# ${PERSON.name} — ${PERSON.jobTitle} at ${PERSON.worksFor}`);
+	lines.push(`# ${PERSON.name}, ${PERSON.jobTitle} at ${PERSON.worksFor}`);
 	lines.push('');
 	lines.push(
-		`> Personal website of ${PERSON.name}, an AI and digital-transformation leader with nearly thirty years in technology leadership. Host of the *${PODCAST.name}* podcast and author of ${BOOKS.map((b) => `*${b.title}*`).join(' and ')}. The site publishes essays on AI strategy, agentic AI for enterprise, and the practical engineering behind durable AI implementations — anchored in real consulting work across Nordic and global enterprises.`,
+		`> Personal website of ${PERSON.name}, an AI and digital-transformation leader with nearly thirty years in technology leadership. Host of the *${PODCAST.name}* podcast and author of ${BOOKS.map((b) => `*${b.title}*`).join(' and ')}. The site publishes essays on AI strategy, agentic AI for enterprise, and the practical engineering behind durable AI implementations, anchored in real consulting work across Nordic and global enterprises.`,
 	);
 	lines.push('');
 	lines.push('## About');
@@ -110,14 +110,14 @@ export const GET: APIRoute = async () => {
 		const store = appStoreUrl(app);
 		const guide = app.generated ? GUIDES[app.slug] : undefined;
 		lines.push(
-			`- [${app.name}](${SITE_URL}/${app.slug}/index.html) — ${app.catalogTagline ?? app.tagline} Status: ${STATES[app.state].label}.${store ? ` App Store: ${store}` : ''}${app.webApp ? ` Playable in a browser, no install: ${SITE_URL}${app.webApp}` : ''}${guide ? ` Free reference: [${guide.title}](${SITE_URL}/${app.slug}/guide.html)` : ''}`,
+			`- [${app.name}](${SITE_URL}/${app.slug}/index.html): ${app.catalogTagline ?? app.tagline} Status: ${STATES[app.state].label}.${store ? ` App Store: ${store}` : ''}${app.webApp ? ` Playable in a browser, no install: ${SITE_URL}${app.webApp}` : ''}${guide ? ` Free reference: [${guide.title}](${SITE_URL}/${app.slug}/guide.html)` : ''}`,
 		);
 	}
 	lines.push('');
 	lines.push(`## Recent essays (${posts.length} total)`);
 	for (const p of posts.slice(0, 30)) {
 		const date = p.data.pubDate.toISOString().slice(0, 10);
-		lines.push(`- [${date}] [${p.data.title}](${SITE_URL}/blog/${p.id}/) — ${p.data.description}`);
+		lines.push(`- [${date}] [${p.data.title}](${SITE_URL}/blog/${p.id}/): ${p.data.description}`);
 	}
 	lines.push('');
 	lines.push(`## Podcast episodes (${episodes.length} total)`);
@@ -129,7 +129,7 @@ export const GET: APIRoute = async () => {
 	lines.push(`## Speaking (${speaking.length} appearances)`);
 	for (const s of speaking) {
 		const date = s.data.date.toISOString().slice(0, 10);
-		lines.push(`- [${date}] ${s.data.title} — ${s.data.event}, ${s.data.location}`);
+		lines.push(`- [${date}] ${s.data.title}, ${s.data.event}, ${s.data.location}`);
 	}
 	lines.push('');
 	lines.push('## Optional');
