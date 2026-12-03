@@ -534,7 +534,7 @@ function landing(app) {
 	const description = landingDescription(app);
 	const state = STATES[app.state];
 
-	return `${head(app, { title: `${app.name}: ${app.tagline}`, description, pageUrl: url, jsonld: landingJsonLd(app, url, description) })}
+	return `${head(app, { title: `${app.name} | ${app.tagline}`, description, pageUrl: url, jsonld: landingJsonLd(app, url, description) })}
 ${siteHeader(app, 'overview')}
 
 <main id="content">
