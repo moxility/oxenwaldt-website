@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-# AI / LLM crawlers — explicitly allowed (training and answer-time)
+# AI / LLM crawlers: explicitly allowed (training and answer-time)
 User-agent: GPTBot
 Allow: /
 
