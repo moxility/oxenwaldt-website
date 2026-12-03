@@ -66,6 +66,15 @@ if (-not $SkipChecks) {
     Write-Host "Checking keyboard accessibility..." -ForegroundColor Cyan
     npm run apps:check-a11y
     if ($LASTEXITCODE -ne 0) { Fail "A page fails the accessibility contract. Fix it or re-run with -SkipChecks." }
+    # Added 3 December 2026, once check-content had run green alongside real
+    # releases (feb44f3, 49c8d3b). It is the only check that reads the blog's
+    # SOURCE rather than dist: titles cut mid-word or mid-sentence or stripped
+    # of punctuation by the old importer, LinkedIn fake bold, descriptions that
+    # stop mid-sentence, hashtag walls, and one LinkedIn post imported twice.
+    # Hand repairs of all of these ran 29 Nov - 2 Dec; this stops them coming back.
+    Write-Host "Checking blog post content..." -ForegroundColor Cyan
+    npm run apps:check-content
+    if ($LASTEXITCODE -ne 0) { Fail "A blog post carries an import defect. Fix it or re-run with -SkipChecks." }
 }
 
 if ($WhatIf) {
