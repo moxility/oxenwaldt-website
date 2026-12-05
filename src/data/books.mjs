@@ -123,6 +123,12 @@ export const BOOKS = [
 				isbn: '9789181501186',
 				verifiedAt: '2026-11-11T08:02:52.494912+00:00',
 			}, {
+				store: 'CDON',
+				href: 'https://cdon.se/produkt/ai-don-t-fix-stupidity-transforming-your-business-into-an-ai-first-operat-bok-haftad-2bfbe521a6165d5d/',
+				market: 'Sweden',
+				isbn: '9789181501186',
+				verifiedAt: '2026-12-05T17:27:55+00:00',
+			}, {
 				store: 'Thalia',
 				href: 'https://www.thalia.de/shop/home/artikeldetails/A1081836384',
 				market: 'Germany',
@@ -446,6 +452,12 @@ export const BOOKS = [
 				href: 'https://books.apple.com/de/book/ai-dont-make-you-smarter/id6822691587',
 				market: 'Germany',
 				verifiedAt: '2026-10-15T07:30:00+00:00',
+			}, {
+				store: 'Apple Books',
+				href: 'https://books.apple.com/ca/book/ai-dont-make-you-smarter/id6822691587',
+				market: 'Canada',
+				isbn: '9789168594279',
+				verifiedAt: '2026-12-05T17:27:55+00:00',
 			}, {
 				store: 'Google Play Books',
 				href: 'https://play.google.com/store/books/details/Magnus_Oxenwaldt_AI_Don_t_Make_You_Smarter?id=Z_UaEgAAQBAJ&gl=SE&hl=en',
