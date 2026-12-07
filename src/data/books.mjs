@@ -465,6 +465,12 @@ export const BOOKS = [
 				isbn: '9789168594279',
 				verifiedAt: '2026-10-21T22:25:37.157839+00:00',
 			}, {
+				store: 'Google Play Books',
+				href: 'https://play.google.com/store/books/details/Magnus_Oxenwaldt_AI_Don_t_Make_You_Smarter?id=Z_UaEgAAQBAJ&gl=NO&hl=en',
+				market: 'Norway',
+				isbn: '9789168594279',
+				verifiedAt: '2026-12-07T13:27:04+00:00',
+			}, {
 				store: 'BoD Bokshop',
 				href: 'https://bokshop.bod.se/ai-dont-make-you-smarter-magnus-oxenwaldt-9789168594279',
 				market: 'Sweden',
