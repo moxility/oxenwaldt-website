@@ -51,8 +51,38 @@ const NAME = 'Magnus Oxenwaldt';
 const ROLE = 'VP Group AI, Columbus Global';
 // The site sets the book titles with a typographic apostrophe in consts.ts; match it.
 const SUB = 'Author of AI Don’t Fix Stupidity and AI Don’t Make You Smarter. Host of Future Bytes.';
-const PORTRAIT = join(ROOT, 'public', 'images', 'magnus_portrait_casual.png');
-const OUT = join(ROOT, 'public', 'images', 'og-card-magnus.jpg');
+// Two cards, ONE layout, so they cannot drift apart. The main card is the one he
+// chose in LA-102 and its inputs are untouched: `npm run site:share-card` with no
+// argument still renders exactly that file from exactly that photograph.
+//
+// The resume card exists because /resume/ is the URL a recruiter is sent, and
+// BaseHead's per-page `image` lets that one page carry its own preview without
+// changing the fallback the other 33 pages share. Its photograph is the Columbus
+// leadership-page portrait, desaturated here because the main card's source is
+// already near-greyscale (measured channel spread 5.5 against this one's 16.7) and
+// a colour face beside a monochrome layout reads as a mistake.
+const CARDS = {
+	main: {
+		portrait: join(ROOT, 'public', 'images', 'magnus_portrait_casual.png'),
+		out: join(ROOT, 'public', 'images', 'og-card-magnus.jpg'),
+		greyscale: false,
+		headroom: 0,
+	},
+	resume: {
+		portrait: join(ROOT, 'public', 'images', 'magnus-suit-columbus.png'),
+		out: join(ROOT, 'public', 'images', 'og-card-magnus-resume.jpg'),
+		greyscale: true,
+		// The leadership-page portrait is cropped tight: his head starts 4.4% down it,
+		// against 16.1% on the main card's square source. Composited unchanged his head
+		// almost touches the card's top edge. 144px of extended background puts him at
+		// the same 16.1%. The committed source file stays the untouched original and the
+		// extension is done here, so the card is reproducible from what is in git.
+		headroom: 144,
+	},
+};
+const which = process.argv[2] ?? 'main';
+if (!CARDS[which]) throw new Error(`unknown card ${JSON.stringify(which)}; expected one of ${Object.keys(CARDS).join(', ')}`);
+const { portrait: PORTRAIT, out: OUT, greyscale: GREYSCALE, headroom: HEADROOM } = CARDS[which];
 
 // Pango sizes are in 1024ths of a point; at dpi 72 a point is a pixel.
 const pt = (px) => Math.round(px * 1024);
@@ -97,7 +127,28 @@ const sub = await tile(
 );
 
 const PW = 500;
-const portrait = await sharp(PORTRAIT).resize(PW, H, { fit: 'cover', position: 'top' }).toBuffer();
+/**
+ * The portrait as the card composites it: optional headroom above, then the 500x630
+ * cover crop, then optional desaturation.
+ *
+ * The headroom is the source's OWN top row stretched upward, not a flat fill. The
+ * background carries a horizontal gradient (38 to 48 across the width), so a solid
+ * colour would leave a visible seam at the join.
+ */
+async function portraitFor(file) {
+	if (!HEADROOM) return sharp(file).toBuffer();
+	const { width, height } = await sharp(file).metadata();
+	const strip = await sharp(file)
+		.extract({ left: 0, top: 0, width, height: 1 })
+		.resize(width, HEADROOM, { fit: 'fill' })
+		.toBuffer();
+	return sharp({ create: { width, height: height + HEADROOM, channels: 3, background: INK } })
+		.composite([{ input: strip, left: 0, top: 0 }, { input: await sharp(file).toBuffer(), left: 0, top: HEADROOM }])
+		.png()
+		.toBuffer();
+}
+const portraitPipeline = sharp(await portraitFor(PORTRAIT)).resize(PW, H, { fit: 'cover', position: 'top' });
+const portrait = await (GREYSCALE ? portraitPipeline.greyscale() : portraitPipeline).toBuffer();
 
 // The ink panel, its fade into the portrait, the top rule and the short accent rule.
 const plate = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">

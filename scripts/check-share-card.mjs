@@ -22,13 +22,20 @@
  * a deliberately wrong card rendered in the substitute faces, which must be rejected.
  */
 import sharp from 'sharp';
-import { existsSync } from 'node:fs';
+import { existsSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { dirname, join } from 'node:path';
+import { dirname, join, relative } from 'node:path';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const FONTS = join(ROOT, 'assets', 'fonts');
-const CARD = join(ROOT, 'public', 'images', 'og-card-magnus.jpg');
+// Every card the site serves as a share preview. Both are rendered from the one layout
+// in make-main-share-card.mjs, so both must be proved, not just the first one written.
+// The probe regions below sit over the ink panel on the left, clear of the portrait, so
+// they apply unchanged to any card in this family.
+const CARDS = [
+	join(ROOT, 'public', 'images', 'og-card-magnus.jpg'),
+	join(ROOT, 'public', 'images', 'og-card-magnus-resume.jpg'),
+];
 
 const INK = '#0f1f3a', CREAM = '#fafaf7', ROLE_GREY = '#C3CBD9';
 const NAME = 'Magnus Oxenwaldt';
@@ -103,15 +110,24 @@ async function judge(cardPath) {
 	return rows;
 }
 
-if (!existsSync(CARD)) throw new Error(`card not found: ${CARD} - run npm run site:share-card first`);
-
-const rows = await judge(CARD);
-console.table(rows);
+const rows = [];
+for (const card of CARDS) {
+	if (!existsSync(card)) throw new Error(`card not found: ${card} - run npm run site:share-card first`);
+	console.log(relative(ROOT, card));
+	const cardRows = (await judge(card)).map((r) => ({ card: relative(ROOT, card), ...r }));
+	console.table(cardRows);
+	rows.push(...cardRows);
+}
 
 // NEGATIVE CONTROL: a card deliberately rendered in the substitute faces must be rejected.
 // A check that has only ever passed has not been shown able to fail.
 const BAD = join(ROOT, 'node_modules', '.cache', 'share-card-control.jpg');
 {
+	// node_modules/.cache is made by other tools and does not exist in a fresh checkout,
+	// where sharp failed with "unable to open for write" AFTER both cards had already
+	// passed their probes. The check then exits non-zero having proved nothing about its
+	// own ability to fail, which is the one thing this block is for.
+	mkdirSync(dirname(BAD), { recursive: true });
 	const layers = [];
 	for (const probe of PROBES) {
 		layers.push({ input: await renderTile(probe.markup(probe.colour), probe.decoy), left: probe.left, top: probe.top });
@@ -126,5 +142,5 @@ console.log(`negative control (a card drawn in ${PROBES.map((p) => p.decoy.famil
 
 const ok = rows.every((r) => r.verdict === 'REAL FACE');
 if (!controlRejected) throw new Error('the checker failed its own negative control, so its pass means nothing');
-if (!ok) throw new Error('the share card is NOT rendered in the vendored faces');
-console.log('PASS: the card is rendered in Newsreader and Inter, and the checker was shown able to fail.');
+if (!ok) throw new Error('a share card is NOT rendered in the vendored faces');
+console.log(`PASS: all ${CARDS.length} card(s) are rendered in Newsreader and Inter, and the checker was shown able to fail.`);

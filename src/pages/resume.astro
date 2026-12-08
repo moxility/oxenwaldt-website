@@ -14,7 +14,12 @@ const meetingHref = `mailto:${resume.person.email}?subject=${encodeURIComponent(
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={pageTitle} description={pageDescription} pageType="profile" />
+		<!-- Its own share card. BaseHead otherwise falls back to /images/og-card-magnus.jpg,
+		     the card for the pages that introduce him, which 33 other pages share and which
+		     Magnus chose himself (LA-102, 15 November 2026). That card is untouched. This
+		     page gets its own because /resume/ is the URL that gets passed on, and its
+		     preview should carry the same portrait the resume itself does. -->
+		<BaseHead title={pageTitle} description={pageDescription} pageType="profile" image="/images/og-card-magnus-resume.jpg" />
 	</head>
 	<body>
 		<Header />
