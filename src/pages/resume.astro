@@ -4,7 +4,7 @@ import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { SITE_TITLE } from '../consts';
 import resume from '../data/resume.json';
-import { thumb } from '../data/images.mjs';
+import { thumb, thumbSize } from '../data/images.mjs';
 
 const pageTitle = `Resume | ${SITE_TITLE}`;
 const pageDescription = 'Executive resume for Magnus Oxenwaldt, business and AI transformation executive, frontier advisor and VP Group AI at Columbus Global.';
@@ -32,7 +32,7 @@ const meetingHref = `mailto:${resume.person.email}?subject=${encodeURIComponent(
 						</p>
 					</div>
 					<div class="portrait-frame">
-						<img class="portrait" src={thumb(resume.person.portrait)} alt="Magnus Oxenwaldt" width="400" height="400" />
+						<img class="portrait" src={thumb(resume.person.portrait)} alt="Magnus Oxenwaldt" {...thumbSize(resume.person.portrait)} />
 					</div>
 				</div>
 				<div class="downloads" aria-label="Resume downloads">
@@ -57,7 +57,7 @@ const meetingHref = `mailto:${resume.person.email}?subject=${encodeURIComponent(
 						<div class="role-heading">
 							<div>
 								<h3>{item.company}</h3>
-								<p class="role-location">{item.location}</p>
+								{item.location && <p class="role-location">{item.location}</p>}
 							</div>
 							<p class="period">{item.period}</p>
 						</div>
@@ -69,18 +69,20 @@ const meetingHref = `mailto:${resume.person.email}?subject=${encodeURIComponent(
 								</div>
 							))}
 						</div>
-						<ul>{item.bullets.map((bullet) => <li>{bullet}</li>)}</ul>
+						{item.bullets.length > 0 && <ul>{item.bullets.map((bullet) => <li>{bullet}</li>)}</ul>}
 					</article>
 				))}
-				<div class="earlier-grid">
-					{resume.earlierLeadership.map((item) => (
-						<div class="earlier-role">
-							<h3>{item.company}</h3>
-							<p>{item.title}</p>
-							<span>{item.period}</span>
-						</div>
-					))}
-				</div>
+				{resume.earlierLeadership.length > 0 && (
+					<div class="earlier-grid">
+						{resume.earlierLeadership.map((item) => (
+							<div class="earlier-role">
+								<h3>{item.company}</h3>
+								<p>{item.title}</p>
+								<span>{item.period}</span>
+							</div>
+						))}
+					</div>
+				)}
 			</section>
 
 			<section aria-labelledby="engagements-heading">
@@ -103,7 +105,7 @@ const meetingHref = `mailto:${resume.person.email}?subject=${encodeURIComponent(
 					<div><h3>Business transformation</h3><ul>{resume.business.map((item) => <li>{item}</li>)}</ul></div>
 					<div><h3>Technology and delivery</h3><ul>{resume.technology.map((item) => <li>{item}</li>)}</ul></div>
 					<div class="partnerships"><h3>Partnerships and ecosystem leadership</h3><ul>{resume.partnerships.map((item) => <li>{item}</li>)}</ul></div>
-					<div><h3>Certifications</h3><ul>{resume.certifications.map((item) => <li>{item}</li>)}</ul></div>
+					{resume.certifications.length > 0 && <div><h3>Certifications</h3><ul>{resume.certifications.map((item) => <li>{item}</li>)}</ul></div>}
 					<div><h3>Education and languages</h3><ul>{resume.education.map((item) => <li>{item}</li>)}{resume.languages.map((item) => <li>{item}</li>)}</ul></div>
 					<div class="thought-leadership">
 						<h3>Thought leadership</h3>
@@ -163,6 +165,7 @@ const meetingHref = `mailto:${resume.person.email}?subject=${encodeURIComponent(
 			.role-history-row { display: flex; flex-direction: column; gap: 0.35rem; padding: 0.9rem 1rem; border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; background: var(--cream-soft); font-size: 0.9rem; }
 			.role-history-row span:first-child { color: var(--ink); font-weight: 650; }
 			.role-history-row span:last-child { color: var(--text-muted); font-size: 0.8rem; letter-spacing: 0.04em; }
+			.role-block + .role-block { margin-top: 2rem; }
 			.role-block > ul { margin: 1.1rem 0 0; padding-left: 1.2rem; }
 			.role-block li, .credential-grid li { margin-bottom: 0.55rem; }
 			.earlier-grid { margin-top: 2rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; }

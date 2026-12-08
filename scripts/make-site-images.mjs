@@ -40,6 +40,7 @@ const fixed = [
 	// derivative, so 400w is the site's existing answer for this size rather than
 	// a new decision.
 	'/images/magnus_portrait_20251210_171536.png',
+	'/images/magnus-suit-cv.png',
 	'/images/magnus_portrait_casual.png',
 	'/images/magnus-oxenwaldt-2024-columbus.jpg',
 	'/images/future_bytes_cover.jpg',

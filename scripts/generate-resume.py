@@ -334,15 +334,21 @@ def build_document(data: dict) -> Document:
         engagement(doc, item)
 
     doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
-    section_heading(doc, "Earlier executive leadership", top=0)
-    earlier_roles(doc, data["earlierLeadership"])
-    section_heading(doc, "Expertise", top=7)
+    if data["earlierLeadership"]:
+        section_heading(doc, "Earlier executive leadership", top=0)
+        earlier_roles(doc, data["earlierLeadership"])
+        section_heading(doc, "Expertise", top=7)
+    else:
+        section_heading(doc, "Expertise", top=0)
     compact_columns(doc, "Business transformation", data["business"], "Technology and delivery", data["technology"])
     section_heading(doc, "Partnerships and ecosystem leadership", top=6)
     for item in data["partnerships"]:
         bullet(doc, item, compact=False)
     section_heading(doc, "Credentials", top=6)
-    compact_columns(doc, "Certifications", data["certifications"], "Education and languages", [*data["education"], *data["languages"]])
+    if data["certifications"]:
+        compact_columns(doc, "Certifications", data["certifications"], "Education and languages", [*data["education"], *data["languages"]])
+    else:
+        compact_columns(doc, "Education", data["education"], "Languages", data["languages"])
     section_heading(doc, "Thought leadership", top=6)
     for item in data["thoughtLeadership"]:
         bullet(doc, item)
