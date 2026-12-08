@@ -475,7 +475,7 @@ export const BOOKS = [
 				href: 'https://bokshop.bod.se/ai-dont-make-you-smarter-magnus-oxenwaldt-9789168594279',
 				market: 'Sweden',
 				isbn: '9789168594279',
-				verifiedAt: '2026-10-14T21:16:00+00:00',
+				verifiedAt: '2026-12-04T04:03:57.765Z',
 			}, {
 				store: 'Bokus',
 				href: 'https://www.bokus.com/bok/9789168594279/ai-dont-make-you-smarter-the-partnership-does',
