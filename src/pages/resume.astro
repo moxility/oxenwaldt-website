@@ -142,9 +142,12 @@ const meetingHref = `mailto:${resume.person.email}?subject=${encodeURIComponent(
 			.resume-hero { border-bottom: 1px solid var(--rule); padding-bottom: 2.5rem; }
 			.hero-copy { display: grid; grid-template-columns: minmax(0, 1fr) 11.5rem; gap: 3rem; align-items: center; min-width: 0; }
 			.hero-copy > div { min-width: 0; }
-			.portrait-frame { position: relative; width: 11.5rem; padding: 0.55rem; border-radius: 8rem 8rem 1rem 1rem; background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 18%, var(--cream)), var(--cream-soft)); }
-			.portrait-frame::after { content: ''; position: absolute; right: -0.55rem; bottom: -0.55rem; width: 4.2rem; height: 4.2rem; border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); border-radius: 0 0 0.8rem 0; }
-			.portrait { display: block; width: 100%; aspect-ratio: 0.86 / 1; object-fit: cover; object-position: 50% 25%; border-radius: 7.5rem 7.5rem 0.7rem 0.7rem; box-shadow: 0 16px 34px rgb(15 31 58 / 18%); filter: contrast(1.03); }
+			/* A plain rectangle, the same treatment as the share card and the PDF, which is
+			   what Magnus asked for on 9 December 2026: the arch read as a window shape.
+			   The mat and the copper corner bracket went with it; a frame around a frame is
+			   the thing he was pointing at. */
+			.portrait-frame { position: relative; width: 11.5rem; }
+			.portrait { display: block; width: 100%; aspect-ratio: 0.86 / 1; object-fit: cover; object-position: 50% 25%; box-shadow: 0 16px 34px rgb(15 31 58 / 18%); filter: contrast(1.03); }
 			.kicker { margin: 0 0 0.7rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.75rem; font-weight: 700; }
 			h1 { margin: 0; font-size: clamp(3.25rem, 6vw, 4.5rem); line-height: 0.98; letter-spacing: -0.025em; overflow-wrap: normal; word-break: normal; text-wrap: balance; }
 			.headline { margin: 0.35rem 0 0.5rem; color: var(--ink-soft); font-family: 'Newsreader', 'Newsreader Fallback', Georgia, serif; font-size: 1.45rem; }
