@@ -66,6 +66,17 @@ if (-not $SkipChecks) {
     Write-Host "Checking keyboard accessibility..." -ForegroundColor Cyan
     npm run apps:check-a11y
     if ($LASTEXITCODE -ne 0) { Fail "A page fails the accessibility contract. Fix it or re-run with -SkipChecks." }
+    # Added 9 December 2026, once check-empty had run green alongside a real
+    # release (ab617f9, the resume share card). It reads what dist serves and
+    # fails on a container that renders its frame with nothing in it: any empty
+    # list, and any empty box the page's own CSS gives margin, padding, border,
+    # background, gap or height. On 8 December the resume page shipped a bold
+    # "Certifications" heading over an empty list and 2rem of dead space where
+    # the earlier roles had been, and all ten checks then in this file passed
+    # green on it. Only looking at the page caught it.
+    Write-Host "Checking for sections that render empty..." -ForegroundColor Cyan
+    npm run apps:check-empty
+    if ($LASTEXITCODE -ne 0) { Fail "A page serves a container with nothing in it. Fix it or re-run with -SkipChecks." }
     # Added 3 December 2026, once check-content had run green alongside real
     # releases (feb44f3, 49c8d3b). It is the only check that reads the blog's
     # SOURCE rather than dist: titles cut mid-word or mid-sentence or stripped
