@@ -1,7 +1,14 @@
 {
 	"source": "future-bytes-governance-portal data/linkedin-newsletter.json",
-	"syncedAt": "2026-12-01T04:30:34.021Z",
+	"syncedAt": "2026-12-09T12:00:12.557Z",
 	"editions": [
+		{
+			"episodeNumber": 90,
+			"headline": "The week encryption moved up the list",
+			"url": "https://www.linkedin.com/pulse/week-encryption-moved-up-list-columbusglobal-i6tne",
+			"publishedOn": "December 8, 2026",
+			"spotifyEpisodeUrl": null
+		},
 		{
 			"episodeNumber": 89,
 			"headline": "Who gets to act?",
