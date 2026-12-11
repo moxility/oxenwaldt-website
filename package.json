@@ -19,6 +19,7 @@
 		"apps:check-empty": "node scripts/check-empty-sections.mjs",
 		"apps:check-positioning": "node scripts/check-positioning.mjs",
 		"apps:check-resume": "node scripts/check-resume-downloads.mjs",
+		"apps:check-pages": "node scripts/check-resume-pages.mjs",
 		"apps:check-head": "node scripts/check-head.mjs",
 		"apps:check-a11y": "node scripts/check-a11y.mjs",
 		"apps:check-content": "node scripts/check-content.mjs",

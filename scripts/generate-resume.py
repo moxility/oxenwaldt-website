@@ -129,6 +129,11 @@ def bullet(doc: Document, text: str, compact=True) -> None:
 def company_header(doc: Document, name: str, period: str, subtitle: str | None = None) -> None:
     table = doc.add_table(rows=1, cols=2)
     table.alignment = WD_TABLE_ALIGNMENT.CENTER
+    # A company's name, its one-line descriptor and its period must not be torn
+    # across a page boundary. cantSplit is a ROW property, so unlike keep_with_next
+    # it cannot chain one block into the next and drag every company with it.
+    trPr = table.rows[0]._tr.get_or_add_trPr()
+    trPr.append(OxmlElement('w:cantSplit'))
     table.autofit = False
     table.columns[0].width, table.columns[1].width = Inches(5.55), Inches(1.25)
     left, right = table.rows[0].cells
@@ -149,6 +154,12 @@ def company_header(doc: Document, name: str, period: str, subtitle: str | None =
     p.paragraph_format.space_after = Pt(0)
     r = p.add_run(period)
     r.bold, r.font.size, r.font.color.rgb = True, Pt(8.5), RGBColor.from_string(COPPER)
+    # Keep the header row with the role lines that follow it. Paired with the
+    # last-role rule below, which ends the chain, so it cannot run on into the
+    # next company the way a bare keep_with_next did.
+    for cell in (left, right):
+        for cp in cell.paragraphs:
+            cp.paragraph_format.keep_with_next = True
 
 
 def engagement(doc: Document, item: dict) -> None:
@@ -312,11 +323,15 @@ def build_document(data: dict) -> Document:
     section_heading(doc, "Leadership experience", top=7)
     for item in data["experience"]:
         company_header(doc, item["company"], item["period"], item["location"])
-        for role in item["roles"]:
+        for ri, role in enumerate(item["roles"]):
             p = doc.add_paragraph()
             p.paragraph_format.left_indent = Cm(0.35)
             p.paragraph_format.space_after = Pt(2)
-            p.paragraph_format.keep_with_next = True
+            # The last role of a company with no bullets must NOT keep with the next
+            # block: that block is the following company's header, and chaining them
+            # welds every bullet-less company into one unbreakable run.
+            last_role = ri == len(item["roles"]) - 1
+            p.paragraph_format.keep_with_next = bool(item["bullets"]) or not last_role
             paragraph_border(p, "left", COPPER, size="18", space="7")
             r = p.add_run(role["title"])
             r.bold, r.font.size = True, Pt(8.9)
@@ -325,8 +340,10 @@ def build_document(data: dict) -> Document:
         for text in item["bullets"]:
             bullet(doc, text)
 
-    doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
-    section_heading(doc, "Selected transformation engagements", top=0)
+    # No hard page break here: it ended the page early and left the remainder
+    # blank whenever Leadership experience overflowed. A top margin gives the
+    # heading its air and lets the engagements flow up behind that overflow.
+    section_heading(doc, "Selected transformation engagements", top=14)
     p = doc.add_paragraph("Executive advisory and delivery across large Nordic and global organisations.")
     p.paragraph_format.space_after = Pt(4)
     p.runs[0].italic, p.runs[0].font.color.rgb = True, RGBColor.from_string(MUTED)

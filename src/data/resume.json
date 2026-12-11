@@ -49,6 +49,18 @@
       ]
     },
     {
+      "company": "Moximity",
+      "location": "Management consulting",
+      "period": "2008 - 2022",
+      "roles": [
+        {
+          "title": "Chief Executive Officer",
+          "period": "2008 - 2022"
+        }
+      ],
+      "bullets": []
+    },
+    {
       "company": "OpenSolution",
       "location": "Nordic payment technology for retail · since 2021 part of OPEN",
       "period": "2014 - 2018",
@@ -78,7 +90,7 @@
       "period": "2005 - 2006",
       "roles": [
         {
-          "title": "Chief Operating Officer",
+          "title": "Chief Operations Director",
           "period": "2005 - 2006"
         }
       ],
@@ -133,7 +145,7 @@
       "client": "Schibsted Denmark",
       "scale": "Leading Nordic media group · approximately €1.2bn revenue · 2,900+ employees",
       "role": "Lead Solution Architect and Executive Business Consultant",
-      "period": "2021 - 2026",
+      "period": "2021 - 2025",
       "description": "Led design and implementation of an omni-channel customer platform integrated with internal applications and external order portals."
     },
     {
