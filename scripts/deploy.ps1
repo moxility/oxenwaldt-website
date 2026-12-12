@@ -86,6 +86,14 @@ if (-not $SkipChecks) {
     Write-Host "Checking blog post content..." -ForegroundColor Cyan
     npm run apps:check-content
     if ($LASTEXITCODE -ne 0) { Fail "A blog post carries an import defect. Fix it or re-run with -SkipChecks." }
+    # Added 12 December 2026, once check-resume-pages had run green by hand beside
+    # three real releases (c724032, 6f30a43, 799b8e5). check-resume-downloads reads
+    # the CONTENT of the resume downloads and passed a known-broken four-page build
+    # on 9 December (a five-entry resume built without the generator fix). This
+    # reads the PDF itself and fails unless it has exactly three pages.
+    Write-Host "Checking the resume PDF is three pages..." -ForegroundColor Cyan
+    npm run apps:check-pages
+    if ($LASTEXITCODE -ne 0) { Fail "The resume PDF is not three pages. Re-export it from the Word file or re-run with -SkipChecks." }
 }
 
 if ($WhatIf) {
