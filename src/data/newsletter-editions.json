@@ -1,7 +1,14 @@
 {
 	"source": "future-bytes-governance-portal data/linkedin-newsletter.json",
-	"syncedAt": "2026-12-09T12:00:12.557Z",
+	"syncedAt": "2026-12-15T04:30:16.301Z",
 	"editions": [
+		{
+			"episodeNumber": 92,
+			"headline": "Who gets the best AI first?",
+			"url": "https://www.linkedin.com/pulse/who-gets-best-ai-first-columbusglobal-ndjre",
+			"publishedOn": "December 14, 2026",
+			"spotifyEpisodeUrl": "https://open.spotify.com/episode/7vS6GCuO2MfZEXPpY0w2rT"
+		},
 		{
 			"episodeNumber": 90,
 			"headline": "The week encryption moved up the list",
