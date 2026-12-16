@@ -5,6 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { confirmAction, notify } from '@/lib/dialog';
 import { useAuth } from '@/lib/auth';
+import { clearStudyPlan } from '@/lib/study-plan';
 import { supabase } from '@/lib/supabase';
 import { restorePurchases } from '@/lib/purchases';
 import { disableStreakReminder, enableStreakReminder, getStreakReminderState } from '@/lib/notifications';
@@ -42,6 +43,9 @@ export default function SettingsScreen() {
       notify('Could not delete account', `${error.message}\n\nPlease contact support and we will remove it for you.`);
       return;
     }
+    // Keep web account cleanup aligned with the native study plan.
+    if (user) await clearStudyPlan(user.id).catch(() => {});
+    await disableStreakReminder().catch(() => {});
     await signOut();
     router.replace('/');
   };
