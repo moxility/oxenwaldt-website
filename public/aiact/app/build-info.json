@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "app": "EU AI Act Navigator",
+  "slug": "aiact",
+  "version": "1.1",
+  "iosBuildNumber": "1",
+  "androidVersionCode": null,
+  "commit": "0e9d1b22700cdabbad04c9d0f6dfff739ebb22c6",
+  "commitShort": "0e9d1b2",
+  "branch": "improve/visible-selection-20261216",
+  "dirty": false,
+  "dirtyCount": 0,
+  "dirtyPaths": [],
+  "baseUrl": "/aiact/app",
+  "tool": "vite",
+  "toolVersion": "6.4.3",
+  "node": "v24.8.0",
+  "exportedAt": "2026-12-16T08:08:33.749Z",
+  "entryAssets": [
+    "/aiact/app/assets/index-CV6S4GC6.js",
+    "/aiact/app/assets/react--JssUoLx.js",
+    "/aiact/app/assets/supabase-BLTfs_0E.js",
+    "/aiact/app/assets/catalogue-DE0y4NbH.js",
+    "/aiact/app/assets/methodology-CFLgwUwn.js",
+    "/aiact/app/assets/index-D89bxTDs.css"
+  ],
+  "fileCount": 12,
+  "contentDigest": "6353ff496018963c7cdc72edcc58f62846c76e963bc4d24afb477ceb0688954f",
+  "webSources": {
+    "siteCommit": "85d25cc4e7b21b907510a9fcb00dee2333223822",
+    "overlays": []
+  }
+}

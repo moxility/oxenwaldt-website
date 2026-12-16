@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "app": "PMP Exam Practice",
+  "slug": "pmp",
+  "version": "1.0",
+  "iosBuildNumber": "1",
+  "androidVersionCode": null,
+  "commit": "bd74cfc902b930a79af55dcef60db23dfb88f9b9",
+  "commitShort": "bd74cfc",
+  "branch": "improve/browser-store-20261216",
+  "dirty": false,
+  "dirtyCount": 0,
+  "dirtyPaths": [],
+  "baseUrl": "/pmp/app",
+  "tool": "expo",
+  "toolVersion": "54.0.34",
+  "node": "v24.8.0",
+  "exportedAt": "2026-12-16T08:22:09.787Z",
+  "entryAssets": [
+    "/pmp/app/_expo/static/js/web/entry-513c441260a8942ef339726babedf67f.js"
+  ],
+  "fileCount": 23,
+  "contentDigest": "079d578467a07752f079da201507d5df98ec5fd163da17aa3e293cad28dc38a6",
+  "webSources": {
+    "siteCommit": "85d25cc4e7b21b907510a9fcb00dee2333223822",
+    "overlays": [
+      {
+        "rel": "app/(tabs)/settings.web.tsx",
+        "sha256": "8540b837d8199cdcc883d3d23fcfc3ef3471a098e07626ab443f18e87d545ce0"
+      },
+      {
+        "rel": "app/onboarding.web.tsx",
+        "sha256": "10ce09d6d46db67a5ac3e87d5244ab0967e3ca1a402d9aca51dca49b8b4b48e8"
+      },
+      {
+        "rel": "app/paywall.web.tsx",
+        "sha256": "89334d51765a9457b98174998e3fd22b48abc79138244db9e4f6de740402a929"
+      },
+      {
+        "rel": "lib/dialog.ts",
+        "sha256": "ab81753dc67b987e51c5004d1fbfc726622b694b13e1857417f6a8635c1e10c0"
+      },
+      {
+        "rel": "app.config.js",
+        "sha256": "9bb123bad3dc51ea74cd580abf67f6f545fe7b6b95bdfc61fc32fc09f49213c1"
+      }
+    ]
+  }
+}

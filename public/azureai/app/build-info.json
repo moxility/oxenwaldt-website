@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "app": "Azure AI Exam Prep",
+  "slug": "azureai",
+  "version": "1.3.0",
+  "iosBuildNumber": "1",
+  "androidVersionCode": null,
+  "commit": "657b71c59d143f3da7646ec3d6e93db198a6bd41",
+  "commitShort": "657b71c",
+  "branch": "improve/browser-store-20261216",
+  "dirty": false,
+  "dirtyCount": 0,
+  "dirtyPaths": [],
+  "baseUrl": "/azureai/app",
+  "tool": "expo",
+  "toolVersion": "54.0.36",
+  "node": "v24.8.0",
+  "exportedAt": "2026-12-16T08:22:21.264Z",
+  "entryAssets": [
+    "/azureai/app/_expo/static/js/web/entry-2b6c1613351852659ca74f978b35f545.js"
+  ],
+  "fileCount": 23,
+  "contentDigest": "dea4825ed92629019feb7cbfa04fef36dfd0eb84665389898945d9718eec608c",
+  "webSources": {
+    "siteCommit": "85d25cc4e7b21b907510a9fcb00dee2333223822",
+    "overlays": []
+  }
+}
