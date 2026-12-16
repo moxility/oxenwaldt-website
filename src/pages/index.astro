@@ -223,6 +223,16 @@ const appIcon = (app: { accent: string; glyph: string }) =>
 		<Footer />
 
 		<style>
+			/* The home page is a stack of full-width bands, each holding its own 64rem column. global.css
+			   caps every <main> at 720px with 3em/1em padding, which is right for prose and wrong here.
+			   The page had no <main> until the skip-link commit (8e83a81, 29 Nov 2026) gave it one, and the
+			   cap came with the landmark: the hero grid, designed for 64rem, got 636px of a 1440px screen. */
+			main {
+				width: 100%;
+				max-width: none;
+				margin: 0;
+				padding: 0;
+			}
 			.hero {
 				background: var(--cream);
 				border-bottom: 1px solid var(--rule);
