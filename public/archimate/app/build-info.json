@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "app": "ArchiMate 3.2 Practice",
+  "slug": "archimate",
+  "version": "1.1",
+  "iosBuildNumber": "1",
+  "androidVersionCode": null,
+  "commit": "4711717b2fce7d21e52260070516e8e84d49c057",
+  "commitShort": "4711717",
+  "branch": "improve/browser-store-20261216",
+  "dirty": false,
+  "dirtyCount": 0,
+  "dirtyPaths": [],
+  "baseUrl": "/archimate/app",
+  "tool": "expo",
+  "toolVersion": "54.0.34",
+  "node": "v24.8.0",
+  "exportedAt": "2026-12-16T08:22:47.343Z",
+  "entryAssets": [
+    "/archimate/app/_expo/static/js/web/entry-29b180e8b064fe807e30bd66d6ddfa71.js"
+  ],
+  "fileCount": 23,
+  "contentDigest": "f722e65d67739d4791130887654d32115ffe04bdd2c42a36122d44277fbc11de",
+  "webSources": {
+    "siteCommit": "85d25cc4e7b21b907510a9fcb00dee2333223822",
+    "overlays": [
+      {
+        "rel": "app/(tabs)/settings.web.tsx",
+        "sha256": "8968371210cde03ce91ac99cf042780373a5d70f12342c937e58e81f4042de58"
+      },
+      {
+        "rel": "app/onboarding.web.tsx",
+        "sha256": "e89c0002c7395b815dcaa6f14a877be1dbc6deb3b3111cacfb894b76af302843"
+      },
+      {
+        "rel": "app/paywall.web.tsx",
+        "sha256": "6196cb04f82d8c20d4e57646a13351c35620d71c47ae5d700e5bb41aaf32cf2c"
+      },
+      {
+        "rel": "components/inline-tutor.web.tsx",
+        "sha256": "d374b1471650c86a836598dc7c3ead0034763db5bd52e786e03797be4f266717"
+      },
+      {
+        "rel": "components/pro-features.web.tsx",
+        "sha256": "5398b9c5989e2ea61cb75e9bab624a38d97a7149deca662f046d4eabd7d91371"
+      },
+      {
+        "rel": "lib/dialog.ts",
+        "sha256": "ab81753dc67b987e51c5004d1fbfc726622b694b13e1857417f6a8635c1e10c0"
+      },
+      {
+        "rel": "app.config.js",
+        "sha256": "9bb123bad3dc51ea74cd580abf67f6f545fe7b6b95bdfc61fc32fc09f49213c1"
+      }
+    ]
+  }
+}

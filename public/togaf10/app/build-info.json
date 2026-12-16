@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "app": "TOGAF 10 Practice",
+  "slug": "togaf10",
+  "version": "1.3.9",
+  "iosBuildNumber": "1",
+  "androidVersionCode": null,
+  "commit": "268d2062a0b13b7ab47b42a5f310491570629e27",
+  "commitShort": "268d206",
+  "branch": "improve/browser-store-20261216",
+  "dirty": false,
+  "dirtyCount": 0,
+  "dirtyPaths": [],
+  "baseUrl": "/togaf10/app",
+  "tool": "expo",
+  "toolVersion": "54.0.34",
+  "node": "v24.8.0",
+  "exportedAt": "2026-12-16T08:22:42.665Z",
+  "entryAssets": [
+    "/togaf10/app/_expo/static/js/web/entry-ef815014ec9d39f42ecf04ef30102473.js"
+  ],
+  "fileCount": 23,
+  "contentDigest": "cfa722c23726ed29a4b0ba7bb2881368f88bc150713f66d458a3a91cf2579a16",
+  "webSources": {
+    "siteCommit": "85d25cc4e7b21b907510a9fcb00dee2333223822",
+    "overlays": [
+      {
+        "rel": "app/(tabs)/settings.web.tsx",
+        "sha256": "aff9013ec14812a659a82ffe0a08751c685707a83c7e825f472a82184a3ae5ce"
+      },
+      {
+        "rel": "app/onboarding.web.tsx",
+        "sha256": "6756d390cc28d40f56ab02c37309c10c23c3f4aedfd9c41da6da6f025e7df7e3"
+      },
+      {
+        "rel": "app/paywall.web.tsx",
+        "sha256": "805b0fe5d71dff3eb7e687deb6a3d294ed5f0a1da93d0a1fa6677c07729317c1"
+      },
+      {
+        "rel": "lib/dialog.ts",
+        "sha256": "ab81753dc67b987e51c5004d1fbfc726622b694b13e1857417f6a8635c1e10c0"
+      },
+      {
+        "rel": "app.config.js",
+        "sha256": "9bb123bad3dc51ea74cd580abf67f6f545fe7b6b95bdfc61fc32fc09f49213c1"
+      }
+    ]
+  }
+}
