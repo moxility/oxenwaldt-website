@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "app": "AI Don't Fix Stupidity Game",
+  "slug": "aidfs-game",
+  "version": "1.0.2",
+  "iosBuildNumber": "1",
+  "androidVersionCode": null,
+  "commit": "7a2d9e14089fdcf58e64ad12051d46af8b7bca76",
+  "commitShort": "7a2d9e1",
+  "branch": "fix/protect-saved-campaign-20261216",
+  "dirty": false,
+  "dirtyCount": 0,
+  "dirtyPaths": [],
+  "baseUrl": "/aidfsgame/app",
+  "tool": "expo",
+  "toolVersion": "54.0.34",
+  "node": "v24.8.0",
+  "exportedAt": "2026-12-16T09:47:51.725Z",
+  "entryAssets": [
+    "/aidfsgame/app/_expo/static/js/web/entry-1d9eeaab4980cf13a42ecab10f506110.js"
+  ],
+  "fileCount": 121,
+  "contentDigest": "e2078f46b240c224bb5f08e474a3c2d35b60bcf56043b09c0164379ef6d6a5ea",
+  "webSources": {
+    "siteCommit": "da6d1e0df75e3a34ebfd4558e1196a7ee916eeb0",
+    "overlays": []
+  }
+}
