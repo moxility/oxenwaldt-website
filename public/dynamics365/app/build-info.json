@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "app": "Business Central Practice",
+  "slug": "dynamics365",
+  "version": "1.0",
+  "iosBuildNumber": "1",
+  "androidVersionCode": null,
+  "commit": "ae0537ab132bd31a5bfda78cdffd08112dca1674",
+  "commitShort": "ae0537a",
+  "branch": "improve/mb800-review-20261216",
+  "dirty": false,
+  "dirtyCount": 0,
+  "dirtyPaths": [],
+  "baseUrl": "/dynamics365/app",
+  "tool": "expo",
+  "toolVersion": "54.0.34",
+  "node": "v24.8.0",
+  "exportedAt": "2026-12-16T08:42:39.566Z",
+  "entryAssets": [
+    "/dynamics365/app/_expo/static/js/web/entry-d9859bc4c66c55fdc3ba27c35de0afbd.js"
+  ],
+  "fileCount": 23,
+  "contentDigest": "a7989bdb204f9753e5de0832b4887625018311dbdc0d64843050e381808a2fa7"
+}
