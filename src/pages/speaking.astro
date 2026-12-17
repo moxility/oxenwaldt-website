@@ -290,6 +290,14 @@ const speakingEvents = (await getCollection('speaking')).sort(byNewestEvent);
 				.speak-hero { padding: 3rem 1rem 2.5rem; }
 				.topics, .events { padding: 2.5rem 0; }
 			}
+
+			/* On a phone the keynote card kept its 7rem cover beside the text, which left the
+			   title and description 145px wide at 390px (115px at 360px): a four-line heading and a
+			   card over 600px tall. Stack the cover above the text so it gets the full card width. */
+			@media (max-width: 480px) {
+				.keynote { grid-template-columns: 1fr; gap: 1rem; padding: 1.25rem; }
+				.keynote img { width: 5rem; }
+			}
 		</style>
 	</body>
 </html>
