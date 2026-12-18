@@ -22,7 +22,10 @@ const slug = (Astro.params as any).slug ?? '';
 			main {
 				width: calc(100% - 2em);
 				max-width: 100%;
-				margin: 0;
+				/* `margin: 0` (the Astro starter's rule) pinned this narrower-than-the-page box to the left
+				   edge, so the whole essay column sat 1em left of centre at every width: 51px left and 85px
+				   right of the title at 390px wide, 353px and 389px at 1440. Auto margins centre it. */
+				margin: 0 auto;
 			}
 			.hero-image {
 				width: 100%;
