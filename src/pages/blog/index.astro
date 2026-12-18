@@ -291,6 +291,13 @@ const categories = [...new Set(postsWithCategories.map(p => p.category))].sort((
 				syncUrl();
 			});
 
+			// On a phone the topic and year pills are one scrolling line each. A browser leaves a pill that is
+			// only partly in view where it is when it takes focus (measured: Tab to a pill with 2px showing
+			// scrolled nothing), so bring the focused pill fully into view ourselves.
+			document.querySelectorAll('.filter-group, .year-group').forEach((strip) => {
+				strip.addEventListener('focusin', (e) => (e.target as HTMLElement).scrollIntoView({ block: 'nearest', inline: 'nearest' }));
+			});
+
 			const initialQuery = new URLSearchParams(window.location.search).get('q');
 			if (initialQuery && searchInput) {
 				searchInput.value = initialQuery;
@@ -453,6 +460,19 @@ const categories = [...new Set(postsWithCategories.map(p => p.category))].sort((
 				.posts-grid { grid-template-columns: 1fr; }
 				.blog-hero { padding: 2.5rem 1rem 2rem; }
 				.blog-main { padding: 2rem 1rem 3rem; }
+				/* The topic and year pills wrapped into 4 and 2 lines at 390px wide (185px and 79px, and
+				   330px and 79px at 320px), which put the first essay title 1282px down the page. One
+				   scrolling line each keeps every pill reachable; the strip bleeds to the screen edge so
+				   the next pill shows and tells the reader it scrolls. A thin scrollbar stays for mouse
+				   users on a narrow desktop window; phones draw none. */
+				.filter-group, .year-group {
+					flex-wrap: nowrap;
+					overflow-x: auto;
+					margin: 0 -1rem;
+					padding: 0.1rem 1rem 0.4rem;
+					scrollbar-width: thin;
+				}
+				.filter-btn, .year-btn { flex: none; white-space: nowrap; }
 			}
 		</style>
 	</body>
