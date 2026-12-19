@@ -8,11 +8,23 @@ import Header from '../components/Header.astro';
 import NewsletterSubscribe from '../components/NewsletterSubscribe.astro';
 import RelatedPosts from '../components/RelatedPosts.astro';
 import BookPromo from '../components/BookPromo.astro';
+import { imageSize } from '../data/image-size.mjs';
+import { join } from 'node:path';
 
 type Props = CollectionEntry<'blog'>['data'] & { slug?: string; shareImage?: string; book?: string };
 
 const { title, description, pubDate, updatedDate, heroImage, hidden, shareImage, book } = Astro.props;
 const slug = (Astro.params as any).slug ?? '';
+
+// The hero is declared from the image file's own size and never shown larger than it is.
+// It used to be declared 1020x510 for every essay, but none of the hero images is 2:1:
+// the page jumped by up to 1010px when the image arrived (1440 wide), and the 15 tiny
+// 100x100 thumbnails were stretched to 1020px, a blurry block that filled the first screen.
+// A remote or unreadable image keeps the old 1020x510.
+const heroFile = heroImage && !/^https?:/.test(heroImage) ? join(process.cwd(), 'public', heroImage) : null;
+const heroReal = heroFile ? imageSize(heroFile) : null;
+const heroWidth = heroReal ? Math.min(1020, heroReal.width) : 1020;
+const heroHeight = heroReal ? Math.round((heroWidth * heroReal.height) / heroReal.width) : 510;
 ---
 
 <html lang="en">
@@ -113,7 +125,7 @@ const slug = (Astro.params as any).slug ?? '';
 		<main id="content">
 			<article>
 				<div class="hero-image">
-					{heroImage && <Image width={1020} height={510} src={heroImage} alt="" />}
+					{heroImage && <Image width={heroWidth} height={heroHeight} src={heroImage} alt="" />}
 				</div>
 				<div class="prose">
 					<div class="title">
