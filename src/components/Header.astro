@@ -128,8 +128,18 @@ import HeaderLink from './HeaderLink.astro';
 		.social-links { display: none; }
 		nav a { padding-left: 0.55em; padding-right: 0.55em; font-size: 0.9rem; }
 	}
-	@media (max-width: 720px) {
-		header { padding: 0 1em; }
+	/* The one-row menu needs room it does not have on a tablet. Measured on the
+	   Newsletter page, where the bold active link is widest: it needs 751px just
+	   to fit, 778px to keep its full side gutters, and 837px before the
+	   wordmark stops wrapping onto two lines. The stacked layout below used to
+	   start only at 720px, so from 721px to 750px the menu ran past the screen
+	   and the whole page scrolled sideways, from 751px to 777px its right
+	   gutter shrank from 27px to nothing, and up to 836px the wordmark sat on
+	   two lines beside the links. The stacked layout can never overflow, so it
+	   now takes over below 850px, which leaves 13px of room for a browser that
+	   sets the same text a little wider. The header's own side padding stays
+	   1.5em until 720px so the logo keeps lining up with the page below it. */
+	@media (max-width: 850px) {
 		/* The logo gets its own row and the links wrap across the full width below
 		   it. Squeezed beside the logo they had ~220px and wrapped to four rows,
 		   a 222px header on a phone. */
@@ -142,5 +152,8 @@ import HeaderLink from './HeaderLink.astro';
 			margin: 0 0 0.3em -0.5em;
 		}
 		nav a { padding: 0.6em 0.5em; font-size: 0.9rem; }
+	}
+	@media (max-width: 720px) {
+		header { padding: 0 1em; }
 	}
 </style>
