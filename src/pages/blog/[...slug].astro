@@ -1,6 +1,7 @@
 ---
 import { type CollectionEntry, getCollection, render } from 'astro:content';
 import BlogPost from '../../layouts/BlogPost.astro';
+import { bookNamedIn } from '../../data/book-for-essay.mjs';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -21,6 +22,6 @@ const shareFile = `/og/blog/${post.id}.jpg`;
 const shareImage = existsSync(join(process.cwd(), 'public', shareFile)) ? shareFile : undefined;
 ---
 
-<BlogPost {...post.data} shareImage={shareImage}>
+<BlogPost {...post.data} shareImage={shareImage} book={bookNamedIn(post.body)}>
 	<Content />
 </BlogPost>

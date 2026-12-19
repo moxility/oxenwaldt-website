@@ -9,9 +9,9 @@ import NewsletterSubscribe from '../components/NewsletterSubscribe.astro';
 import RelatedPosts from '../components/RelatedPosts.astro';
 import BookPromo from '../components/BookPromo.astro';
 
-type Props = CollectionEntry<'blog'>['data'] & { slug?: string; shareImage?: string };
+type Props = CollectionEntry<'blog'>['data'] & { slug?: string; shareImage?: string; book?: string };
 
-const { title, description, pubDate, updatedDate, heroImage, hidden, shareImage } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, hidden, shareImage, book } = Astro.props;
 const slug = (Astro.params as any).slug ?? '';
 ---
 
@@ -129,7 +129,7 @@ const slug = (Astro.params as any).slug ?? '';
 					</div>
 					<slot />
 
-					<BookPromo />
+					<BookPromo slug={book} />
 
 					<RelatedPosts currentSlug={slug} currentTitle={title} currentDesc={description} />
 
