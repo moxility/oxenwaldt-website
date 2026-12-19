@@ -55,6 +55,20 @@ const heroHeight = heroReal ? Math.round((heroWidth * heroReal.height) / heroRea
 				padding: 1em;
 				color: rgb(var(--gray-dark));
 			}
+			/* On a phone four 1em gutters stacked per side (this main's own width, the global phone main
+			   padding, the .prose max-width and the .prose padding), so the text was 254px wide at 390px
+			   (8em of 17px gone) and every essay ran long. One 1em gutter per side leaves 356px. Same
+			   breakpoint as the global phone rules; nothing changes above 720px. */
+			@media (max-width: 720px) {
+				main {
+					width: 100%;
+					margin: 0;
+				}
+				.prose {
+					max-width: 100%;
+					padding: 0;
+				}
+			}
 			.title {
 				margin-bottom: 1em;
 				padding: 1em 0;
